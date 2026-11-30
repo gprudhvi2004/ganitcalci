@@ -1,0 +1,69 @@
+const MENU_GROUPS = [
+  {
+    title: "Mechanical",
+    links: [
+      { label: "Metal Weight Calculator", href: "index.html" }
+    ]
+  },
+  {
+    title: "Civil",
+    links: [
+      { label: "TMT Rebar Weight Calc", href: "rebar.html" },
+      { label: "Concrete Volume Calc", href: "concrete.html" }
+    ]
+  },
+  {
+    title: "Electrical",
+    links: [
+      { label: "Ohm's Law & Power Calc", href: "ohms.html" }
+    ]
+  },
+  {
+    title: "Site Pages",
+    links: [
+      { label: "About Us", href: "about.html" },
+      { label: "Contact Us", href: "contact.html" },
+      { label: "Privacy Policy", href: "privacy.html" },
+      { label: "Disclaimer", href: "disclaimer.html" }
+    ]
+  }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const currentFile = window.location.pathname.split("/").pop() || "index.html";
+
+  const headerHTML = `
+    <header class="top-header">
+      <div class="brand-wrapper">
+        <button type="button" class="menu-toggle" id="menuToggle">☰ Branches</button>
+        <a href="index.html" class="brand-logo">GANITA<span>CALCI</span></a>
+      </div>
+    </header>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  `;
+
+  const sidebarLinksHTML = MENU_GROUPS.map(group => `
+    <div class="col-group">
+      <div class="col-title">${group.title}</div>
+      ${group.links.map(link => `
+        <a href="${link.href}" class="nav-link ${currentFile === link.href ? "active" : ""}">
+          ${link.label}
+        </a>
+      `).join("")}
+    </div>
+  `).join("");
+
+  document.body.insertAdjacentHTML("afterbegin", headerHTML);
+  document.getElementById("sidebarCol").innerHTML = sidebarLinksHTML;
+
+  const sidebarCol = document.getElementById("sidebarCol");
+  const sidebarOverlay = document.getElementById("sidebarOverlay");
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    sidebarCol.classList.toggle("open");
+    sidebarOverlay.classList.toggle("open");
+  });
+  sidebarOverlay.addEventListener("click", () => {
+    sidebarCol.classList.remove("open");
+    sidebarOverlay.classList.remove("open");
+  });
+});
