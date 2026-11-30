@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metal Weight Calculator — Bars, Plates, Pipes, Tubes & Angle Iron</title>
+  <meta name="description" content="Calculate theoretical metal weight for round bars, flat plates, round pipes, square tubes, and angle iron across steel, stainless steel, aluminum, copper, and brass." />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dce2ec;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent-bg: #eff6ff;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* Shape Selector Tabs */
+    .shape-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .shape-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .shape-btn:hover {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+    }
+
+    .shape-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .unit-select {
+      width: 105px;
+      flex-shrink: 0;
+      background-color: #f8fafc;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+    }
+
+    /* Diagram & Results Panel */
+    .results-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .diagram-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .result-highlight {
+      background: var(--accent-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .result-highlight span {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1e40af;
+      font-weight: 700;
+    }
+
+    .result-highlight strong {
+      display: block;
+      font-size: 1.75rem;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .result-highlight small {
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    .metrics-list {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .metrics-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .metrics-list li:last-child {
+      border-bottom: none;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* Reference Section */
+    .info-section h2 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .info-section p {
+      color: #475569;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    @media (max-width: 768px) {
+      .shape-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Metal Weight Calculator</h1>
+      <p>Calculate theoretical weight and cost for Round Bars, Plates, Pipes, Square Tubes, and Angle Iron.</p>
+    </header>
+
+    <main class="card">
+      <!-- Shape Selection -->
+      <div class="shape-tabs" role="tablist" aria-label="Metal Shape">
+        <button type="button" class="shape-btn active" data-shape="round_bar">Round Bar</button>
+        <button type="button" class="shape-btn" data-shape="flat_plate">Flat Plate</button>
+        <button type="button" class="shape-btn" data-shape="round_pipe">Round Pipe</button>
+        <button type="button" class="shape-btn" data-shape="square_tube">Square Tube</button>
+        <button type="button" class="shape-btn" data-shape="angle_iron">Angle Iron</button>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Input Controls -->
+        <form id="calcForm" onsubmit="return false;">
+          <div class="form-group">
+            <label for="alloySelect">Material / Alloy</label>
+            <select id="alloySelect">
+              <option value="7850" selected>Mild / Carbon Steel (7,850 kg/m³)</option>
+              <option value="7930">Stainless Steel 304 (7,930 kg/m³)</option>
+              <option value="7980">Stainless Steel 316 (7,980 kg/m³)</option>
+              <option value="2700">Aluminum 6061 (2,700 kg/m³)</option>
+              <option value="2810">Aluminum 7075 (2,810 kg/m³)</option>
+              <option value="8960">Copper C110 (8,960 kg/m³)</option>
+              <option value="8500">Brass C360 (8,500 kg/m³)</option>
+              <option value="7150">Cast Iron (7,150 kg/m³)</option>
+              <option value="4430">Titanium Ti-6Al-4V (4,430 kg/m³)</option>
+              <option value="custom">Custom Density...</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="customDensityGroup" style="display: none;">
+            <label for="customDensity">Custom Density (kg/m³)</label>
+            <input type="number" id="customDensity" value="7850" min="1" step="any" />
+          </div>
+
+          <!-- Dynamic Dimension Inputs -->
+          <div id="dimensionInputs"></div>
+          <div id="validationError" class="error-msg"></div>
+
+          <!-- Length & Quantity -->
+          <div class="two-col">
+            <div class="form-group">
+              <label for="lengthVal">Length (L)</label>
+              <div class="input-row">
+                <input type="number" id="lengthVal" value="1" min="0" step="any" />
+                <select id="lengthUnit" class="unit-select">
+                  <option value="m" selected>m</option>
+                  <option value="mm">mm</option>
+                  <option value="cm">cm</option>
+                  <option value="ft">ft</option>
+                  <option value="in">in</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="quantityVal">Quantity (Pieces)</label>
+              <input type="number" id="quantityVal" value="1" min="1" step="1" />
+            </div>
+          </div>
+
+          <!-- Optional Cost Estimation -->
+          <div class="form-group">
+            <label for="priceVal">Unit Price (Optional)</label>
+            <div class="input-row">
+              <input type="number" id="priceVal" placeholder="0.00" min="0" step="any" />
+              <select id="priceUnit" class="unit-select">
+                <option value="kg" selected>per kg</option>
+                <option value="lb">per lb</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-reset" id="resetBtn">Reset Values</button>
+          </div>
+        </form>
+
+        <!-- Cross-Section Diagram & Results -->
+        <aside class="results-panel">
+          <div class="diagram-box">
+            <div id="shapeDiagram"></div>
+            <div class="diagram-caption" id="formulaText">Formula: Area = π × (D/2)²</div>
+          </div>
+
+          <div class="result-highlight">
+            <span>Total Batch Weight</span>
+            <strong id="totalKg">0.00 kg</strong>
+            <small id="totalLb">0.00 lbs</small>
+          </div>
+
+          <ul class="metrics-list">
+            <li>
+              <span>Weight per Piece:</span>
+              <strong id="singleWeight">0.00 kg / 0.00 lbs</strong>
+            </li>
+            <li>
+              <span>Linear Weight:</span>
+              <strong id="linearWeight">0.00 kg/m / 0.00 lb/ft</strong>
+            </li>
+            <li>
+              <span>Material Density:</span>
+              <strong id="activeDensity">7,850 kg/m³</strong>
+            </li>
+            <li>
+              <span>Estimated Total Cost:</span>
+              <strong id="totalCost">—</strong>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Supporting Reference Guide for SEO & Users -->
+    <section class="card info-section">
+      <h2>How Theoretical Metal Weight Is Calculated</h2>
+      <p>
+        Every structural profile is calculated using the fundamental physics formula:
+        <strong>Weight = Cross-Sectional Area × Length × Material Density</strong>.
+        Note that rolled structural sections (such as angle iron and hollow tubes) may have corner radii in real mill production, which can vary actual weight by 1%–3% from sharp-corner theoretical calculations.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Metal / Alloy</th>
+            <th>Metric Density (kg/m³)</th>
+            <th>Specific Gravity (g/cm³)</th>
+            <th>Imperial Density (lb/in³)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mild / Carbon Steel</td>
+            <td>7,850</td>
+            <td>7.85</td>
+            <td>0.2836</td>
+          </tr>
+          <tr>
+            <td>Stainless Steel 304</td>
+            <td>7,930</td>
+            <td>7.93</td>
+            <td>0.2865</td>
+          </tr>
+          <tr>
+            <td>Stainless Steel 316</td>
+            <td>7,980</td>
+            <td>7.98</td>
+            <td>0.2883</td>
+          </tr>
+          <tr>
+            <td>Aluminum 6061</td>
+            <td>2,700</td>
+            <td>2.70</td>
+            <td>0.0975</td>
+          </tr>
+          <tr>
+            <td>Copper C110</td>
+            <td>8,960</td>
+            <td>8.96</td>
+            <td>0.3237</td>
+          </tr>
+          <tr>
+            <td>Brass C360</td>
+            <td>8,500</td>
+            <td>8.50</td>
+            <td>0.3071</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // Conversion factors to meters
+      const TO_METERS = {
+        mm: 0.001,
+        cm: 0.01,
+        m: 1,
+        in: 0.0254,
+        ft: 0.3048
+      };
+
+      const KG_TO_LB = 2.20462262;
+      const M_TO_FT = 3.2808399;
+
+      // Shape configurations: fields, formulas, and clean SVG cross-sections
+      const SHAPES = {
+        round_bar: {
+          formula: "Area = π × (D / 2)²",
+          fields: [
+            { id: "d", label: "Diameter (D)", defaultVal: 25, defaultUnit: "mm" }
+          ],
+          svg: `<svg width="120" height="90" viewBox="0 0 120 90">
+                  <circle cx="60" cy="45" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <line x1="32" y1="45" x2="88" y2="45" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,2"/>
+                  <text x="60" y="40" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">D</text>
+                </svg>`,
+          calcAreaM2: (v) => {
+            const r = v.d / 2;
+            return Math.PI * r * r;
+          }
+        },
+        flat_plate: {
+          formula: "Area = Width (W) × Thickness (T)",
+          fields: [
+            { id: "w", label: "Width (W)", defaultVal: 100, defaultUnit: "mm" },
+            { id: "t", label: "Thickness (T)", defaultVal: 10, defaultUnit: "mm" }
+          ],
+          svg: `<svg width="120" height="90" viewBox="0 0 120 90">
+                  <rect x="20" y="32" width="80" height="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <text x="60" y="25" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">W</text>
+                  <text x="108" y="48" font-size="11" font-weight="bold" fill="#0f172a">T</text>
+                </svg>`,
+          calcAreaM2: (v) => v.w * v.t
+        },
+        round_pipe: {
+          formula: "Area = π × [ (OD/2)² − ((OD − 2T)/2)² ]",
+          fields: [
+            { id: "od", label: "Outer Diameter (OD)", defaultVal: 50, defaultUnit: "mm" },
+            { id: "t", label: "Wall Thickness (T)", defaultVal: 3, defaultUnit: "mm" }
+          ],
+          svg: `<svg width="120" height="90" viewBox="0 0 120 90">
+                  <circle cx="60" cy="45" r="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <circle cx="60" cy="45" r="20" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+                  <text x="60" y="12" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">OD</text>
+                  <text x="96" y="48" font-size="10" font-weight="bold" fill="#0f172a">T</text>
+                </svg>`,
+          calcAreaM2: (v) => {
+            if (v.t * 2 >= v.od) return { error: "Wall thickness (2×T) must be less than Outer Diameter." };
+            const rOuter = v.od / 2;
+            const rInner = rOuter - v.t;
+            return Math.PI * (rOuter * rOuter - rInner * rInner);
+          }
+        },
+        square_tube: {
+          formula: "Area = W² − (W − 2T)²",
+          fields: [
+            { id: "w", label: "Side Width (W)", defaultVal: 40, defaultUnit: "mm" },
+            { id: "t", label: "Wall Thickness (T)", defaultVal: 3, defaultUnit: "mm" }
+          ],
+          svg: `<svg width="120" height="90" viewBox="0 0 120 90">
+                  <rect x="32" y="17" width="56" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <rect x="41" y="26" width="38" height="38" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+                  <text x="60" y="13" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">W</text>
+                  <text x="95" y="48" font-size="10" font-weight="bold" fill="#0f172a">T</text>
+                </svg>`,
+          calcAreaM2: (v) => {
+            if (v.t * 2 >= v.w) return { error: "Wall thickness (2×T) must be less than Side Width." };
+            const inner = v.w - 2 * v.t;
+            return v.w * v.w - inner * inner;
+          }
+        },
+        angle_iron: {
+          formula: "Area = T × (2A − T)",
+          fields: [
+            { id: "a", label: "Leg Width (A)", defaultVal: 50, defaultUnit: "mm" },
+            { id: "t", label: "Thickness (T)", defaultVal: 5, defaultUnit: "mm" }
+          ],
+          svg: `<svg width="120" height="90" viewBox="0 0 120 90">
+                  <path d="M 35 15 L 47 15 L 47 63 L 95 63 L 95 75 L 35 75 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <text x="24" y="48" font-size="11" font-weight="bold" fill="#0f172a">A</text>
+                  <text x="65" y="86" font-size="11" font-weight="bold" fill="#0f172a">A</text>
+                  <text x="54" y="25" font-size="10" font-weight="bold" fill="#0f172a">T</text>
+                </svg>`,
+          calcAreaM2: (v) => {
+            if (v.t >= v.a) return { error: "Thickness (T) must be smaller than Leg Width (A)." };
+            return v.t * (2 * v.a - v.t);
+          }
+        }
+      };
+
+      let currentShape = "round_bar";
+
+      // DOM References
+      const shapeBtns = document.querySelectorAll(".shape-btn");
+      const alloySelect = document.getElementById("alloySelect");
+      const customDensityGroup = document.getElementById("customDensityGroup");
+      const customDensityInput = document.getElementById("customDensity");
+      const dimensionInputsContainer = document.getElementById("dimensionInputs");
+      const validationError = document.getElementById("validationError");
+      const lengthValInput = document.getElementById("lengthVal");
+      const lengthUnitSelect = document.getElementById("lengthUnit");
+      const quantityValInput = document.getElementById("quantityVal");
+      const priceValInput = document.getElementById("priceVal");
+      const priceUnitSelect = document.getElementById("priceUnit");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const shapeDiagram = document.getElementById("shapeDiagram");
+      const formulaText = document.getElementById("formulaText");
+      const totalKgEl = document.getElementById("totalKg");
+      const totalLbEl = document.getElementById("totalLb");
+      const singleWeightEl = document.getElementById("singleWeight");
+      const linearWeightEl = document.getElementById("linearWeight");
+      const activeDensityEl = document.getElementById("activeDensity");
+      const totalCostEl = document.getElementById("totalCost");
+
+      function renderShapeFields(shapeKey) {
+        const config = SHAPES[shapeKey];
+        shapeDiagram.innerHTML = config.svg;
+        formulaText.textContent = "Formula: " + config.formula;
+
+        dimensionInputsContainer.innerHTML = config.fields
+          .map(
+            (f) => `
+            <div class="form-group">
+              <label for="dim_${f.id}">${f.label}</label>
+              <div class="input-row">
+                <input type="number" id="dim_${f.id}" value="${f.defaultVal}" min="0" step="any" data-dim="${f.id}" />
+                <select id="unit_${f.id}" class="unit-select">
+                  <option value="mm" ${f.defaultUnit === "mm" ? "selected" : ""}>mm</option>
+                  <option value="cm" ${f.defaultUnit === "cm" ? "selected" : ""}>cm</option>
+                  <option value="m" ${f.defaultUnit === "m" ? "selected" : ""}>m</option>
+                  <option value="in" ${f.defaultUnit === "in" ? "selected" : ""}>in</option>
+                  <option value="ft" ${f.defaultUnit === "ft" ? "selected" : ""}>ft</option>
+                </select>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        dimensionInputsContainer.querySelectorAll("input, select").forEach((el) => {
+          el.addEventListener("input", calculate);
+        });
+
+        calculate();
+      }
+
+      function getDensity() {
+        if (alloySelect.value === "custom") {
+          const val = parseFloat(customDensityInput.value);
+          return val > 0 ? val : 0;
+        }
+        return parseFloat(alloySelect.value);
+      }
+
+      function formatNum(num, decimals = 2) {
+        if (!isFinite(num) || isNaN(num)) return "0.00";
+        return num.toLocaleString(undefined, {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function calculate() {
+        validationError.style.display = "none";
+        const config = SHAPES[currentShape];
+        const density = getDensity();
+        activeDensityEl.textContent = `${density.toLocaleString()} kg/m³`;
+
+        const dimsInMeters = {};
+        for (const f of config.fields) {
+          const rawVal = parseFloat(document.getElementById(`dim_${f.id}`).value) || 0;
+          const unit = document.getElementById(`unit_${f.id}`).value;
+          dimsInMeters[f.id] = Math.max(0, rawVal) * TO_METERS[unit];
+        }
+
+        const areaResult = config.calcAreaM2(dimsInMeters);
+        if (typeof areaResult === "object" && areaResult.error) {
+          validationError.textContent = areaResult.error;
+          validationError.style.display = "block";
+          totalKgEl.textContent = "—";
+          totalLbEl.textContent = "Invalid dimensions";
+          singleWeightEl.textContent = "—";
+          linearWeightEl.textContent = "—";
+          totalCostEl.textContent = "—";
+          return;
+        }
+
+        const lengthMeters = (Math.max(0, parseFloat(lengthValInput.value) || 0)) * TO_METERS[lengthUnitSelect.value];
+        const qty = Math.max(1, parseInt(quantityValInput.value, 10) || 1);
+
+        // Calculations
+        const kgPerMeter = areaResult * density;
+        const lbPerFoot = (kgPerMeter * KG_TO_LB) / M_TO_FT;
+
+        const singleKg = kgPerMeter * lengthMeters;
+        const singleLb = singleKg * KG_TO_LB;
+
+        const totalKg = singleKg * qty;
+        const totalLb = singleLb * qty;
+
+        totalKgEl.textContent = `${formatNum(totalKg, 3)} kg`;
+        totalLbEl.textContent = `${formatNum(totalLb, 3)} lbs`;
+        singleWeightEl.textContent = `${formatNum(singleKg, 2)} kg / ${formatNum(singleLb, 2)} lbs`;
+        linearWeightEl.textContent = `${formatNum(kgPerMeter, 2)} kg/m / ${formatNum(lbPerFoot, 2)} lb/ft`;
+
+        // Cost estimation
+        const unitPrice = parseFloat(priceValInput.value);
+        if (unitPrice > 0) {
+          const totalCost = priceUnitSelect.value === "kg" ? totalKg * unitPrice : totalLb * unitPrice;
+          totalCostEl.textContent = formatNum(totalCost, 2);
+        } else {
+          totalCostEl.textContent = "—";
+        }
+      }
+
+      // Event Listeners
+      shapeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          shapeBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentShape = btn.dataset.shape;
+          renderShapeFields(currentShape);
+        });
+      });
+
+      alloySelect.addEventListener("change", () => {
+        customDensityGroup.style.display = alloySelect.value === "custom" ? "block" : "none";
+        calculate();
+      });
+
+      [customDensityInput, lengthValInput, lengthUnitSelect, quantityValInput, priceValInput, priceUnitSelect].forEach(
+        (el) => el.addEventListener("input", calculate)
+      );
+
+      resetBtn.addEventListener("click", () => {
+        alloySelect.value = "7850";
+        customDensityGroup.style.display = "none";
+        lengthValInput.value = "1";
+        lengthUnitSelect.value = "m";
+        quantityValInput.value = "1";
+        priceValInput.value = "";
+        renderShapeFields(currentShape);
+      });
+
+      // Initialize default shape
+      renderShapeFields(currentShape);
+    })();
+  </script>
+</body>
+</html>
