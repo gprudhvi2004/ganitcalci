@@ -402,4 +402,787 @@
                   <optgroup label="Carbon & Alloy Steels">
                     <option value="7850" data-mat="a36" selected>Mild / Carbon Steel — A36 / IS 2062</option>
                     <option value="7840" data-mat="en8">Medium Carbon Steel — EN8 / C45 / 1045</option>
-                    <option value="7850" data
+                    <option value="7850" data-mat="en24">Alloy Steel — EN24 / AISI 4340 / 4140</option>
+                    <option value="7700" data-mat="d2">Tool Steel — AISI D2 / H13</option>
+                    <option value="7830" data-mat="en45">Spring Steel — EN45 / AISI 5160</option>
+                  </optgroup>
+
+                  <optgroup label="Austenitic Stainless Steel (300 Series)">
+                    <option value="7930" data-mat="ss304">Austenitic SS 304 / 304L</option>
+                    <option value="7980" data-mat="ss316">Austenitic SS 316 / 316L</option>
+                    <option value="7900" data-mat="ss321">Austenitic SS 321</option>
+                    <option value="7890" data-mat="ss310">Austenitic SS 310 / 310S</option>
+                    <option value="7810" data-mat="ss201">Austenitic SS 201 / 202</option>
+                  </optgroup>
+
+                  <optgroup label="Martensitic & Duplex Stainless Steel">
+                    <option value="7740" data-mat="ss410">Martensitic SS 410</option>
+                    <option value="7750" data-mat="ss420">Martensitic SS 420</option>
+                    <option value="7710" data-mat="ss431">Martensitic SS 431</option>
+                    <option value="7650" data-mat="ss440c">Martensitic SS 440C</option>
+                    <option value="7805" data-mat="ss2205">Duplex Stainless Steel 2205</option>
+                  </optgroup>
+
+                  <optgroup label="Aluminum 2xxx Series (Al-Copper Aerospace/Structural)">
+                    <option value="2800" data-mat="al2014" data-al="2014">Aluminum 2014</option>
+                    <option value="2790" data-mat="al2017" data-al="2017">Aluminum 2017 — Duralumin</option>
+                    <option value="2780" data-mat="al2024" data-al="2024">Aluminum 2024 — Aircraft Grade</option>
+                  </optgroup>
+
+                  <optgroup label="Aluminum 3xxx & 4xxx Series">
+                    <option value="2730" data-mat="al3003" data-al="3003">Aluminum 3003 — Manganese Series</option>
+                    <option value="2690" data-mat="al4043" data-al="4043">Aluminum 4043 — Silicon Series</option>
+                  </optgroup>
+
+                  <optgroup label="Aluminum 5xxx Series (Al-Magnesium Marine/Rivet)">
+                    <option value="2680" data-mat="al5052" data-al="5052">Aluminum 5052 — Marine Sheet/Plate</option>
+                    <option value="2640" data-mat="al5056" data-al="5056">Aluminum 5056 — High-Mg Wire/Fastener</option>
+                    <option value="2660" data-mat="al5083" data-al="5083">Aluminum 5083 — Heavy Marine Plate</option>
+                  </optgroup>
+
+                  <optgroup label="Aluminum 6xxx Series (Al-Magnesium-Silicon)">
+                    <option value="2700" data-mat="al6061" data-al="6061">Aluminum 6061 — Structural/CNC</option>
+                    <option value="2690" data-mat="al6063" data-al="6063">Aluminum 6063 — Extrusion/Pipe</option>
+                    <option value="2710" data-mat="al6082" data-al="6082">Aluminum 6082 — Heavy Structural</option>
+                  </optgroup>
+
+                  <optgroup label="Aluminum 7xxx Series (Al-Zinc High-Strength)">
+                    <option value="2830" data-mat="al7050" data-al="7050">Aluminum 7050 — Aerospace Thick Plate</option>
+                    <option value="2810" data-mat="al7075" data-al="7075">Aluminum 7075 — Ultra-High Strength</option>
+                  </optgroup>
+
+                  <optgroup label="Other Engineering Metals">
+                    <option value="8960" data-mat="c110">Copper C110 (ETP)</option>
+                    <option value="8500" data-mat="c360">Brass C360 (Free-Cutting)</option>
+                    <option value="7150" data-mat="castiron">Cast Iron — Grey / Ductile</option>
+                    <option value="4430" data-mat="ti64">Titanium Grade 5 — Ti-6Al-4V</option>
+                    <option value="custom" data-mat="custom">Custom Material...</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- Aluminum Temper Condition Selector -->
+              <div class="temper-box" id="temperGroup" style="display:none;">
+                <label for="temperSelect">Aluminum Temper Condition</label>
+                <select id="temperSelect"></select>
+                <div class="temper-note" id="temperNote"></div>
+              </div>
+
+              <div class="form-group" id="customDensityGroup" style="display:none;">
+                <label for="customDensity">Custom Factor (kg/m³)</label>
+                <input type="number" id="customDensity" value="7850" min="1" step="any" />
+              </div>
+
+              <div id="dimensionInputs"></div>
+              <div id="validationError" style="color:#dc2626; font-size:0.84rem; margin-bottom:8px; display:none;"></div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="lengthVal">Length (L)</label>
+                  <div class="input-row">
+                    <input type="number" id="lengthVal" value="1" min="0" step="any" />
+                    <select id="lengthUnit" class="unit-select">
+                      <option value="m" selected>m</option>
+                      <option value="mm">mm</option>
+                      <option value="cm">cm</option>
+                      <option value="ft">ft</option>
+                      <option value="in">in</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="quantityVal">Quantity (Pieces)</label>
+                  <input type="number" id="quantityVal" value="1" min="1" step="1" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="priceVal">Unit Price (Optional)</label>
+                <div class="input-row">
+                  <input type="number" id="priceVal" placeholder="0.00" min="0" step="any" />
+                  <select id="priceUnit" class="unit-select">
+                    <option value="kg" selected>per kg</option>
+                    <option value="lb">per lb</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="button" class="btn-secondary" id="resetBtn">Reset Values</button>
+            </div>
+
+            <div class="results-box">
+              <div class="diagram-box">
+                <div id="shapeDiagram"></div>
+                <small id="formulaText" style="color:#64748b;">Formula: Area = π × (D / 2)²</small>
+              </div>
+
+              <div class="result-highlight">
+                <span>Total Batch Weight</span>
+                <strong id="totalKg">0.000 kg</strong>
+                <small id="totalLb">0.000 lbs</small>
+              </div>
+
+              <ul class="metrics-list">
+                <li><span>Single Piece:</span><strong id="singleWeight">0.00 kg / 0.00 lbs</strong></li>
+                <li><span>Linear Weight:</span><strong id="linearWeight">0.00 kg/m / 0.00 lb/ft</strong></li>
+                <li id="temperSummaryRow" style="display:none;"><span>Alloy & Temper:</span><strong id="activeTemper">—</strong></li>
+                <li><span>Estimated Cost:</span><strong id="totalCost">—</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- AUTOMATIC MECHANICAL & CHEMICAL PROPERTIES DATASHEET CARD -->
+        <div class="card" id="materialPropertiesCard">
+          <div class="props-header">
+            <div>
+              <h2 id="propTitle" style="margin-bottom:2px;">Mild / Carbon Steel — ASTM A36 / IS 2062</h2>
+              <small id="propSubtitle" style="color:#475569;">Structural Carbon Steel Grade</small>
+            </div>
+            <span class="standard-badge" id="propStandard">ASTM A36 / IS 2062</span>
+          </div>
+
+          <div class="props-grid">
+            <!-- Mechanical Properties Table -->
+            <div class="prop-panel">
+              <h3>Mechanical Properties</h3>
+              <table>
+                <tbody id="mechPropsBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Chemical Composition Chips -->
+            <div class="prop-panel">
+              <h3>Chemical Composition (wt %)</h3>
+              <div class="chem-chips" id="chemPropsGrid"></div>
+              <div class="app-note" id="propApplication"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SITE PAGES -->
+      <section id="about-page" class="page-view">
+        <div class="card">
+          <h1>About Ganitacalci</h1>
+          <p>Ganitacalci provides free, browser-based mechanical engineering calculators and metallurgical datasheets for designers, machinists, fabricators, and students using standard IS, ASTM, and ASME reference specifications.</p>
+        </div>
+      </section>
+
+      <section id="contact-page" class="page-view">
+        <div class="card">
+          <h1>Contact Us</h1>
+          <p>For feedback or new mechanical calculator requests, email: <strong>support@ganitacalci.in</strong></p>
+        </div>
+      </section>
+
+      <section id="privacy-page" class="page-view">
+        <div class="card">
+          <h1>Privacy Policy</h1>
+          <p>All calculations run directly in your browser without storing personal input data. Standard cookies may be used for analytics and advertising services.</p>
+        </div>
+      </section>
+
+      <section id="disclaimer-page" class="page-view">
+        <div class="card">
+          <h1>Engineering Disclaimer</h1>
+          <p>All weight calculations, mechanical properties, and chemical compositions are standard reference values for preliminary engineering design. Always verify critical procurement and structural specifications against certified supplier Mill Test Reports (MTR).</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // 1. Single-Page Switcher
+    const sidebarCol = document.getElementById("sidebarCol");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const menuToggle = document.getElementById("menuToggle");
+    const navItems = document.querySelectorAll(".nav-item");
+    const pageViews = document.querySelectorAll(".page-view");
+
+    function openPage(pageId) {
+      pageViews.forEach((p) => p.classList.remove("active"));
+      navItems.forEach((btn) => btn.classList.remove("active"));
+
+      const targetPage = document.getElementById(pageId);
+      const targetBtn = document.querySelector(`.nav-item[data-target="${pageId}"]`);
+      if (targetPage) targetPage.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+
+      sidebarCol.classList.remove("open");
+      sidebarOverlay.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navItems.forEach((btn) => btn.addEventListener("click", () => openPage(btn.dataset.target)));
+    menuToggle.addEventListener("click", () => {
+      sidebarCol.classList.toggle("open");
+      sidebarOverlay.classList.toggle("open");
+    });
+    sidebarOverlay.addEventListener("click", () => {
+      sidebarCol.classList.remove("open");
+      sidebarOverlay.classList.remove("open");
+    });
+
+    // 2. Aluminum Temper Database (Updates Mechanical Properties dynamically)
+    const ALUMINUM_TEMPERS = {
+      "2014": [
+        { code: "T6", name: "T6 — Solution Heat Treated & Artificially Aged", uts: "485 MPa", ys: "415 MPa", elong: "13%", hb: "135 HB", modulus: "73.1 GPa", note: "Peak strength for heavy-duty aerospace and structural forgings." },
+        { code: "T651", name: "T651 — T6 + Stress-Relieved by Stretching", uts: "485 MPa", ys: "415 MPa", elong: "13%", hb: "135 HB", modulus: "73.1 GPa", note: "Stretched 1–3% after quenching to minimize distortion during CNC machining." },
+        { code: "T6511", name: "T6511 — T6 + Stretched & Straightened Extrusion", uts: "485 MPa", ys: "415 MPa", elong: "13%", hb: "135 HB", modulus: "73.1 GPa", note: "Standard temper for extruded rods, bars, and structural shapes." },
+        { code: "T4", name: "T4 — Solution Treated & Naturally Aged", uts: "425 MPa", ys: "290 MPa", elong: "20%", hb: "105 HB", modulus: "72.4 GPa", note: "Higher formability before final artificial aging." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "185 MPa", ys: "95 MPa", elong: "18%", hb: "45 HB", modulus: "72.4 GPa", note: "Maximum ductility for severe forming operations." }
+      ],
+      "2017": [
+        { code: "T4", name: "T4 — Solution Heat Treated & Naturally Aged", uts: "425 MPa", ys: "275 MPa", elong: "22%", hb: "105 HB", modulus: "72.4 GPa", note: "Classic Duralumin temper for rivets, fasteners, and screw-machine parts." },
+        { code: "T451", name: "T451 — T4 + Stress-Relieved by Stretching", uts: "425 MPa", ys: "275 MPa", elong: "22%", hb: "105 HB", modulus: "72.4 GPa", note: "Dimensionally stable rolled bar and plate condition." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "180 MPa", ys: "70 MPa", elong: "22%", hb: "45 HB", modulus: "72.4 GPa", note: "Softened condition for cold heading and forming." }
+      ],
+      "2024": [
+        { code: "T3", name: "T3 — Solution Treated, Cold Worked & Naturally Aged", uts: "485 MPa", ys: "345 MPa", elong: "18%", hb: "120 HB", modulus: "73.1 GPa", note: "High fatigue resistance for aircraft skins and fuselage structures." },
+        { code: "T351", name: "T351 — T3 + Stress-Relieved by Stretching", uts: "470 MPa", ys: "325 MPa", elong: "20%", hb: "120 HB", modulus: "73.1 GPa", note: "Standard machined plate and bar temper." },
+        { code: "T851", name: "T851 — Solution Treated, Stretched & Artificially Aged", uts: "485 MPa", ys: "450 MPa", elong: "6%", hb: "128 HB", modulus: "73.1 GPa", note: "Elevated temperature stability and high yield strength." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "185 MPa", ys: "75 MPa", elong: "20%", hb: "47 HB", modulus: "73.1 GPa", note: "Maximum workability before heat treatment." }
+      ],
+      "3003": [
+        { code: "H14", name: "H14 — Strain Hardened (Half Hard)", uts: "150 MPa", ys: "145 MPa", elong: "8%", hb: "40 HB", modulus: "68.9 GPa", note: "Most common sheet temper for chemical equipment and ductwork." },
+        { code: "H18", name: "H18 — Strain Hardened (Full Hard)", uts: "200 MPa", ys: "185 MPa", elong: "4%", hb: "55 HB", modulus: "68.9 GPa", note: "Maximum cold-worked strength for non-heat-treatable 3003." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "110 MPa", ys: "42 MPa", elong: "30%", hb: "28 HB", modulus: "68.9 GPa", note: "Deep drawing and spinning applications." }
+      ],
+      "4043": [
+        { code: "O", name: "O — Annealed Filler Wire / Rod", uts: "145 MPa", ys: "55 MPa", elong: "22%", hb: "38 HB", modulus: "71.0 GPa", note: "Standard silicon-alloy welding wire and brazing condition." },
+        { code: "F", name: "F — As Fabricated", uts: "165 MPa", ys: "70 MPa", elong: "18%", hb: "42 HB", modulus: "71.0 GPa", note: "As-drawn or cast condition." }
+      ],
+      "5052": [
+        { code: "H32", name: "H32 — Strain Hardened & Stabilized (Quarter Hard)", uts: "230 MPa", ys: "195 MPa", elong: "12%", hb: "60 HB", modulus: "70.3 GPa", note: "Best balance of bending formability and marine corrosion resistance." },
+        { code: "H34", name: "H34 — Strain Hardened & Stabilized (Half Hard)", uts: "260 MPa", ys: "215 MPa", elong: "10%", hb: "68 HB", modulus: "70.3 GPa", note: "Higher strength sheet and plate." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "195 MPa", ys: "90 MPa", elong: "25%", hb: "47 HB", modulus: "70.3 GPa", note: "Complex sheet metal forming." }
+      ],
+      "5056": [
+        { code: "H32", name: "H32 — Strain Hardened & Stabilized (Quarter Hard)", uts: "305 MPa", ys: "220 MPa", elong: "15%", hb: "75 HB", modulus: "71.0 GPa", note: "High-magnesium alloy for rivets, cable sheathing, and screens." },
+        { code: "H34", name: "H34 — Strain Hardened & Stabilized (Half Hard)", uts: "345 MPa", ys: "260 MPa", elong: "12%", hb: "85 HB", modulus: "71.0 GPa", note: "Increased tensile strength for marine and industrial fasteners." },
+        { code: "H18", name: "H18 — Strain Hardened (Full Hard)", uts: "435 MPa", ys: "405 MPa", elong: "6%", hb: "105 HB", modulus: "71.0 GPa", note: "Maximum cold-worked strength for wire and spring pins." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "290 MPa", ys: "150 MPa", elong: "35%", hb: "65 HB", modulus: "71.0 GPa", note: "Soft condition for cold heading rivets." }
+      ],
+      "5083": [
+        { code: "H116", name: "H116 — Special Marine Corrosion-Resistant Temper", uts: "315 MPa", ys: "228 MPa", elong: "16%", hb: "85 HB", modulus: "70.3 GPa", note: "Exfoliation-resistant temper for shipbuilding hulls." },
+        { code: "H321", name: "H321 — Strain Hardened & Stabilized Marine Plate", uts: "315 MPa", ys: "228 MPa", elong: "16%", hb: "85 HB", modulus: "70.3 GPa", note: "Standard structural marine plate temper." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "290 MPa", ys: "145 MPa", elong: "22%", hb: "75 HB", modulus: "70.3 GPa", note: "Weldable pressure vessels and tanks." }
+      ],
+      "6061": [
+        { code: "T6", name: "T6 — Solution Heat Treated & Artificially Aged", uts: "310 MPa", ys: "276 MPa", elong: "12%", hb: "95 HB", modulus: "68.9 GPa", note: "Most widely used general structural and CNC machining temper." },
+        { code: "T651", name: "T651 — T6 + Stress-Relieved by Stretching", uts: "310 MPa", ys: "276 MPa", elong: "12%", hb: "95 HB", modulus: "68.9 GPa", note: "Best for precision CNC plates and deep pockets to prevent warping." },
+        { code: "T6511", name: "T6511 — T6 + Stretched & Straightened Extrusion", uts: "310 MPa", ys: "276 MPa", elong: "12%", hb: "95 HB", modulus: "68.9 GPa", note: "Standard temper for extruded bars, angles, and I-beams." },
+        { code: "T4", name: "T4 — Solution Treated & Naturally Aged", uts: "240 MPa", ys: "145 MPa", elong: "22%", hb: "65 HB", modulus: "68.9 GPa", note: "Formable condition that can be bent tight and oven-aged to T6 later." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "125 MPa", ys: "55 MPa", elong: "25%", hb: "30 HB", modulus: "68.9 GPa", note: "Maximum softness for severe bending or hydroforming." }
+      ],
+      "6063": [
+        { code: "T5", name: "T5 — Cooled from Extrusion & Artificially Aged", uts: "185 MPa", ys: "145 MPa", elong: "12%", hb: "60 HB", modulus: "68.3 GPa", note: "Standard architectural extrusion temper." },
+        { code: "T6", name: "T6 — Solution Heat Treated & Artificially Aged", uts: "240 MPa", ys: "215 MPa", elong: "12%", hb: "73 HB", modulus: "68.3 GPa", note: "Higher strength structural tubing and pipe." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "90 MPa", ys: "48 MPa", elong: "25%", hb: "25 HB", modulus: "68.3 GPa", note: "Bending and forming temper." }
+      ],
+      "6082": [
+        { code: "T6", name: "T6 — Solution Heat Treated & Artificially Aged", uts: "310 MPa", ys: "260 MPa", elong: "10%", hb: "95 HB", modulus: "70.0 GPa", note: "Highest strength 6xxx series structural alloy (bridges, cranes)." },
+        { code: "T651", name: "T651 — T6 + Stress-Relieved by Stretching", uts: "310 MPa", ys: "260 MPa", elong: "10%", hb: "95 HB", modulus: "70.0 GPa", note: "Machined structural plate." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "130 MPa", ys: "60 MPa", elong: "27%", hb: "35 HB", modulus: "70.0 GPa", note: "Annealed condition." }
+      ],
+      "7050": [
+        { code: "T7451", name: "T7451 — Overaged & Stretched Plate", uts: "524 MPa", ys: "469 MPa", elong: "11%", hb: "142 HB", modulus: "71.7 GPa", note: "High stress-corrosion cracking resistance in thick aerospace sections." },
+        { code: "T7651", name: "T7651 — Overaged for Exfoliation Resistance", uts: "550 MPa", ys: "490 MPa", elong: "11%", hb: "148 HB", modulus: "71.7 GPa", note: "Higher strength than T7451 with strong corrosion protection." }
+      ],
+      "7075": [
+        { code: "T6", name: "T6 — Solution Heat Treated & Artificially Aged", uts: "572 MPa", ys: "503 MPa", elong: "11%", hb: "150 HB", modulus: "71.7 GPa", note: "Maximum strength aerospace/tooling temper." },
+        { code: "T651", name: "T651 — T6 + Stress-Relieved by Stretching", uts: "572 MPa", ys: "503 MPa", elong: "11%", hb: "150 HB", modulus: "71.7 GPa", note: "Preferred temper for CNC machining thick 7075 plates without bowing." },
+        { code: "T73", name: "T73 — Overaged for Stress-Corrosion Resistance", uts: "505 MPa", ys: "435 MPa", elong: "13%", hb: "135 HB", modulus: "71.7 GPa", note: "Eliminates stress-corrosion cracking in harsh environments." },
+        { code: "T7651", name: "T7651 — Overaged for Exfoliation Resistance", uts: "538 MPa", ys: "470 MPa", elong: "11%", hb: "142 HB", modulus: "71.7 GPa", note: "Balanced strength and exfoliation corrosion resistance." },
+        { code: "O", name: "O — Fully Annealed (Soft)", uts: "228 MPa", ys: "103 MPa", elong: "17%", hb: "60 HB", modulus: "71.7 GPa", note: "Softened condition for forming prior to heat treatment." }
+      ]
+    };
+
+    // 3. Complete Mechanical & Chemical Properties Database for All Grades
+    const MATERIAL_PROPERTIES = {
+      a36: {
+        title: "Mild / Carbon Steel — ASTM A36 / IS 2062 E250",
+        subtitle: "Low-Carbon Structural Steel",
+        standard: "ASTM A36 / IS 2062",
+        mech: { uts: "400 – 550 MPa", ys: "250 MPa (min)", elong: "20 – 23%", hardness: "119 – 159 HB", modulus: "200 GPa" },
+        chem: { C: "0.25% max", Mn: "0.80–1.20%", Si: "0.40% max", P: "0.04% max", S: "0.05% max", Cu: "0.20% min", Fe: "Balance" },
+        app: "Used for structural I-beams, channels, angles, base plates, bridges, and welded fabrication."
+      },
+      en8: {
+        title: "Medium Carbon Steel — EN8 / C45 / AISI 1045",
+        subtitle: "Unalloyed Engineering Medium-Carbon Steel",
+        standard: "BS 970 EN8 / AISI 1045",
+        mech: { uts: "550 – 700 MPa", ys: "310 – 450 MPa", elong: "16%", hardness: "170 – 210 HB", modulus: "205 GPa" },
+        chem: { C: "0.42–0.50%", Mn: "0.60–0.90%", Si: "0.15–0.35%", P: "0.04% max", S: "0.05% max", Fe: "Balance" },
+        app: "Commonly used for shafts, axles, gears, studs, bolts, and induction-hardened machine parts."
+      },
+      en24: {
+        title: "Nickel-Chromium-Molybdenum Alloy Steel — EN24 / AISI 4340",
+        subtitle: "High-Tensile Quenched & Tempered Alloy Steel",
+        standard: "BS 970 EN24 / AISI 4340",
+        mech: { uts: "850 – 1,000 MPa", ys: "680 MPa (min)", elong: "13%", hardness: "248 – 302 HB", modulus: "205 GPa" },
+        chem: { C: "0.36–0.44%", Cr: "1.00–1.40%", Ni: "1.30–1.70%", Mo: "0.20–0.35%", Mn: "0.45–0.70%", Si: "0.10–0.35%", Fe: "Balance" },
+        app: "Heavy-duty transmission shafts, aircraft landing gear, power gears, and high-stress fasteners."
+      },
+      d2: {
+        title: "High-Carbon High-Chromium Tool Steel — AISI D2",
+        subtitle: "Air-Hardening Cold-Work Tool Steel",
+        standard: "ASTM A681 D2 / DIN 1.2379",
+        mech: { uts: "1,700 – 1,950 MPa", ys: "1,400 – 1,650 MPa", elong: "1 – 2%", hardness: "58 – 62 HRC", modulus: "210 GPa" },
+        chem: { C: "1.40–1.60%", Cr: "11.0–13.0%", Mo: "0.70–1.20%", V: "1.10% max", Mn: "0.60% max", Si: "0.60% max", Fe: "Balance" },
+        app: "Blanking and forming dies, punches, shear blades, slitting cutters, and thread rolling dies."
+      },
+      en45: {
+        title: "Silico-Manganese Spring Steel — EN45 / AISI 5160",
+        subtitle: "High-Elasticity Spring & Suspension Steel",
+        standard: "BS 970 EN45 / SAE 9260",
+        mech: { uts: "1,250 – 1,550 MPa", ys: "1,050 – 1,300 MPa", elong: "7 – 9%", hardness: "380 – 450 HB", modulus: "205 GPa" },
+        chem: { C: "0.55–0.65%", Si: "1.50–2.00%", Mn: "0.70–1.00%", P: "0.035% max", S: "0.035% max", Fe: "Balance" },
+        app: "Leaf springs, coil springs, railway suspension springs, and heavy-duty torsion bars."
+      },
+      ss304: {
+        title: "Austenitic Stainless Steel — AISI 304 / 304L",
+        subtitle: "18-8 Chromium-Nickel Austenitic Grade (Non-Magnetic)",
+        standard: "ASTM A240 / UNS S30400",
+        mech: { uts: "515 – 620 MPa", ys: "205 – 290 MPa", elong: "40%", hardness: "123 – 201 HB", modulus: "193 GPa" },
+        chem: { Cr: "18.0–20.0%", Ni: "8.0–10.5%", Mn: "2.0% max", Si: "0.75% max", C: "0.08% max", N: "0.10% max", Fe: "Balance" },
+        app: "Food & dairy equipment, chemical tanks, piping, heat exchangers, and architectural hardware."
+      },
+      ss316: {
+        title: "Austenitic Stainless Steel — AISI 316 / 316L",
+        subtitle: "Molybdenum-Bearing Marine Austenitic Grade",
+        standard: "ASTM A240 / UNS S31600",
+        mech: { uts: "515 – 620 MPa", ys: "205 – 290 MPa", elong: "40%", hardness: "149 – 217 HB", modulus: "193 GPa" },
+        chem: { Cr: "16.0–18.0%", Ni: "10.0–14.0%", Mo: "2.0–3.0%", Mn: "2.0% max", Si: "0.75% max", C: "0.08% max", Fe: "Balance" },
+        app: "Marine hardware, chloride environments, pharmaceutical vessels, and offshore valves."
+      },
+      ss321: {
+        title: "Austenitic Stainless Steel — AISI 321",
+        subtitle: "Titanium-Stabilized Austenitic Grade",
+        standard: "ASTM A240 / UNS S32100",
+        mech: { uts: "515 MPa (min)", ys: "205 MPa (min)", elong: "40%", hardness: "217 HB max", modulus: "193 GPa" },
+        chem: { Cr: "17.0–19.0%", Ni: "9.0–12.0%", Ti: "5×C – 0.70%", Mn: "2.0% max", Si: "0.75% max", C: "0.08% max", Fe: "Balance" },
+        app: "Aircraft exhaust stacks, thermal oxidizers, expansion joints, and high-temperature welded parts."
+      },
+      ss310: {
+        title: "Austenitic Stainless Steel — AISI 310 / 310S",
+        subtitle: "High-Temperature Oxidation-Resistant Grade",
+        standard: "ASTM A240 / UNS S31000",
+        mech: { uts: "515 MPa (min)", ys: "205 MPa (min)", elong: "40%", hardness: "217 HB max", modulus: "200 GPa" },
+        chem: { Cr: "24.0–26.0%", Ni: "19.0–22.0%", Mn: "2.0% max", Si: "1.50% max", C: "0.25% max", Fe: "Balance" },
+        app: "Furnace linings, radiant tubes, burner nozzles, and heat-treatment baskets up to 1,100 °C."
+      },
+      ss201: {
+        title: "Austenitic Stainless Steel — AISI 201 / 202",
+        subtitle: "Manganese-Nitrogen Austenitic Grade",
+        standard: "ASTM A240 / UNS S20100",
+        mech: { uts: "515 – 685 MPa", ys: "260 – 310 MPa", elong: "40%", hardness: "217 HB max", modulus: "197 GPa" },
+        chem: { Cr: "16.0–18.0%", Mn: "5.5–7.5%", Ni: "3.5–5.5%", N: "0.25% max", Si: "1.0% max", C: "0.15% max", Fe: "Balance" },
+        app: "Kitchen utensils, clamps, railway car trim, and indoor structural tubing."
+      },
+      ss410: {
+        title: "Martensitic Stainless Steel — AISI 410",
+        subtitle: "Hardenable 12% Chromium Martensitic Grade (Magnetic)",
+        standard: "ASTM A276 / UNS S41000",
+        mech: { uts: "480 – 1,200 MPa", ys: "275 – 950 MPa", elong: "12 – 20%", hardness: "180 – 400 HB", modulus: "200 GPa" },
+        chem: { Cr: "11.5–13.5%", C: "0.15% max", Mn: "1.0% max", Si: "1.0% max", P: "0.04% max", S: "0.03% max", Fe: "Balance" },
+        app: "Steam turbine blades, pump shafts, valve seats, bolts, and wear-resistant bushings."
+      },
+      ss420: {
+        title: "Martensitic Stainless Steel — AISI 420",
+        subtitle: "High-Carbon Hardenable Cutlery & Mold Grade (Magnetic)",
+        standard: "ASTM A276 / UNS S42000",
+        mech: { uts: "655 – 1,600 MPa", ys: "345 – 1,350 MPa", elong: "8 – 15%", hardness: "50 – 54 HRC", modulus: "200 GPa" },
+        chem: { Cr: "12.0–14.0%", C: "0.15–0.40%", Mn: "1.0% max", Si: "1.0% max", P: "0.04% max", S: "0.03% max", Fe: "Balance" },
+        app: "Plastic injection molds, surgical instruments, industrial blades, and needle valves."
+      },
+      ss431: {
+        title: "Martensitic Stainless Steel — AISI 431",
+        subtitle: "Nickel-Bearing High-Toughness Martensitic Grade",
+        standard: "ASTM A276 / UNS S43100",
+        mech: { uts: "850 – 1,250 MPa", ys: "650 – 1,000 MPa", elong: "15%", hardness: "260 – 380 HB", modulus: "200 GPa" },
+        chem: { Cr: "15.0–17.0%", Ni: "1.25–2.50%", C: "0.20% max", Mn: "1.0% max", Si: "1.0% max", Fe: "Balance" },
+        app: "Marine propeller shafts, aerospace fittings, high-strength valve stems, and beaters."
+      },
+      ss440c: {
+        title: "Martensitic Stainless Steel — AISI 440C",
+        subtitle: "Ultra-High-Hardness Bearing Martensitic Grade",
+        standard: "ASTM A276 / UNS S44004",
+        mech: { uts: "760 – 1,970 MPa", ys: "450 – 1,900 MPa", elong: "2 – 14%", hardness: "58 – 60 HRC", modulus: "200 GPa" },
+        chem: { Cr: "16.0–18.0%", C: "0.95–1.20%", Mo: "0.75% max", Mn: "1.0% max", Si: "1.0% max", Fe: "Balance" },
+        app: "Precision ball bearings, valve seats, high-wear nozzles, and precision gage blocks."
+      },
+      ss2205: {
+        title: "Duplex Stainless Steel — UNS S32205 / 2205",
+        subtitle: "50/50 Austenitic-Ferritic High-Strength Grade",
+        standard: "ASTM A240 / UNS S32205",
+        mech: { uts: "655 MPa (min)", ys: "450 MPa (min)", elong: "25%", hardness: "293 HB max", modulus: "200 GPa" },
+        chem: { Cr: "22.0–23.0%", Ni: "4.5–6.5%", Mo: "3.0–3.5%", N: "0.14–0.20%", Mn: "2.0% max", C: "0.03% max", Fe: "Balance" },
+        app: "Desalination plants, subsea oil & gas pipelines, chemical tankers, and pressure vessels."
+      },
+      al2014: {
+        title: "Aluminum Alloy 2014",
+        subtitle: "2xxx Series Copper-Bearing High-Strength Structural Alloy",
+        standard: "ASTM B211 / AA 2014",
+        chem: { Cu: "3.9–5.0%", Si: "0.50–1.2%", Mn: "0.40–1.2%", Mg: "0.20–0.80%", Fe: "0.70% max", Zn: "0.25% max", Al: "Balance" },
+        app: "Heavy-duty aerospace forgings, truck frames, military vehicles, and structural fittings."
+      },
+      al2017: {
+        title: "Aluminum Alloy 2017 (Duralumin)",
+        subtitle: "2xxx Series Copper-Magnesium Aerospace & Fastener Alloy",
+        standard: "ASTM B211 / AA 2017",
+        chem: { Cu: "3.5–4.5%", Mg: "0.40–0.80%", Mn: "0.40–1.0%", Si: "0.20–0.80%", Fe: "0.70% max", Cr: "0.10% max", Al: "Balance" },
+        app: "Aircraft rivets, structural fasteners, pulleys, hydraulic fittings, and screw-machine parts."
+      },
+      al2024: {
+        title: "Aluminum Alloy 2024",
+        subtitle: "2xxx Series High-Fatigue Aerospace Alloy",
+        standard: "ASTM B209 / AA 2024",
+        chem: { Cu: "3.8–4.9%", Mg: "1.2–1.8%", Mn: "0.30–0.90%", Si: "0.50% max", Fe: "0.50% max", Cr: "0.10% max", Al: "Balance" },
+        app: "Aircraft wing and fuselage skins, tension structural members, and precision aerospace gears."
+      },
+      al3003: {
+        title: "Aluminum Alloy 3003",
+        subtitle: "3xxx Series Manganese General-Purpose Alloy",
+        standard: "ASTM B209 / AA 3003",
+        chem: { Mn: "1.0–1.5%", Cu: "0.05–0.20%", Fe: "0.70% max", Si: "0.60% max", Zn: "0.10% max", Al: "Balance" },
+        app: "Chemical storage tanks, heat exchanger fins, HVAC ductwork, and sheet metal enclosures."
+      },
+      al4043: {
+        title: "Aluminum Alloy 4043",
+        subtitle: "4xxx Series Silicon Welding & Brazing Alloy",
+        standard: "AWS A5.10 / AA 4043",
+        chem: { Si: "4.5–6.0%", Fe: "0.80% max", Cu: "0.30% max", Mn: "0.05% max", Mg: "0.05% max", Zn: "0.10% max", Al: "Balance" },
+        app: "MIG/TIG welding filler wire for 6xxx series alloys and automotive brazing components."
+      },
+      al5052: {
+        title: "Aluminum Alloy 5052",
+        subtitle: "5xxx Series Magnesium Marine & Sheet Metal Alloy",
+        standard: "ASTM B209 / AA 5052",
+        chem: { Mg: "2.2–2.8%", Cr: "0.15–0.35%", Fe: "0.40% max", Si: "0.25% max", Cu: "0.10% max", Mn: "0.10% max", Al: "Balance" },
+        app: "Marine fuel tanks, boat hulls, electronic chassis, hydraulic tubing, and bent sheet brackets."
+      },
+      al5056: {
+        title: "Aluminum Alloy 5056",
+        subtitle: "5xxx Series High-Magnesium Wire, Rivet & Screen Alloy",
+        standard: "ASTM B211 / AA 5056",
+        chem: { Mg: "4.5–5.6%", Mn: "0.05–0.20%", Cr: "0.05–0.20%", Fe: "0.40% max", Si: "0.30% max", Cu: "0.10% max", Al: "Balance" },
+        app: "Blind rivets, wire mesh screens, cable sheathing, zipper teeth, and marine fasteners."
+      },
+      al5083: {
+        title: "Aluminum Alloy 5083",
+        subtitle: "5xxx Series High-Strength Weldable Marine Plate",
+        standard: "ASTM B928 / AA 5083",
+        chem: { Mg: "4.0–4.9%", Mn: "0.40–1.0%", Cr: "0.05–0.25%", Fe: "0.40% max", Si: "0.40% max", Ti: "0.15% max", Al: "Balance" },
+        app: "Shipbuilding hulls, LNG cryogenic tanks, pressure vessels, and armored vehicle bodies."
+      },
+      al6061: {
+        title: "Aluminum Alloy 6061",
+        subtitle: "6xxx Series Magnesium-Silicon Structural & CNC Alloy",
+        standard: "ASTM B221 / AA 6061",
+        chem: { Mg: "0.80–1.2%", Si: "0.40–0.80%", Cu: "0.15–0.40%", Cr: "0.04–0.35%", Fe: "0.70% max", Zn: "0.25% max", Al: "Balance" },
+        app: "CNC machined components, structural I-beams, robotic frames, marine fittings, and piping."
+      },
+      al6063: {
+        title: "Aluminum Alloy 6063",
+        subtitle: "6xxx Series Architectural & Smooth-Finish Extrusion Alloy",
+        standard: "ASTM B221 / AA 6063",
+        chem: { Mg: "0.45–0.90%", Si: "0.20–0.60%", Fe: "0.35% max", Cr: "0.10% max", Cu: "0.10% max", Zn: "0.10% max", Al: "Balance" },
+        app: "Anodized architectural profiles, heat sinks, pneumatic cylinder tubes, and window frames."
+      },
+      al6082: {
+        title: "Aluminum Alloy 6082",
+        subtitle: "6xxx Series High-Strength European/IS Structural Alloy",
+        standard: "EN 573-3 / AA 6082",
+        chem: { Si: "0.70–1.3%", Mg: "0.60–1.2%", Mn: "0.40–1.0%", Fe: "0.50% max", Cr: "0.25% max", Zn: "0.20% max", Al: "Balance" },
+        app: "Heavy-duty trusses, cranes, bridges, transport railcars, and high-stress machined parts."
+      },
+      al7050: {
+        title: "Aluminum Alloy 7050",
+        subtitle: "7xxx Series Thick-Section Aerospace Alloy",
+        standard: "AMS 4050 / AA 7050",
+        chem: { Zn: "5.7–6.7%", Cu: "2.0–2.6%", Mg: "1.9–2.6%", Zr: "0.08–0.15%", Fe: "0.15% max", Si: "0.12% max", Al: "Balance" },
+        app: "Thick aerospace bulkhead plates, fuselage frames, and wing spars requiring low quench sensitivity."
+      },
+      al7075: {
+        title: "Aluminum Alloy 7075",
+        subtitle: "7xxx Series Ultra-High-Strength Zinc Aerospace Alloy",
+        standard: "ASTM B209 / AA 7075",
+        chem: { Zn: "5.1–6.1%", Mg: "2.1–2.9%", Cu: "1.2–2.0%", Cr: "0.18–0.28%", Fe: "0.50% max", Si: "0.40% max", Al: "Balance" },
+        app: "Aerospace structural components, blow-mold tooling, high-stress gears, and defense hardware."
+      },
+      c110: {
+        title: "Electrolytic Tough Pitch Copper — C11000 (ETP)",
+        subtitle: "High-Conductivity Pure Copper",
+        standard: "ASTM B152 / UNS C11000",
+        mech: { uts: "220 – 380 MPa", ys: "69 – 345 MPa", elong: "4 – 45%", hardness: "40 – 115 HB", modulus: "117 GPa" },
+        chem: { Cu: "99.90% min", O: "0.04% max" },
+        app: "Electrical busbars, switchgear conductors, heat-exchanger coils, gaskets, and grounding straps."
+      },
+      c360: {
+        title: "Free-Cutting Brass — C36000",
+        subtitle: "High-Machinability Copper-Zinc-Lead Alloy",
+        standard: "ASTM B16 / UNS C36000",
+        mech: { uts: "338 – 469 MPa", ys: "124 – 310 MPa", elong: "18 – 53%", hardness: "60 – 100 HB", modulus: "97 GPa" },
+        chem: { Cu: "60.0–63.0%", Pb: "2.5–3.7%", Fe: "0.35% max", Zn: "Balance" },
+        app: "CNC screw-machine fittings, pneumatic valves, bushings, gears, and precision nozzles."
+      },
+      castiron: {
+        title: "Grey & Ductile Cast Iron (FG 260 / SG 400)",
+        subtitle: "Vibration-Damping Cast Ferrous Alloy",
+        standard: "IS 210 / ASTM A48 / A536",
+        mech: { uts: "250 – 450 MPa", ys: "165 – 310 MPa", elong: "1 – 15%", hardness: "150 – 230 HB", modulus: "110 – 165 GPa" },
+        chem: { C: "3.0–3.6%", Si: "1.8–2.8%", Mn: "0.40–0.80%", P: "0.15% max", S: "0.10% max", Fe: "Balance" },
+        app: "Machine tool beds, pump housings, engine blocks, flywheels, and heavy gearboxes."
+      },
+      ti64: {
+        title: "Titanium Grade 5 — Ti-6Al-4V",
+        subtitle: "Alpha-Beta High-Strength Lightweight Titanium Alloy",
+        standard: "ASTM B348 / UNS R56400",
+        mech: { uts: "895 – 950 MPa", ys: "828 – 880 MPa", elong: "10 – 14%", hardness: "334 HB (36 HRC)", modulus: "113.8 GPa" },
+        chem: { Al: "5.50–6.75%", V: "3.50–4.50%", Fe: "0.40% max", O: "0.20% max", C: "0.08% max", N: "0.05% max", Ti: "Balance" },
+        app: "Aerospace turbine components, medical implants, marine shafts, and high-performance racing fasteners."
+      }
+    };
+
+    // 4. Shapes & Calculator Engine
+    const TO_METERS = { mm: 0.001, cm: 0.01, m: 1, in: 0.0254, ft: 0.3048 };
+    const KG_TO_LB = 2.20462262;
+    const M_TO_FT = 3.2808399;
+
+    const SHAPES = {
+      round_bar: {
+        formula: "Area = π × (D / 2)²",
+        fields: [{ id: "d", label: "Diameter (D)", defaultVal: 25 }],
+        svg: `<svg width="100" height="75" viewBox="0 0 120 90"><circle cx="60" cy="45" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/><text x="60" y="49" font-size="12" font-weight="bold" text-anchor="middle">D</text></svg>`,
+        calcAreaM2: (v) => Math.PI * Math.pow(v.d / 2, 2)
+      },
+      flat_plate: {
+        formula: "Area = Width (W) × Thickness (T)",
+        fields: [{ id: "w", label: "Width (W)", defaultVal: 100 }, { id: "t", label: "Thickness (T)", defaultVal: 10 }],
+        svg: `<svg width="100" height="75" viewBox="0 0 120 90"><rect x="20" y="32" width="80" height="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/><text x="60" y="25" font-size="11" font-weight="bold" text-anchor="middle">W</text><text x="108" y="48" font-size="11" font-weight="bold">T</text></svg>`,
+        calcAreaM2: (v) => v.w * v.t
+      },
+      round_pipe: {
+        formula: "Area = π × [ (OD/2)² − ((OD − 2T)/2)² ]",
+        fields: [{ id: "od", label: "Outer Diameter (OD)", defaultVal: 50 }, { id: "t", label: "Wall Thickness (T)", defaultVal: 3 }],
+        svg: `<svg width="100" height="75" viewBox="0 0 120 90"><circle cx="60" cy="45" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/><circle cx="60" cy="45" r="18" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="60" y="13" font-size="10" font-weight="bold" text-anchor="middle">OD</text></svg>`,
+        calcAreaM2: (v) => v.t * 2 >= v.od ? { error: "2 × Wall Thickness must be less than OD." } : Math.PI * (Math.pow(v.od / 2, 2) - Math.pow((v.od - 2 * v.t) / 2, 2))
+      },
+      square_tube: {
+        formula: "Area = W² − (W − 2T)²",
+        fields: [{ id: "w", label: "Side Width (W)", defaultVal: 40 }, { id: "t", label: "Wall Thickness (T)", defaultVal: 3 }],
+        svg: `<svg width="100" height="75" viewBox="0 0 120 90"><rect x="34" y="19" width="52" height="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/><rect x="43" y="28" width="34" height="34" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="60" y="14" font-size="10" font-weight="bold" text-anchor="middle">W</text></svg>`,
+        calcAreaM2: (v) => v.t * 2 >= v.w ? { error: "2 × Wall Thickness must be less than Width." } : v.w * v.w - Math.pow(v.w - 2 * v.t, 2)
+      },
+      angle_iron: {
+        formula: "Area = T × (2A − T)",
+        fields: [{ id: "a", label: "Leg Width (A)", defaultVal: 50 }, { id: "t", label: "Thickness (T)", defaultVal: 5 }],
+        svg: `<svg width="100" height="75" viewBox="0 0 120 90"><path d="M 38 16 L 49 16 L 49 62 L 95 62 L 95 73 L 38 73 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/><text x="26" y="48" font-size="11" font-weight="bold">A</text></svg>`,
+        calcAreaM2: (v) => v.t >= v.a ? { error: "Thickness (T) must be less than Leg Width (A)." } : v.t * (2 * v.a - v.t)
+      },
+      i_section: {
+        formula: "Area = 2 × B × tf + (H − 2 × tf) × tw",
+        fields: [
+          { id: "h", label: "Total Height (H)", defaultVal: 150 },
+          { id: "b", label: "Flange Width (B)", defaultVal: 75 },
+          { id: "tw", label: "Web Thickness (tw)", defaultVal: 5 },
+          { id: "tf", label: "Flange Thickness (tf)", defaultVal: 8 }
+        ],
+        svg: `<svg width="110" height="80" viewBox="0 0 120 90">
+                <path d="M 32 14 L 88 14 L 88 23 L 64 23 L 64 67 L 88 67 L 88 76 L 32 76 L 32 67 L 56 67 L 56 23 L 32 23 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="20" y="49" font-size="11" font-weight="bold">H</text>
+                <text x="60" y="11" font-size="10" font-weight="bold" text-anchor="middle">B</text>
+                <text x="76" y="48" font-size="10" font-weight="bold">tw</text>
+              </svg>`,
+        calcAreaM2: (v) => {
+          if (2 * v.tf >= v.h) return { error: "2 × Flange Thickness (tf) must be less than Total Height (H)." };
+          if (v.tw >= v.b) return { error: "Web Thickness (tw) must be less than Flange Width (B)." };
+          return (2 * v.b * v.tf) + ((v.h - 2 * v.tf) * v.tw);
+        }
+      }
+    };
+
+    let currentShape = "round_bar";
+    const alloySelect = document.getElementById("alloySelect");
+    const temperGroup = document.getElementById("temperGroup");
+    const temperSelect = document.getElementById("temperSelect");
+    const temperNote = document.getElementById("temperNote");
+    const temperSummaryRow = document.getElementById("temperSummaryRow");
+    const activeTemper = document.getElementById("activeTemper");
+    const customDensityGroup = document.getElementById("customDensityGroup");
+    const customDensityInput = document.getElementById("customDensity");
+    const dimensionInputs = document.getElementById("dimensionInputs");
+    const validationError = document.getElementById("validationError");
+    const materialPropertiesCard = document.getElementById("materialPropertiesCard");
+
+    function updateMaterialPropertiesCard() {
+      const selectedOption = alloySelect.options[alloySelect.selectedIndex];
+      const matKey = selectedOption.dataset.mat;
+      const alCode = selectedOption.dataset.al;
+
+      if (!matKey || matKey === "custom" || !MATERIAL_PROPERTIES[matKey]) {
+        materialPropertiesCard.style.display = "none";
+        return;
+      }
+
+      materialPropertiesCard.style.display = "block";
+      const data = MATERIAL_PROPERTIES[matKey];
+
+      // Determine mechanical properties (dynamic for Aluminum tempers, static for Steel/Other)
+      let mech = data.mech;
+      let displayTitle = data.title;
+      if (alCode && ALUMINUM_TEMPERS[alCode]) {
+        const tObj = ALUMINUM_TEMPERS[alCode][parseInt(temperSelect.value, 10) || 0];
+        displayTitle = `${data.title}-${tObj.code}`;
+        mech = {
+          uts: tObj.uts,
+          ys: tObj.ys,
+          elong: tObj.elong,
+          hardness: tObj.hb,
+          modulus: tObj.modulus
+        };
+      }
+
+      document.getElementById("propTitle").textContent = displayTitle;
+      document.getElementById("propSubtitle").textContent = data.subtitle;
+      document.getElementById("propStandard").textContent = data.standard;
+
+      document.getElementById("mechPropsBody").innerHTML = `
+        <tr><th>Ultimate Tensile Strength (UTS)</th><td><strong>${mech.uts}</strong></td></tr>
+        <tr><th>Yield Strength (0.2% Proof)</th><td><strong>${mech.ys}</strong></td></tr>
+        <tr><th>Elongation at Break</th><td><strong>${mech.elong}</strong></td></tr>
+        <tr><th>Hardness</th><td><strong>${mech.hardness}</strong></td></tr>
+        <tr><th>Modulus of Elasticity (E)</th><td><strong>${mech.modulus}</strong></td></tr>
+      `;
+
+      document.getElementById("chemPropsGrid").innerHTML = Object.entries(data.chem).map(([el, pct]) => `
+        <div class="chem-chip">
+          <span>${el}</span>
+          <strong>${pct}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("propApplication").innerHTML = `<strong>Typical Applications:</strong> ${data.app}`;
+    }
+
+    function updateTemperUI() {
+      const selectedOption = alloySelect.options[alloySelect.selectedIndex];
+      const alCode = selectedOption.dataset.al;
+
+      if (alCode && ALUMINUM_TEMPERS[alCode]) {
+        const list = ALUMINUM_TEMPERS[alCode];
+        temperSelect.innerHTML = list.map((t, idx) =>
+          `<option value="${idx}">${alCode}-${t.name}</option>`
+        ).join("");
+        temperGroup.style.display = "block";
+        temperSummaryRow.style.display = "flex";
+        updateTemperDetails();
+      } else {
+        temperGroup.style.display = "none";
+        temperSummaryRow.style.display = "none";
+        updateMaterialPropertiesCard();
+      }
+    }
+
+    function updateTemperDetails() {
+      const selectedOption = alloySelect.options[alloySelect.selectedIndex];
+      const alCode = selectedOption.dataset.al;
+      if (!alCode || !ALUMINUM_TEMPERS[alCode]) return;
+
+      const tObj = ALUMINUM_TEMPERS[alCode][parseInt(temperSelect.value, 10) || 0];
+      temperNote.innerHTML = `<strong>UTS:</strong> ${tObj.uts} | <strong>Yield:</strong> ${tObj.ys} — ${tObj.note}`;
+      activeTemper.textContent = `${alCode}-${tObj.code} (${tObj.uts})`;
+      updateMaterialPropertiesCard();
+    }
+
+    function renderShapeFields(shapeKey) {
+      const cfg = SHAPES[shapeKey];
+      document.getElementById("shapeDiagram").innerHTML = cfg.svg;
+      document.getElementById("formulaText").textContent = "Formula: " + cfg.formula;
+      dimensionInputs.innerHTML = cfg.fields.map(f => `
+        <div class="form-group">
+          <label for="dim_${f.id}">${f.label}</label>
+          <div class="input-row">
+            <input type="number" id="dim_${f.id}" value="${f.defaultVal}" min="0" step="any" />
+            <select id="unit_${f.id}" class="unit-select">
+              <option value="mm" selected>mm</option>
+              <option value="cm">cm</option>
+              <option value="m">m</option>
+              <option value="in">in</option>
+              <option value="ft">ft</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+      dimensionInputs.querySelectorAll("input, select").forEach(el => el.addEventListener("input", calcMetal));
+      calcMetal();
+    }
+
+    function calcMetal() {
+      validationError.style.display = "none";
+      const cfg = SHAPES[currentShape];
+      const density = alloySelect.value === "custom" ? (parseFloat(customDensityInput.value) || 0) : parseFloat(alloySelect.value);
+
+      const dims = {};
+      for (const f of cfg.fields) {
+        const val = Math.max(0, parseFloat(document.getElementById(`dim_${f.id}`).value) || 0);
+        const unit = document.getElementById(`unit_${f.id}`).value;
+        dims[f.id] = val * TO_METERS[unit];
+      }
+
+      const area = cfg.calcAreaM2(dims);
+      if (typeof area === "object" && area.error) {
+        validationError.textContent = area.error;
+        validationError.style.display = "block";
+        document.getElementById("totalKg").textContent = "—";
+        document.getElementById("totalLb").textContent = "Invalid dimensions";
+        return;
+      }
+
+      const lenM = Math.max(0, parseFloat(document.getElementById("lengthVal").value) || 0) * TO_METERS[document.getElementById("lengthUnit").value];
+      const qty = Math.max(1, parseInt(document.getElementById("quantityVal").value, 10) || 1);
+      const kgPerM = area * density;
+      const lbPerFt = (kgPerM * KG_TO_LB) / M_TO_FT;
+      const singleKg = kgPerM * lenM;
+      const singleLb = singleKg * KG_TO_LB;
+      const totalKg = singleKg * qty;
+      const totalLb = singleLb * qty;
+
+      document.getElementById("totalKg").textContent = `${totalKg.toFixed(3)} kg`;
+      document.getElementById("totalLb").textContent = `${totalLb.toFixed(3)} lbs`;
+      document.getElementById("singleWeight").textContent = `${singleKg.toFixed(2)} kg / ${singleLb.toFixed(2)} lbs`;
+      document.getElementById("linearWeight").textContent = `${kgPerM.toFixed(2)} kg/m / ${lbPerFt.toFixed(2)} lb/ft`;
+
+      const price = parseFloat(document.getElementById("priceVal").value);
+      const priceUnit = document.getElementById("priceUnit").value;
+      document.getElementById("totalCost").textContent = price > 0 ? (priceUnit === "kg" ? totalKg * price : totalLb * price).toFixed(2) : "—";
+    }
+
+    document.querySelectorAll(".shape-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".shape-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentShape = btn.dataset.shape;
+        renderShapeFields(currentShape);
+      });
+    });
+
+    alloySelect.addEventListener("change", () => {
+      customDensityGroup.style.display = alloySelect.value === "custom" ? "block" : "none";
+      updateTemperUI();
+      calcMetal();
+    });
+
+    temperSelect.addEventListener("change", updateTemperDetails);
+
+    ["customDensity", "lengthVal", "lengthUnit", "quantityVal", "priceVal", "priceUnit"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcMetal);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      alloySelect.value = "7850";
+      customDensityGroup.style.display = "none";
+      document.getElementById("lengthVal").value = "1";
