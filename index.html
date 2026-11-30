@@ -1,8 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GanitCalci</title>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HCNX3SEJSY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HCNX3SEJSY');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
 <title>Ganitacalci — Mechanical Engineering Calculators</title>
 <style>
 :root{--bg:#f1f5f9;--card:#fff;--bd:#cbd5e1;--txt:#0f172a;--mut:#475569;--pri:#1d4ed8;--hi:#f59e0b}
@@ -343,7 +356,7 @@ function updateMat(){
   const sel=document.getElementById("matSel"),opt=sel.options[sel.selectedIndex],k=opt.dataset.k,al=opt.dataset.a;
   document.getElementById("cBox").style.display=opt.value==="custom"?"block":"none";
   const tb=document.getElementById("tBox"),ts=document.getElementById("tSel");
-  if(al&&T[al]){tb.style.display="block";ts.innerHTML=T[al].map((x,i)=>`<option value="${i}">${x[1]}</option>`).join("")}
+  if(al&&T[al]){tb.style.display="block";ts.innerHTML=T[al].map((x,i)=><option value="${i}">${x[1]}</option>).join("")}
   else{tb.style.display="none";ts.innerHTML=""}
   renderProps(k,al);calc();
 }
@@ -356,7 +369,7 @@ function onTemperChange(){
 function renderProps(k,al){
   const m=M[k]||M.a36;
   document.getElementById("pTitle").textContent=m.t;
-  document.getElementById("pSub").textContent=al?`Aluminum ${al} Series`:m.s;
+  document.getElementById("pSub").textContent=al?Aluminum ${al} Series:m.s;
   document.getElementById("pStd").textContent=m.s;
   let u=m.u,y=m.y,e=m.e,h=m.h,mod=m.m;
   if(al&&T[al]){
@@ -364,13 +377,13 @@ function renderProps(k,al){
     u=tp[2];y=tp[3];e=tp[4];h=tp[5];mod=tp[6];
     document.getElementById("tNote").textContent=tp[7];
     document.getElementById("tRow").style.display="flex";
-    document.getElementById("actT").textContent=`Al ${al}-${tp[0]}`;
+    document.getElementById("actT").textContent=Al ${al}-${tp[0]};
   }else{document.getElementById("tRow").style.display="none"}
   const sel=document.getElementById("matSel");
   const d=sel.value==="custom"?(parseFloat(document.getElementById("cVal").value)||7850):parseFloat(sel.value);
-  document.getElementById("mBody").innerHTML=`<tr><th>Density</th><td>${d.toLocaleString()} kg/m³ (${(d/1000).toFixed(2)} g/cm³)</td></tr><tr><th>Ultimate Tensile Strength</th><td>${u}</td></tr><tr><th>Yield Strength (0.2%)</th><td>${y}</td></tr><tr><th>Elongation at Break</th><td>${e}</td></tr><tr><th>Hardness</th><td>${h}</td></tr><tr><th>Elastic Modulus</th><td>${mod}</td></tr>`;
-  document.getElementById("cChips").innerHTML=m.c.map(x=>`<div class="chip"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
-  document.getElementById("pApp").innerHTML=`<strong>Applications:</strong> ${m.a}`;
+  document.getElementById("mBody").innerHTML=<tr><th>Density</th><td>${d.toLocaleString()} kg/m³ (${(d/1000).toFixed(2)} g/cm³)</td></tr><tr><th>Ultimate Tensile Strength</th><td>${u}</td></tr><tr><th>Yield Strength (0.2%)</th><td>${y}</td></tr><tr><th>Elongation at Break</th><td>${e}</td></tr><tr><th>Hardness</th><td>${h}</td></tr><tr><th>Elastic Modulus</th><td>${mod}</td></tr>;
+  document.getElementById("cChips").innerHTML=m.c.map(x=><div class="chip"><span>${x[0]}</span><strong>${x[1]}</strong></div>).join("");
+  document.getElementById("pApp").innerHTML=<strong>Applications:</strong> ${m.a};
 }
 
 function calc(){
@@ -387,10 +400,10 @@ function calc(){
   else if(cur==="ibeam"){const h=gm("in_ih","un_ih"),b=gm("in_ib","un_ib"),tw=gm("in_itw","un_itw"),tf=gm("in_itf","un_itf");if(tf*2>=h&&h>0)err="2×tf must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=2*(b*tf)+Math.max(0,h-2*tf)*tw}
   if(err){eb.textContent=err;eb.style.display="block";area=0}
   const lin=area*d,sng=lin*len,tot=sng*qty;
-  document.getElementById("totKg").textContent=`${tot.toFixed(3)} kg`;
-  document.getElementById("totLb").textContent=`${(tot*2.20462262).toFixed(3)} lbs`;
-  document.getElementById("sngW").textContent=`${sng.toFixed(2)} kg / ${(sng*2.20462262).toFixed(2)} lbs`;
-  document.getElementById("linW").textContent=`${lin.toFixed(2)} kg/m / ${(lin*0.671968975).toFixed(2)} lb/ft`;
+  document.getElementById("totKg").textContent=${tot.toFixed(3)} kg;
+  document.getElementById("totLb").textContent=${(tot*2.20462262).toFixed(3)} lbs;
+  document.getElementById("sngW").textContent=${sng.toFixed(2)} kg / ${(sng*2.20462262).toFixed(2)} lbs;
+  document.getElementById("linW").textContent=${lin.toFixed(2)} kg/m / ${(lin*0.671968975).toFixed(2)} lb/ft;
 }
 
 function resetCalc(){
