@@ -23,7 +23,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 h1,h2{font-size:1.3rem;margin-bottom:6px}h3{font-size:1rem;color:#1e3a8a;margin-bottom:8px}
 p{color:var(--mut);font-size:.9rem;margin-bottom:12px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
-.s-btn{background:#f8fafc;border:1px solid var(--bd);border-radius:6px;padding:8px 4px;font-size:.83rem;font-weight:600;cursor:pointer;transition:all .15s}
+.s-btn{background:#f8fafc;border:1px solid var(--bd);border-radius:6px;padding:9px 4px;font-size:.83rem;font-weight:600;cursor:pointer;touch-action:manipulation}
 .s-btn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
 .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
 .fg{margin-bottom:11px}label{display:block;font-size:.84rem;font-weight:700;margin-bottom:4px;color:#1e293b}
@@ -59,19 +59,19 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid #e2e8f0}
 </head>
 <body>
 <header class="top-bar">
-  <div><button type="button" class="menu-btn" id="mBtn">☰ Calculators</button><a href="#calc" class="brand" onclick="showView('calc');return false">GANITA<span>CALCI</span></a></div>
+  <div><button type="button" class="menu-btn" onclick="toggleMenu()">☰ Calculators</button><a href="#calc" class="brand" onclick="showView('calc');return false">GANITA<span>CALCI</span></a></div>
   <small style="color:#cbd5e1">Mechanical Engineering</small>
 </header>
-<div class="ov" id="ov"></div>
+<div class="ov" id="ov" onclick="toggleMenu()"></div>
 <div class="layout">
   <aside class="side" id="side">
     <div class="g-title">Mechanical Calculators</div>
-    <button type="button" class="nav-btn active" data-v="calc">Metal Weight Calculator</button>
+    <button type="button" class="nav-btn active" data-v="calc" onclick="showView('calc')">Metal Weight Calculator</button>
     <div class="g-title">Site Pages</div>
-    <button type="button" class="nav-btn" data-v="about">About Us</button>
-    <button type="button" class="nav-btn" data-v="contact">Contact Us</button>
-    <button type="button" class="nav-btn" data-v="privacy">Privacy Policy</button>
-    <button type="button" class="nav-btn" data-v="disc">Disclaimer</button>
+    <button type="button" class="nav-btn" data-v="about" onclick="showView('about')">About Us</button>
+    <button type="button" class="nav-btn" data-v="contact" onclick="showView('contact')">Contact Us</button>
+    <button type="button" class="nav-btn" data-v="privacy" onclick="showView('privacy')">Privacy Policy</button>
+    <button type="button" class="nav-btn" data-v="disc" onclick="showView('disc')">Disclaimer</button>
   </aside>
   <main class="main">
     <section id="calc" class="view active">
@@ -79,14 +79,327 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid #e2e8f0}
         <h1>Metal Weight Calculator</h1>
         <p>Select shape, grade, and temper condition, enter required physical dimensions, and view weight with mechanical and chemical properties.</p>
         <div class="tabs">
-          <button type="button" class="s-btn active" data-s="round">Round Bar</button>
-          <button type="button" class="s-btn" data-s="plate">Flat Plate</button>
-          <button type="button" class="s-btn" data-s="pipe">Round Pipe</button>
-          <button type="button" class="s-btn" data-s="tube">Square Tube</button>
-          <button type="button" class="s-btn" data-s="angle">Angle Iron</button>
-          <button type="button" class="s-btn" data-s="ibeam">I-Section (Beam)</button>
+          <button type="button" class="s-btn active" data-s="round" onclick="setShape('round')">Round Bar</button>
+          <button type="button" class="s-btn" data-s="plate" onclick="setShape('plate')">Flat Plate</button>
+          <button type="button" class="s-btn" data-s="pipe" onclick="setShape('pipe')">Round Pipe</button>
+          <button type="button" class="s-btn" data-s="tube" onclick="setShape('tube')">Square Tube</button>
+          <button type="button" class="s-btn" data-s="angle" onclick="setShape('angle')">Angle Iron</button>
+          <button type="button" class="s-btn" data-s="ibeam" onclick="setShape('ibeam')">I-Section (Beam)</button>
         </div>
         <div class="grid">
           <div>
             <div class="fg"><label for="matSel">Material / Steel & Aluminum Grade</label>
-              <select id
+              <select id="matSel" onchange="updateMat()">
+                <optgroup label="Carbon & Alloy Steels">
+                  <option value="7850" data-k="a36" selected>Mild / Carbon Steel — A36 / IS 2062</option>
+                  <option value="7840" data-k="en8">Medium Carbon Steel — EN8 / C45 / 1045</option>
+                  <option value="7850" data-k="en24">Alloy Steel — EN24 / AISI 4340 / 4140</option>
+                  <option value="7700" data-k="d2">Tool Steel — AISI D2 / H13</option>
+                  <option value="7830" data-k="en45">Spring Steel — EN45 / AISI 5160</option>
+                </optgroup>
+                <optgroup label="Austenitic Stainless Steel (300 Series)">
+                  <option value="7930" data-k="ss304">Austenitic SS 304 / 304L</option>
+                  <option value="7980" data-k="ss316">Austenitic SS 316 / 316L</option>
+                  <option value="7900" data-k="ss321">Austenitic SS 321</option>
+                  <option value="7890" data-k="ss310">Austenitic SS 310 / 310S</option>
+                  <option value="7810" data-k="ss201">Austenitic SS 201 / 202</option>
+                </optgroup>
+                <optgroup label="Martensitic & Duplex Stainless Steel">
+                  <option value="7740" data-k="ss410">Martensitic SS 410</option>
+                  <option value="7750" data-k="ss420">Martensitic SS 420</option>
+                  <option value="7710" data-k="ss431">Martensitic SS 431</option>
+                  <option value="7650" data-k="ss440c">Martensitic SS 440C</option>
+                  <option value="7805" data-k="ss2205">Duplex Stainless Steel 2205</option>
+                </optgroup>
+                <optgroup label="Aluminum 2xxx Series">
+                  <option value="2800" data-k="al2014" data-a="2014">Aluminum 2014</option>
+                  <option value="2790" data-k="al2017" data-a="2017">Aluminum 2017 — Duralumin</option>
+                  <option value="2780" data-k="al2024" data-a="2024">Aluminum 2024 — Aircraft Grade</option>
+                </optgroup>
+                <optgroup label="Aluminum 3xxx, 4xxx & 5xxx Series">
+                  <option value="2730" data-k="al3003" data-a="3003">Aluminum 3003 — Manganese Series</option>
+                  <option value="2690" data-k="al4043" data-a="4043">Aluminum 4043 — Silicon Series</option>
+                  <option value="2680" data-k="al5052" data-a="5052">Aluminum 5052 — Marine Plate</option>
+                  <option value="2640" data-k="al5056" data-a="5056">Aluminum 5056 — Rivet/Wire</option>
+                  <option value="2660" data-k="al5083" data-a="5083">Aluminum 5083 — Heavy Marine</option>
+                </optgroup>
+                <optgroup label="Aluminum 6xxx & 7xxx Series">
+                  <option value="2700" data-k="al6061" data-a="6061">Aluminum 6061 — Structural/CNC</option>
+                  <option value="2690" data-k="al6063" data-a="6063">Aluminum 6063 — Extrusion</option>
+                  <option value="2710" data-k="al6082" data-a="6082">Aluminum 6082 — Heavy Structural</option>
+                  <option value="2830" data-k="al7050" data-a="7050">Aluminum 7050 — Thick Aerospace</option>
+                  <option value="2810" data-k="al7075" data-a="7075">Aluminum 7075 — Ultra-High Strength</option>
+                </optgroup>
+                <optgroup label="Other Metals">
+                  <option value="8960" data-k="c110">Copper C110 (ETP)</option>
+                  <option value="8500" data-k="c360">Brass C360 (Free-Cutting)</option>
+                  <option value="7150" data-k="ci">Cast Iron — Grey / Ductile</option>
+                  <option value="4430" data-k="ti64">Titanium Grade 5 — Ti-6Al-4V</option>
+                  <option value="custom" data-k="custom">Custom Material...</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="t-box" id="tBox" style="display:none"><label for="tSel">Aluminum Temper Condition</label><select id="tSel" onchange="onTemperChange()"></select><div class="t-note" id="tNote"></div></div>
+            <div class="fg" id="cBox" style="display:none"><label for="cVal">Custom Density (kg/m³)</label><input type="number" id="cVal" value="7850" min="1" step="any" oninput="updateMat()"></div>
+
+            <div class="fg dim-cell" id="cell_dia">
+              <label for="in_dia">Diameter (D)</label>
+              <div class="row">
+                <input type="number" id="in_dia" value="25" min="0" step="any" oninput="calc()">
+                <select id="un_dia" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+              </div>
+            </div>
+
+            <div class="fg dim-cell" id="cell_width" style="display:none">
+              <label for="in_width" id="lbl_width">Width (W)</label>
+              <div class="row">
+                <input type="number" id="in_width" value="100" min="0" step="any" oninput="calc()">
+                <select id="un_width" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+              </div>
+            </div>
+
+            <div class="fg dim-cell" id="cell_od" style="display:none">
+              <label for="in_od">Outer Diameter (OD)</label>
+              <div class="row">
+                <input type="number" id="in_od" value="50" min="0" step="any" oninput="calc()">
+                <select id="un_od" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+              </div>
+            </div>
+
+            <div class="fg dim-cell" id="cell_leg" style="display:none">
+              <label for="in_leg">Leg Width (A)</label>
+              <div class="row">
+                <input type="number" id="in_leg" value="50" min="0" step="any" oninput="calc()">
+                <select id="un_leg" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+              </div>
+            </div>
+
+            <div class="fg dim-cell" id="cell_thick" style="display:none">
+              <label for="in_thick" id="lbl_thick">Thickness (T)</label>
+              <div class="row">
+                <input type="number" id="in_thick" value="5" min="0" step="any" oninput="calc()">
+                <select id="un_thick" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+              </div>
+            </div>
+
+            <div class="two dim-cell" id="cell_ibeam1" style="display:none">
+              <div class="fg">
+                <label for="in_ih">Total Height (H)</label>
+                <div class="row">
+                  <input type="number" id="in_ih" value="150" min="0" step="any" oninput="calc()">
+                  <select id="un_ih" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                </div>
+              </div>
+              <div class="fg">
+                <label for="in_ib">Flange Width (B)</label>
+                <div class="row">
+                  <input type="number" id="in_ib" value="75" min="0" step="any" oninput="calc()">
+                  <select id="un_ib" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                </div>
+              </div>
+            </div>
+            <div class="two dim-cell" id="cell_ibeam2" style="display:none">
+              <div class="fg">
+                <label for="in_itw">Web Thickness (tw)</label>
+                <div class="row">
+                  <input type="number" id="in_itw" value="5" min="0" step="any" oninput="calc()">
+                  <select id="un_itw" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                </div>
+              </div>
+              <div class="fg">
+                <label for="in_itf">Flange Thickness (tf)</label>
+                <div class="row">
+                  <input type="number" id="in_itf" value="8" min="0" step="any" oninput="calc()">
+                  <select id="un_itf" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                </div>
+              </div>
+            </div>
+
+            <div id="errBox" style="color:#dc2626;font-size:.83rem;margin-bottom:8px;display:none"></div>
+
+            <div class="two">
+              <div class="fg"><label for="lenV">Length (L)</label><div class="row"><input type="number" id="lenV" value="1" min="0" step="any" oninput="calc()"><select id="lenU" class="u-sel" onchange="calc()"><option value="m" selected>m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+              <div class="fg"><label for="qtyV">Quantity (Pieces)</label><input type="number" id="qtyV" value="1" min="1" step="1" oninput="calc()"></div>
+            </div>
+
+            <div class="acts">
+              <button type="button" class="btn-p" onclick="calc()">Calculate Weight</button>
+              <button type="button" class="btn-s" onclick="resetCalc()">Reset</button>
+            </div>
+          </div>
+
+          <div class="res">
+            <div class="diag"><div id="svgBox"></div><small id="fTxt" style="color:#64748b"></small></div>
+            <div class="hi-res"><span>Total Batch Weight</span><strong id="totKg">3.853 kg</strong><small id="totLb">8.495 lbs</small></div>
+            <ul class="m-list">
+              <li><span>Single Piece:</span><strong id="sngW">3.85 kg / 8.50 lbs</strong></li>
+              <li><span>Linear Weight:</span><strong id="linW">3.85 kg/m / 2.59 lb/ft</strong></li>
+              <li id="tRow" style="display:none"><span>Alloy & Temper:</span><strong id="actT">—</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="propCard">
+        <div class="p-head"><div><h2 id="pTitle" style="margin:0"></h2><small id="pSub" style="color:#475569"></small></div><span class="badge" id="pStd"></span></div>
+        <div class="p-grid">
+          <div class="p-box"><h3>Mechanical Properties</h3><table><tbody id="mBody"></tbody></table></div>
+          <div class="p-box"><h3>Chemical Composition (wt %)</h3><div class="chips" id="cChips"></div><div class="app-txt" id="pApp"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="view"><div class="card"><h1>About Ganitacalci</h1><p>Free browser-based mechanical engineering calculators and metallurgical datasheets built on standard IS, ASTM, and ASME references.</p></div></section>
+    <section id="contact" class="view"><div class="card"><h1>Contact Us</h1><p>Email: <strong>support@ganitacalci.in</strong></p></div></section>
+    <section id="privacy" class="view"><div class="card"><h1>Privacy Policy</h1><p>All calculations run locally in your browser without storing personal data.</p></div></section>
+    <section id="disc" class="view"><div class="card"><h1>Engineering Disclaimer</h1><p>Values are theoretical reference estimates. Always verify procurement weights against certified mill test reports.</p></div></section>
+  </main>
+</div>
+
+<script>
+const T={
+"2014":[["T6","T6 — Solution Treated & Aged","485 MPa","415 MPa","13%","135 HB","73.1 GPa","Peak aerospace/forging strength"],["T651","T651 — Stress-Relieved Stretched","485 MPa","415 MPa","13%","135 HB","73.1 GPa","Low distortion CNC plate"],["T4","T4 — Naturally Aged","425 MPa","290 MPa","20%","105 HB","72.4 GPa","Higher formability"],["O","O — Annealed","185 MPa","95 MPa","18%","45 HB","72.4 GPa","Severe forming"]],
+"2017":[["T4","T4 — Naturally Aged","425 MPa","275 MPa","22%","105 HB","72.4 GPa","Duralumin rivets & fasteners"],["T451","T451 — Stress-Relieved","425 MPa","275 MPa","22%","105 HB","72.4 GPa","Rolled bar & plate"],["O","O — Annealed","180 MPa","70 MPa","22%","45 HB","72.4 GPa","Cold heading"]],
+"2024":[["T3","T3 — Solution Treated & Cold Worked","485 MPa","345 MPa","18%","120 HB","73.1 GPa","High fatigue aircraft skins"],["T351","T351 — Stress-Relieved","470 MPa","325 MPa","20%","120 HB","73.1 GPa","Machined plate & bar"],["T851","T851 — Stretched & Aged","485 MPa","450 MPa","6%","128 HB","73.1 GPa","High yield & thermal stability"],["O","O — Annealed","185 MPa","75 MPa","20%","47 HB","73.1 GPa","Maximum workability"]],
+"3003":[["H14","H14 — Half Hard","150 MPa","145 MPa","8%","40 HB","68.9 GPa","Chemical tanks & ductwork"],["H18","H18 — Full Hard","200 MPa","185 MPa","4%","55 HB","68.9 GPa","Max cold-worked strength"],["O","O — Annealed","110 MPa","42 MPa","30%","28 HB","68.9 GPa","Deep drawing"]],
+"4043":[["O","O — Annealed Filler Wire","145 MPa","55 MPa","22%","38 HB","71.0 GPa","MIG/TIG welding wire"],["F","F — As Fabricated","165 MPa","70 MPa","18%","42 HB","71.0 GPa","As-drawn condition"]],
+"5052":[["H32","H32 — Quarter Hard Stabilized","230 MPa","195 MPa","12%","60 HB","70.3 GPa","Marine sheet & bending"],["H34","H34 — Half Hard Stabilized","260 MPa","215 MPa","10%","68 HB","70.3 GPa","Higher strength plate"],["O","O — Annealed","195 MPa","90 MPa","25%","47 HB","70.3 GPa","Complex forming"]],
+"5056":[["H32","H32 — Quarter Hard","305 MPa","220 MPa","15%","75 HB","71.0 GPa","Rivets, screens & sheathing"],["H34","H34 — Half Hard","345 MPa","260 MPa","12%","85 HB","71.0 GPa","Marine fasteners"],["H18","H18 — Full Hard","435 MPa","405 MPa","6%","105 HB","71.0 GPa","Wire & spring pins"],["O","O — Annealed","290 MPa","150 MPa","35%","65 HB","71.0 GPa","Cold heading rivets"]],
+"5083":[["H116","H116 — Marine Hull Temper","315 MPa","228 MPa","16%","85 HB","70.3 GPa","Exfoliation-resistant marine plate"],["H321","H321 — Structural Plate","315 MPa","228 MPa","16%","85 HB","70.3 GPa","Shipbuilding & cryogenic"],["O","O — Annealed","290 MPa","145 MPa","22%","75 HB","70.3 GPa","Welded pressure vessels"]],
+"6061":[["T6","T6 — Solution Treated & Aged","310 MPa","276 MPa","12%","95 HB","68.9 GPa","Standard CNC & structural grade"],["T651","T651 — Stress-Relieved Stretched","310 MPa","276 MPa","12%","95 HB","68.9 GPa","Precision flat plate & tooling"],["T4","T4 — Naturally Aged","240 MPa","145 MPa","22%","65 HB","68.9 GPa","Bending before aging"],["O","O — Annealed","125 MPa","55 MPa","25%","30 HB","68.9 GPa","Deep drawing"]],
+"6063":[["T5","T5 — Cooled & Aged","185 MPa","145 MPa","12%","60 HB","68.9 GPa","Architectural extrusions"],["T6","T6 — Solution Treated & Aged","240 MPa","215 MPa","12%","73 HB","68.9 GPa","Structural tubing & frames"],["O","O — Annealed","90 MPa","50 MPa","25%","25 HB","68.9 GPa","Tube bending"]],
+"6082":[["T6","T6 — Solution Treated & Aged","310 MPa","260 MPa","10%","95 HB","70.0 GPa","Bridges, cranes & trusses"],["T651","T651 — Stress-Relieved","310 MPa","260 MPa","10%","95 HB","70.0 GPa","Heavy machined plates"],["O","O — Annealed","130 MPa","60 MPa","27%","35 HB","70.0 GPa","Cold forming"]],
+"7050":[["T7451","T7451 — Overaged Stress-Relieved","525 MPa","470 MPa","11%","140 HB","71.7 GPa","High stress-corrosion resistance"],["T7651","T7651 — Exfoliation Resistant","550 MPa","490 MPa","11%","145 HB","71.7 GPa","Thick aerospace bulkheads"]],
+"7075":[["T6","T6 — Peak Strength Aged","572 MPa","503 MPa","11%","150 HB","71.7 GPa","Maximum strength-to-weight ratio"],["T651","T651 — Stress-Relieved Stretched","572 MPa","503 MPa","11%","150 HB","71.7 GPa","Aerospace & mold plate"],["T73","T73 — Stress-Corrosion Resistant","505 MPa","435 MPa","13%","135 HB","71.7 GPa","Eliminates stress-corrosion cracking"],["O","O — Annealed","230 MPa","105 MPa","17%","60 HB","71.7 GPa","Sheet forming before heat treat"]]
+};
+
+const M={
+a36:{t:"Mild / Carbon Steel",s:"ASTM A36 / IS 2062 E250",u:"400–550 MPa",y:"250 MPa",e:"20%",h:"119–159 HB",m:"200 GPa",c:[["Fe","98.0%"],["C","0.26%"],["Mn","0.75%"],["Si","0.40%"],["P/S","≤0.04%"]],a:"Structural beams, plates, base frames, general fabrication & welding."},
+en8:{t:"Medium Carbon Steel",s:"BS 970 EN8 / AISI 1045",u:"550–700 MPa",y:"310–415 MPa",e:"16%",h:"163–207 HB",m:"205 GPa",c:[["Fe","98.5%"],["C","0.40%"],["Mn","0.80%"],["Si","0.25%"]],a:"Shafts, axles, gears, studs, bolts & induction-hardened parts."},
+en24:{t:"Ni-Cr-Mo Alloy Steel",s:"BS 970 EN24 / AISI 4340",u:"850–1000 MPa",y:"680 MPa",e:"13%",h:"248–302 HB",m:"205 GPa",c:[["Fe","95.5%"],["Ni","1.50%"],["Cr","1.20%"],["C","0.40%"],["Mo","0.25%"]],a:"Heavy-duty transmission shafts, aircraft landing gear & high-torque gears."},
+d2:{t:"High-Carbon Tool Steel",s:"AISI D2 / DIN 1.2379",u:"1700–1900 MPa",y:"1450 MPa",e:"2%",h:"58–62 HRC",m:"210 GPa",c:[["Fe","84.5%"],["Cr","12.0%"],["C","1.55%"],["Mo","0.80%"],["V","0.90%"]],a:"Blanking dies, punches, shear blades & cold-forming tools."},
+en45:{t:"Si-Mn Spring Steel",s:"BS 970 EN45 / AISI 9260",u:"1200–1500 MPa",y:"1050 MPa",e:"8%",h:"380–440 HB",m:"200 GPa",c:[["Fe","96.8%"],["Si","1.80%"],["Mn","0.85%"],["C","0.55%"]],a:"Leaf springs, coil springs, torsion bars & anti-roll bars."},
+ss304:{t:"Austenitic Stainless Steel 304",s:"ASTM A240 / UNS S30400",u:"515 MPa",y:"205 MPa",e:"40%",h:"170 HB",m:"193 GPa",c:[["Fe","68.0%"],["Cr","18.5%"],["Ni","9.5%"],["Mn","2.0%"],["C","≤0.08%"]],a:"Food & dairy processing, chemical tanks, piping & architectural trim."},
+ss316:{t:"Marine Stainless Steel 316",s:"ASTM A240 / UNS S31600",u:"515 MPa",y:"205 MPa",e:"40%",h:"175 HB",m:"193 GPa",c:[["Fe","65.0%"],["Cr","17.0%"],["Ni","12.0%"],["Mo","2.5%"],["C","≤0.08%"]],a:"Marine hardware, chloride environments, pharmaceuticals & heat exchangers."},
+ss321:{t:"Ti-Stabilized Stainless 321",s:"ASTM A240 / UNS S32100",u:"515 MPa",y:"205 MPa",e:"40%",h:"175 HB",m:"193 GPa",c:[["Fe","67.5%"],["Cr","18.0%"],["Ni","10.5%"],["Ti","0.40%"]],a:"Aircraft exhaust manifolds, expansion joints & high-temp welded assemblies."},
+ss310:{t:"High-Temp Stainless 310S",s:"ASTM A240 / UNS S31008",u:"515 MPa",y:"205 MPa",e:"40%",h:"180 HB",m:"200 GPa",c:[["Fe","52.0%"],["Cr","25.0%"],["Ni","20.5%"],["Si","1.5%"]],a:"Furnace linings, heat-treatment baskets, burners & kilns up to 1100°C."},
+ss201:{t:"Cr-Mn Stainless Steel 201",s:"ASTM A240 / UNS S20100",u:"655 MPa",y:"310 MPa",e:"40%",h:"190 HB",m:"197 GPa",c:[["Fe","71.0%"],["Cr","17.0%"],["Mn","6.5%"],["Ni","4.5%"],["N","0.25%"]],a:"Indoor railings, kitchenware, clamps & cost-sensitive formed trim."},
+ss410:{t:"Martensitic Stainless 410",s:"ASTM A276 / UNS S41000",u:"480–850 MPa",y:"275–620 MPa",e:"15%",h:"155–260 HB",m:"200 GPa",c:[["Fe","86.0%"],["Cr","12.5%"],["Mn","1.0%"],["C","0.15%"]],a:"Steam turbine blades, pump shafts, valves & fasteners."},
+ss420:{t:"Cutlery Stainless Steel 420",s:"ASTM A276 / UNS S42000",u:"650–1500 MPa",y:"345–1200 MPa",e:"12%",h:"50–54 HRC",m:"200 GPa",c:[["Fe","85.0%"],["Cr","13.0%"],["Mn","1.0%"],["C","0.30%"]],a:"Surgical instruments, plastic injection molds, knives & needle valves."},
+ss431:{t:"High-Strength Martensitic 431",s:"ASTM A276 / UNS S43100",u:"850–1050 MPa",y:"650 MPa",e:"14%",h:"260–310 HB",m:"200 GPa",c:[["Fe","80.0%"],["Cr","16.0%"],["Ni","2.0%"],["C","0.20%"]],a:"Marine propeller shafts, aerospace fittings & high-load spindles."},
+ss440c:{t:"Bearing Stainless SS 440C",s:"ASTM A276 / UNS S44004",u:"760–1900 MPa",y:"450–1650 MPa",e:"4%",h:"58–60 HRC",m:"200 GPa",c:[["Fe","80.5%"],["Cr","17.0%"],["C","1.05%"],["Mo","0.75%"]],a:"Rolling element bearings, valve seats, nozzles & precision gauges."},
+ss2205:{t:"Duplex Stainless Steel 2205",s:"ASTM A240 / UNS S32205",u:"655 MPa",y:"450 MPa",e:"25%",h:"250 HB",m:"200 GPa",c:[["Fe","67.0%"],["Cr","22.5%"],["Ni","5.5%"],["Mo","3.2%"],["N","0.17%"]],a:"Subsea oil & gas pipelines, desalination plants & chemical pressure vessels."},
+al2014:{t:"Aluminum Alloy 2014",s:"ASTM B211 / UNS A92014",c:[["Al","93.5%"],["Cu","4.4%"],["Si","0.8%"],["Mn","0.8%"],["Mg","0.5%"]],a:"Heavy-duty aerospace forgings, truck frames & structural fittings."},
+al2017:{t:"Aluminum Alloy 2017 (Duralumin)",s:"ASTM B211 / UNS A92017",c:[["Al","94.0%"],["Cu","4.0%"],["Mn","0.7%"],["Mg","0.6%"]],a:"Aircraft rivets, screw-machine products & structural fasteners."},
+al2024:{t:"Aluminum Alloy 2024",s:"ASTM B209 / UNS A92024",c:[["Al","93.5%"],["Cu","4.4%"],["Mg","1.5%"],["Mn","0.6%"]],a:"Aircraft fuselage skins, wing tension members & fatigue-critical structures."},
+al3003:{t:"Aluminum Alloy 3003",s:"ASTM B209 / UNS A93003",c:[["Al","98.6%"],["Mn","1.2%"],["Cu","0.12%"]],a:"Sheet metal work, HVAC ductwork, heat exchangers & chemical storage tanks."},
+al4043:{t:"Aluminum Alloy 4043",s:"AWS A5.10 / UNS A94043",c:[["Al","94.5%"],["Si","5.2%"],["Fe","0.3%"]],a:"General-purpose MIG/TIG welding filler alloy for 6xxx series aluminum."},
+al5052:{t:"Aluminum Alloy 5052",s:"ASTM B209 / UNS A95052",c:[["Al","97.2%"],["Mg","2.5%"],["Cr","0.25%"]],a:"Marine fuel tanks, boat hulls, electronic enclosures & sheet metal bending."},
+al5056:{t:"Aluminum Alloy 5056",s:"ASTM B211 / UNS A95056",c:[["Al","94.6%"],["Mg","5.0%"],["Mn","0.12%"],["Cr","0.12%"]],a:"Cable sheathing, magnesium-alloy rivets, insect screens & zipper wire."},
+al5083:{t:"Aluminum Alloy 5083",s:"ASTM B209 / UNS A95083",c:[["Al","94.8%"],["Mg","4.4%"],["Mn","0.7%"],["Cr","0.15%"]],a:"Shipbuilding hulls, cryogenic LNG tanks, armor plate & pressure vessels."},
+al6061:{t:"Aluminum Alloy 6061",s:"ASTM B221 / UNS A96061",c:[["Al","97.9%"],["Mg","1.0%"],["Si","0.6%"],["Cu","0.28%"],["Cr","0.20%"]],a:"CNC machined components, robotics, chassis frames & marine fittings."},
+al6063:{t:"Aluminum Alloy 6063",s:"ASTM B221 / UNS A96063",c:[["Al","98.9%"],["Mg","0.7%"],["Si","0.4%"]],a:"Window frames, heat sinks, architectural extrusions & anodized tubing."},
+al6082:{t:"Aluminum Alloy 6082",s:"EN 573 / UNS A96082",c:[["Al","97.2%"],["Si","1.0%"],["Mg","0.9%"],["Mn","0.7%"]],a:"High-stress structural trusses, bridges, cranes & transport frames."},
+al7050:{t:"Aluminum Alloy 7050",s:"AMS 4050 / UNS A97050",c:[["Al","89.0%"],["Zn","6.2%"],["Cu","2.3%"],["Mg","2.2%"],["Zr","0.12%"]],a:"Thick-section aerospace fuselage frames, bulkheads & wing skins."},
+al7075:{t:"Aluminum Alloy 7075",s:"ASTM B211 / UNS A97075",c:[["Al","90.0%"],["Zn","5.6%"],["Mg","2.5%"],["Cu","1.6%"],["Cr","0.23%"]],a:"Aerospace structural parts, injection molds, gears & defense components."},
+c110:{t:"ETP Copper C110",s:"ASTM B152 / UNS C11000",u:"220–380 MPa",y:"70–340 MPa",e:"45%",h:"40–100 HB",m:"117 GPa",c:[["Cu","99.90%"],["O","0.04%"]],a:"Electrical busbars, transformer windings, switchgear & thermal conductors."},
+c360:{t:"Free-Cutting Brass C360",s:"ASTM B16 / UNS C36000",u:"380–470 MPa",y:"170–310 MPa",e:"25%",h:"78–120 HB",m:"97 GPa",c:[["Cu","61.5%"],["Zn","35.5%"],["Pb","3.0%"]],a:"Precision CNC turned fittings, valves, bushings, gears & couplings."},
+ci:{t:"Grey / Ductile Cast Iron",s:"ASTM A48 / IS 210 FG260",u:"250–450 MPa",y:"165–310 MPa",e:"1–12%",h:"180–240 HB",m:"110–170 GPa",c:[["Fe","93.5%"],["C","3.3%"],["Si","2.1%"],["Mn","0.7%"]],a:"Machine tool beds, engine blocks, pump housings, flywheels & gearboxes."},
+ti64:{t:"Titanium Grade 5 (Ti-6Al-4V)",s:"ASTM B348 / UNS R56400",u:"950 MPa",y:"880 MPa",e:"14%",h:"334 HB",m:"114 GPa",c:[["Ti","90.0%"],["Al","6.0%"],["V","4.0%"]],a:"Jet engine blades, biomedical implants, racing components & subsea hardware."},
+custom:{t:"Custom Material",s:"User Defined Density",u:"—",y:"—",e:"—",h:"—",m:"—",c:[["Custom","100%"]],a:"User-defined density factor for specialty alloys, plastics, or composites."}
+};
+
+const U={mm:0.001,cm:0.01,m:1,in:0.0254,ft:0.3048};
+const SH={
+round:{c:["cell_dia"],f:"Area = π × (D / 2)²",s:'<svg width="110" height="84" viewBox="0 0 110 84"><circle cx="55" cy="42" r="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><line x1="29" y1="42" x2="81" y2="42" stroke="#0f172a" stroke-dasharray="3,2"/><text x="55" y="37" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">D</text></svg>'},
+plate:{c:["cell_width","cell_thick"],wl:"Width (W)",tl:"Thickness (T)",f:"Area = W × T",s:'<svg width="110" height="84" viewBox="0 0 110 84"><rect x="18" y="30" width="74" height="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="55" y="24" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">W</text><text x="100" y="45" font-size="11" font-weight="bold" fill="#0f172a">T</text></svg>'},
+pipe:{c:["cell_od","cell_thick"],tl:"Wall Thickness (T)",f:"Area = π × ((OD/2)² − (OD/2 − T)²)",s:'<svg width="110" height="84" viewBox="0 0 110 84"><circle cx="55" cy="42" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><circle cx="55" cy="42" r="19" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="55" y="11" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">OD</text><text x="93" y="45" font-size="10" font-weight="bold" fill="#0f172a">T</text></svg>'},
+tube:{c:["cell_width","cell_thick"],wl:"Outer Width (W)",tl:"Wall Thickness (T)",f:"Area = W² − (W − 2T)²",s:'<svg width="110" height="84" viewBox="0 0 110 84"><rect x="27" y="16" width="56" height="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><rect x="35" y="24" width="40" height="36" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="55" y="12" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">W</text><text x="91" y="45" font-size="10" font-weight="bold" fill="#0f172a">T</text></svg>'},
+angle:{c:["cell_leg","cell_thick"],tl:"Thickness (T)",f:"Area = (2A − T) × T",s:'<svg width="110" height="84" viewBox="0 0 110 84"><path d="M32 16 H44 V56 H84 V68 H32 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="23" y="45" font-size="11" font-weight="bold" fill="#0f172a">A</text><text x="58" y="80" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">A</text><text x="52" y="25" font-size="10" font-weight="bold" fill="#0f172a">T</text></svg>'},
+ibeam:{c:["cell_ibeam1","cell_ibeam2"],f:"Area = 2(B × tf) + (H − 2tf) × tw",s:'<svg width="110" height="84" viewBox="0 0 110 84"><path d="M26 14 H84 V23 H60 V61 H84 V70 H26 V61 H50 V23 H26 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="55" y="11" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">B</text><text x="16" y="45" font-size="10" font-weight="bold" fill="#0f172a">H</text><text x="68" y="45" font-size="9" font-weight="bold" fill="#0f172a">tw</text><text x="92" y="22" font-size="9" font-weight="bold" fill="#0f172a">tf</text></svg>'}
+};
+
+let cur="round";
+function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("ov").classList.toggle("open")}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===id));document.getElementById(id).classList.add("active");document.getElementById("side").classList.remove("open");document.getElementById("ov").classList.remove("open")}
+function gm(v,u){return(parseFloat(document.getElementById(v).value)||0)*U[document.getElementById(u).value]}
+
+function setShape(s){
+  cur=s;
+  document.querySelectorAll(".s-btn").forEach(b=>b.classList.toggle("active",b.dataset.s===s));
+  document.querySelectorAll(".dim-cell").forEach(c=>c.style.display="none");
+  const g=SH[s];
+  g.c.forEach(id=>{const e=document.getElementById(id);e.style.display=e.classList.contains("two")?"grid":"block"});
+  if(g.wl)document.getElementById("lbl_width").textContent=g.wl;
+  if(g.tl)document.getElementById("lbl_thick").textContent=g.tl;
+  document.getElementById("svgBox").innerHTML=g.s;
+  document.getElementById("fTxt").textContent=g.f;
+  calc();
+}
+
+function updateMat(){
+  const sel=document.getElementById("matSel"),opt=sel.options[sel.selectedIndex],k=opt.dataset.k,al=opt.dataset.a;
+  document.getElementById("cBox").style.display=opt.value==="custom"?"block":"none";
+  const tb=document.getElementById("tBox"),ts=document.getElementById("tSel");
+  if(al&&T[al]){tb.style.display="block";ts.innerHTML=T[al].map((x,i)=>`<option value="${i}">${x[1]}</option>`).join("")}
+  else{tb.style.display="none";ts.innerHTML=""}
+  renderProps(k,al);calc();
+}
+
+function onTemperChange(){
+  const opt=document.getElementById("matSel").options[document.getElementById("matSel").selectedIndex];
+  renderProps(opt.dataset.k,opt.dataset.a);
+}
+
+function renderProps(k,al){
+  const m=M[k]||M.a36;
+  document.getElementById("pTitle").textContent=m.t;
+  document.getElementById("pSub").textContent=al?`Aluminum ${al} Series`:m.s;
+  document.getElementById("pStd").textContent=m.s;
+  let u=m.u,y=m.y,e=m.e,h=m.h,mod=m.m;
+  if(al&&T[al]){
+    const tp=T[al][parseInt(document.getElementById("tSel").value)||0]||T[al][0];
+    u=tp[2];y=tp[3];e=tp[4];h=tp[5];mod=tp[6];
+    document.getElementById("tNote").textContent=tp[7];
+    document.getElementById("tRow").style.display="flex";
+    document.getElementById("actT").textContent=`Al ${al}-${tp[0]}`;
+  }else{document.getElementById("tRow").style.display="none"}
+  const sel=document.getElementById("matSel");
+  const d=sel.value==="custom"?(parseFloat(document.getElementById("cVal").value)||7850):parseFloat(sel.value);
+  document.getElementById("mBody").innerHTML=`<tr><th>Density</th><td>${d.toLocaleString()} kg/m³ (${(d/1000).toFixed(2)} g/cm³)</td></tr><tr><th>Ultimate Tensile Strength</th><td>${u}</td></tr><tr><th>Yield Strength (0.2%)</th><td>${y}</td></tr><tr><th>Elongation at Break</th><td>${e}</td></tr><tr><th>Hardness</th><td>${h}</td></tr><tr><th>Elastic Modulus</th><td>${mod}</td></tr>`;
+  document.getElementById("cChips").innerHTML=m.c.map(x=>`<div class="chip"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
+  document.getElementById("pApp").innerHTML=`<strong>Applications:</strong> ${m.a}`;
+}
+
+function calc(){
+  const eb=document.getElementById("errBox");eb.style.display="none";
+  const sel=document.getElementById("matSel");
+  const d=sel.value==="custom"?(parseFloat(document.getElementById("cVal").value)||0):parseFloat(sel.value);
+  const len=gm("lenV","lenU"),qty=Math.max(1,parseInt(document.getElementById("qtyV").value)||1);
+  let area=0,err="";
+  if(cur==="round"){const dia=gm("in_dia","un_dia");area=Math.PI*Math.pow(dia/2,2)}
+  else if(cur==="plate"){area=gm("in_width","un_width")*gm("in_thick","un_thick")}
+  else if(cur==="pipe"){const od=gm("in_od","un_od"),t=gm("in_thick","un_thick");if(t*2>=od&&od>0)err="Wall thickness (2×T) must be less than Outer Diameter (OD).";else area=Math.PI*(Math.pow(od/2,2)-Math.pow(Math.max(0,od/2-t),2))}
+  else if(cur==="tube"){const w=gm("in_width","un_width"),t=gm("in_thick","un_thick");if(t*2>=w&&w>0)err="Wall thickness (2×T) must be less than Outer Width (W).";else area=w*w-Math.pow(Math.max(0,w-2*t),2)}
+  else if(cur==="angle"){const a=gm("in_leg","un_leg"),t=gm("in_thick","un_thick");if(t>=a&&a>0)err="Thickness (T) must be less than Leg Width (A).";else area=(2*a-t)*t}
+  else if(cur==="ibeam"){const h=gm("in_ih","un_ih"),b=gm("in_ib","un_ib"),tw=gm("in_itw","un_itw"),tf=gm("in_itf","un_itf");if(tf*2>=h&&h>0)err="2×tf must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=2*(b*tf)+Math.max(0,h-2*tf)*tw}
+  if(err){eb.textContent=err;eb.style.display="block";area=0}
+  const lin=area*d,sng=lin*len,tot=sng*qty;
+  document.getElementById("totKg").textContent=`${tot.toFixed(3)} kg`;
+  document.getElementById("totLb").textContent=`${(tot*2.20462262).toFixed(3)} lbs`;
+  document.getElementById("sngW").textContent=`${sng.toFixed(2)} kg / ${(sng*2.20462262).toFixed(2)} lbs`;
+  document.getElementById("linW").textContent=`${lin.toFixed(2)} kg/m / ${(lin*0.671968975).toFixed(2)} lb/ft`;
+}
+
+function resetCalc(){
+  document.getElementById("matSel").selectedIndex=0;
+  document.getElementById("in_dia").value=25;document.getElementById("in_width").value=100;document.getElementById("in_od").value=50;document.getElementById("in_leg").value=50;document.getElementById("in_thick").value=5;document.getElementById("in_ih").value=150;document.getElementById("in_ib").value=75;document.getElementById("in_itw").value=5;document.getElementById("in_itf").value=8;document.getElementById("lenV").value=1;document.getElementById("qtyV").value=1;
+  document.querySelectorAll(".u-sel").forEach(u=>u.value=u.id==="lenU"?"m":"mm");
+  updateMat();setShape("round");
+}
+
+setShape("round");updateMat();
+</script>
+</body>
+</html>
