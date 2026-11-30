@@ -1,21 +1,8 @@
 const MENU_GROUPS = [
   {
-    title: "Mechanical",
+    title: "Mechanical Calculators",
     links: [
       { label: "Metal Weight Calculator", href: "index.html" }
-    ]
-  },
-  {
-    title: "Civil",
-    links: [
-      { label: "TMT Rebar Weight Calc", href: "rebar.html" },
-      { label: "Concrete Volume Calc", href: "concrete.html" }
-    ]
-  },
-  {
-    title: "Electrical",
-    links: [
-      { label: "Ohm's Law & Power Calc", href: "ohms.html" }
     ]
   },
   {
@@ -35,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const headerHTML = `
     <header class="top-header">
       <div class="brand-wrapper">
-        <button type="button" class="menu-toggle" id="menuToggle">☰ Branches</button>
+        <button type="button" class="menu-toggle" id="menuToggle">☰ Calculators</button>
         <a href="index.html" class="brand-logo">GANITA<span>CALCI</span></a>
       </div>
     </header>
