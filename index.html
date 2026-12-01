@@ -22,64 +22,67 @@
     gtag('js', new Date());
     gtag('config', 'G-HCNX3SEJSY');
   </script>
+
+  <style>
+    :root{--bg:#f1f5f9;--card:#fff;--bd:#cbd5e1;--txt:#0f172a;--mut:#475569;--pri:#1d4ed8;--hi:#f59e0b}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+    .top-bar{position:fixed;top:0;left:0;right:0;height:60px;background:linear-gradient(90deg,#0f172a,#1e3a8a);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:1000;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+    .brand{font-size:1.3rem;font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1.5px solid var(--hi);padding:4px 12px;border-radius:8px;box-shadow:0 0 12px rgba(245,158,11,.35)}
+    .brand span{color:#fbbf24}
+    .menu-btn{display:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 10px;border-radius:6px;cursor:pointer;margin-right:10px}
+    .layout{display:flex;padding-top:60px;min-height:100vh}
+    .side{width:240px;background:var(--card);border-right:1px solid var(--bd);position:fixed;top:60px;bottom:0;left:0;overflow-y:auto;padding:12px 10px;z-index:900;transition:transform .25s}
+    .g-title{font-size:.73rem;font-weight:800;text-transform:uppercase;color:var(--mut);padding:6px 8px;border-bottom:1px solid #e2e8f0;margin:10px 0 6px}
+    .nav-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 10px;margin-bottom:3px;border-radius:6px;font-size:.9rem;font-weight:600;color:#334155;cursor:pointer}
+    .nav-btn:hover{background:#f1f5f9;color:var(--pri)}
+    .nav-btn.active{background:var(--pri);color:#fff}
+    .main{flex:1;margin-left:240px;padding:18px 14px 40px}
+    .view{display:none;max-width:940px;margin:0 auto}.view.active{display:block}
+    .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+    h1,h2{font-size:1.3rem;margin-bottom:6px}h3{font-size:1rem;color:#1e3a8a;margin-bottom:8px}
+    p{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+    .s-btn{background:#f8fafc;border:1px solid var(--bd);border-radius:6px;padding:9px 4px;font-size:.83rem;font-weight:600;cursor:pointer}
+    .s-btn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+    .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+    .fg{margin-bottom:11px}label{display:block;font-size:.84rem;font-weight:700;margin-bottom:4px;color:#1e293b}
+    .row{display:flex;gap:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    input,select{width:100%;padding:9px 10px;font-size:.92rem;border:1px solid var(--bd);border-radius:6px;background:#fff;color:#0f172a}
+    .u-sel{width:84px;flex-shrink:0;background:#f8fafc}
+    .t-box{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px;margin-bottom:11px}
+    .t-note{font-size:.8rem;color:#166534;margin-top:5px}
+    .acts{display:flex;gap:8px;margin-top:8px}
+    .btn-p{flex:1;background:var(--pri);color:#fff;border:none;padding:10px;border-radius:7px;font-size:.94rem;font-weight:700;cursor:pointer}
+    .btn-s{background:#e2e8f0;color:#334155;border:none;padding:10px 14px;border-radius:7px;font-weight:600;cursor:pointer}
+    .btn-sm{background:#0f172a;color:#fff;border:none;padding:9px 14px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .btn-del{background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:4px;font-size:.78rem;font-weight:700;cursor:pointer}
+    .res{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:14px}
+    .diag{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:8px;text-align:center;margin-bottom:10px}
+    .hi-res{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;text-align:center;margin-bottom:10px}
+    .hi-res span{font-size:.74rem;font-weight:700;text-transform:uppercase;color:#1e40af;display:block}
+    .hi-res strong{font-size:1.45rem;display:block;color:#0f172a}
+    .m-list{list-style:none;font-size:.86rem}
+    .m-list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;gap:8px}
+    .m-list li:last-child{border-bottom:none}
+    .p-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;gap:8px}
+    .badge{background:#dbeafe;color:#1e40af;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:99px}
+    .std-note{font-size:.78rem;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;padding:6px 10px;border-radius:6px;margin-bottom:12px}
+    .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .p-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+    table{width:100%;border-collapse:collapse;font-size:.84rem}
+    th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #e2e8f0}
+    th{color:#334155;font-weight:700;background:#f8fafc}
+    .tbl-wrap{overflow-x:auto;margin-top:10px}
+    .diff-pos{color:#dc2626;font-weight:600}
+    .diff-neg{color:#16a34a;font-weight:600}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .chip{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:5px 8px;text-align:center;min-width:74px}
+    .chip span{display:block;font-size:.72rem;font-weight:700;color:var(--pri)}.chip strong{font-size:.84rem}
+    .app-txt{margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd);font-size:.84rem}
+    .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:850}
+    @media(max-width:820px){.menu-btn{display:inline-block}.side{transform:translateX(-100%)}.side.open{transform:translateX(0)}.ov.open{display:block}.main{margin-left:0}.tabs{grid-template-columns:repeat(2,1fr)}.grid,.p-grid{grid-template-columns:1fr}}
   </style>
-</head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ganitacalci — Mechanical Engineering Calculators</title>
-<style>
-:root{--bg:#f1f5f9;--card:#fff;--bd:#cbd5e1;--txt:#0f172a;--mut:#475569;--pri:#1d4ed8;--hi:#f59e0b}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
-.top-bar{position:fixed;top:0;left:0;right:0;height:60px;background:linear-gradient(90deg,#0f172a,#1e3a8a);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:1000;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-.brand{font-size:1.3rem;font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1.5px solid var(--hi);padding:4px 12px;border-radius:8px;box-shadow:0 0 12px rgba(245,158,11,.35)}
-.brand span{color:#fbbf24}
-.menu-btn{display:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 10px;border-radius:6px;cursor:pointer;margin-right:10px}
-.layout{display:flex;padding-top:60px;min-height:100vh}
-.side{width:240px;background:var(--card);border-right:1px solid var(--bd);position:fixed;top:60px;bottom:0;left:0;overflow-y:auto;padding:12px 10px;z-index:900;transition:transform .25s}
-.g-title{font-size:.73rem;font-weight:800;text-transform:uppercase;color:var(--mut);padding:6px 8px;border-bottom:1px solid #e2e8f0;margin:10px 0 6px}
-.nav-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 10px;margin-bottom:3px;border-radius:6px;font-size:.9rem;font-weight:600;color:#334155;cursor:pointer}
-.nav-btn:hover{background:#f1f5f9;color:var(--pri)}
-.nav-btn.active{background:var(--pri);color:#fff}
-.main{flex:1;margin-left:240px;padding:18px 14px 40px}
-.view{display:none;max-width:940px;margin:0 auto}.view.active{display:block}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-h1,h2{font-size:1.3rem;margin-bottom:6px}h3{font-size:1rem;color:#1e3a8a;margin-bottom:8px}
-p{color:var(--mut);font-size:.9rem;margin-bottom:12px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
-.s-btn{background:#f8fafc;border:1px solid var(--bd);border-radius:6px;padding:9px 4px;font-size:.83rem;font-weight:600;cursor:pointer}
-.s-btn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
-.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
-.fg{margin-bottom:11px}label{display:block;font-size:.84rem;font-weight:700;margin-bottom:4px;color:#1e293b}
-.row{display:flex;gap:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input,select{width:100%;padding:9px 10px;font-size:.92rem;border:1px solid var(--bd);border-radius:6px;background:#fff;color:#0f172a}
-.u-sel{width:84px;flex-shrink:0;background:#f8fafc}
-.t-box{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px;margin-bottom:11px}
-.t-note{font-size:.8rem;color:#166534;margin-top:5px}
-.acts{display:flex;gap:8px;margin-top:8px}
-.btn-p{flex:1;background:var(--pri);color:#fff;border:none;padding:10px;border-radius:7px;font-size:.94rem;font-weight:700;cursor:pointer}
-.btn-s{background:#e2e8f0;color:#334155;border:none;padding:10px 14px;border-radius:7px;font-weight:600;cursor:pointer}
-.res{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:14px}
-.diag{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:8px;text-align:center;margin-bottom:10px}
-.hi-res{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;text-align:center;margin-bottom:10px}
-.hi-res span{font-size:.74rem;font-weight:700;text-transform:uppercase;color:#1e40af;display:block}
-.hi-res strong{font-size:1.5rem;display:block;color:#0f172a}
-.m-list{list-style:none;font-size:.88rem}
-.m-list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0}
-.m-list li:last-child{border-bottom:none}
-.p-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px}
-.badge{background:#dbeafe;color:#1e40af;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:99px}
-.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.p-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
-table{width:100%;border-collapse:collapse;font-size:.84rem}
-th,td{text-align:left;padding:6px;border-bottom:1px solid #e2e8f0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:5px 8px;text-align:center;min-width:74px}
-.chip span{display:block;font-size:.72rem;font-weight:700;color:var(--pri)}.chip strong{font-size:.84rem}
-.app-txt{margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd);font-size:.84rem}
-.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:850}
-@media(max-width:820px){.menu-btn{display:inline-block}.side{transform:translateX(-100%)}.side.open{transform:translateX(0)}.ov.open{display:block}.main{margin-left:0}.tabs{grid-template-columns:repeat(2,1fr)}.grid,.p-grid{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
 <header class="top-bar">
@@ -101,7 +104,7 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid #e2e8f0}
     <section id="calc" class="view active">
       <div class="card">
         <h1>Metal Weight Calculator</h1>
-        <p>Select shape, grade, and temper condition, enter required physical dimensions, and view weight with mechanical and chemical properties.</p>
+        <p>Select shape, grade, and temper condition, enter required physical dimensions, and view weight (5 decimal places) with mechanical and chemical properties.</p>
         <div class="tabs">
           <button type="button" class="s-btn active" data-s="round" onclick="setShape('round')">Round Bar</button>
           <button type="button" class="s-btn" data-s="plate" onclick="setShape('plate')">Flat Plate</button>
@@ -114,26 +117,32 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid #e2e8f0}
           <div>
             <div class="fg"><label for="matSel">Material / Steel & Aluminum Grade</label>
               <select id="matSel" onchange="updateMat()">
-                <optgroup label="Carbon & Alloy Steels">
-                  <option value="7850" data-k="a36" selected>Mild / Carbon Steel — A36 / IS 2062</option>
-                  <option value="7840" data-k="en8">Medium Carbon Steel — EN8 / C45 / 1045</option>
-                  <option value="7850" data-k="en24">Alloy Steel — EN24 / AISI 4340 / 4140</option>
-                  <option value="7700" data-k="d2">Tool Steel — AISI D2 / H13</option>
-                  <option value="7830" data-k="en45">Spring Steel — EN45 / AISI 5160</option>
+                <optgroup label="EN 10025-2 Structural Steels">
+                  <option value="7850" data-k="s355j2" selected>S355J2 (1.0577) — EN 10025-2 High-Strength Structural</option>
+                  <option value="7850" data-k="s275jr">S275JR (1.0044) — EN 10025-2 Structural Steel</option>
+                  <option value="7850" data-k="s235jr">S235JR (1.0038) — EN 10025-2 Mild Structural Steel</option>
+                  <option value="7850" data-k="a36">Mild / Carbon Steel — ASTM A36 / IS 2062 E250</option>
                 </optgroup>
-                <optgroup label="Austenitic Stainless Steel (300 Series)">
-                  <option value="7930" data-k="ss304">Austenitic SS 304 / 304L</option>
-                  <option value="7980" data-k="ss316">Austenitic SS 316 / 316L</option>
-                  <option value="7900" data-k="ss321">Austenitic SS 321</option>
-                  <option value="7890" data-k="ss310">Austenitic SS 310 / 310S</option>
-                  <option value="7810" data-k="ss201">Austenitic SS 201 / 202</option>
+                <optgroup label="EN 10083-2 / 10083-3 Quenched & Tempered Steels">
+                  <option value="7850" data-k="42crmo4">42CrMo4 (1.7225) — EN 10083-3 / AISI 4140 Cr-Mo Steel</option>
+                  <option value="7850" data-k="34crnimo6">34CrNiMo6 (1.6582) — EN 10083-3 / AISI 4340 Ni-Cr-Mo</option>
+                  <option value="7840" data-k="c45">C45 / C45E (1.0503 / 1.1191) — EN 10083-2 / EN8 / 1045</option>
+                  <option value="7700" data-k="d2">Tool Steel — AISI D2 / DIN 1.2379</option>
+                  <option value="7830" data-k="en45">Spring Steel — EN45 / AISI 9260</option>
                 </optgroup>
-                <optgroup label="Martensitic & Duplex Stainless Steel">
-                  <option value="7740" data-k="ss410">Martensitic SS 410</option>
-                  <option value="7750" data-k="ss420">Martensitic SS 420</option>
-                  <option value="7710" data-k="ss431">Martensitic SS 431</option>
-                  <option value="7650" data-k="ss440c">Martensitic SS 440C</option>
-                  <option value="7805" data-k="ss2205">Duplex Stainless Steel 2205</option>
+                <optgroup label="Stainless Steel — EN 10088-2 (Plates) & EN 10088-3 (Bars)">
+                  <option value="7930" data-k="x2crni189">X2CrNi18-9 (1.4307) — SS 304L Low-Carbon Austenitic</option>
+                  <option value="7930" data-k="ss304">X5CrNi18-10 (1.4301) — SS 304 Standard Austenitic</option>
+                  <option value="7980" data-k="x2crnimo17122">X2CrNiMo17-12-2 (1.4404) — SS 316L Marine Austenitic</option>
+                  <option value="7980" data-k="ss316">X5CrNiMo17-12-2 (1.4401) — SS 316 Austenitic</option>
+                  <option value="7900" data-k="ss321">X6CrNiTi18-10 (1.4541) — SS 321 Ti-Stabilized</option>
+                  <option value="7890" data-k="ss310">X8CrNi25-21 (1.4845) — SS 310S High-Temp</option>
+                  <option value="7810" data-k="ss201">X12CrMnNiN17-7-5 (1.4372) — SS 201 / 202</option>
+                  <option value="7740" data-k="ss410">X12Cr13 (1.4006) — Martensitic SS 410</option>
+                  <option value="7750" data-k="ss420">X30Cr13 (1.4028) — Martensitic SS 420</option>
+                  <option value="7710" data-k="ss431">X17CrNi16-2 (1.4057) — Martensitic SS 431</option>
+                  <option value="7650" data-k="ss440c">X105CrMo17 (1.4125) — Martensitic SS 440C</option>
+                  <option value="7805" data-k="ss2205">X2CrNiMoN22-5-3 (1.4462) — Duplex SS 2205</option>
                 </optgroup>
                 <optgroup label="Aluminum 2xxx Series">
                   <option value="2800" data-k="al2014" data-a="2014">Aluminum 2014</option>
@@ -255,18 +264,51 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid #e2e8f0}
 
           <div class="res">
             <div class="diag"><div id="svgBox"></div><small id="fTxt" style="color:#64748b"></small></div>
-            <div class="hi-res"><span>Total Batch Weight</span><strong id="totKg">3.853 kg</strong><small id="totLb">8.495 lbs</small></div>
+            <div class="hi-res"><span>Total Batch Weight</span><strong id="totKg">3.85336 kg</strong><small id="totLb">8.49520 lbs</small></div>
             <ul class="m-list">
-              <li><span>Single Piece:</span><strong id="sngW">3.85 kg / 8.50 lbs</strong></li>
-              <li><span>Linear Weight:</span><strong id="linW">3.85 kg/m / 2.59 lb/ft</strong></li>
+              <li><span>Single Piece:</span><strong id="sngW">3.85336 kg / 8.49520 lbs</strong></li>
+              <li><span>Linear Weight:</span><strong id="linW">3.85336 kg/m / 2.58934 lb/ft</strong></li>
               <li id="tRow" style="display:none"><span>Alloy & Temper:</span><strong id="actT">—</strong></li>
             </ul>
           </div>
         </div>
       </div>
 
+      <!-- Peer Material Comparison Card -->
+      <div class="card">
+        <div class="p-head">
+          <div>
+            <h2 style="margin:0">Peer Material Comparison</h2>
+            <small style="color:#475569">Compare weight & strength across different grades using your exact entered dimensions</small>
+          </div>
+          <button type="button" class="btn-s" style="padding:6px 10px;font-size:.8rem" onclick="clearPeers()">Clear List</button>
+        </div>
+        <div class="row" style="max-width:540px;margin-bottom:8px">
+          <select id="peerSel"></select>
+          <button type="button" class="btn-sm" onclick="addPeer()">+ Add Grade</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Material Grade</th>
+                <th>Density (kg/m³)</th>
+                <th>Total Weight (kg)</th>
+                <th>Total Weight (lbs)</th>
+                <th>Diff vs. Primary</th>
+                <th>Yield Strength</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="peerBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Material Datasheet Card -->
       <div class="card" id="propCard">
         <div class="p-head"><div><h2 id="pTitle" style="margin:0"></h2><small id="pSub" style="color:#475569"></small></div><span class="badge" id="pStd"></span></div>
+        <div class="std-note" id="stdNote" style="display:none"></div>
         <div class="p-grid">
           <div class="p-box"><h3>Mechanical Properties</h3><table><tbody id="mBody"></tbody></table></div>
           <div class="p-box"><h3>Chemical Composition (wt %)</h3><div class="chips" id="cChips"></div><div class="app-txt" id="pApp"></div></div>
@@ -274,7 +316,7 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid #e2e8f0}
       </div>
     </section>
 
-    <section id="about" class="view"><div class="card"><h1>About Ganitacalci</h1><p>Free browser-based mechanical engineering calculators and metallurgical datasheets built on standard IS, ASTM, and ASME references.</p></div></section>
+    <section id="about" class="view"><div class="card"><h1>About Ganitacalci</h1><p>Free browser-based mechanical engineering calculators and metallurgical datasheets built on standard IS, EN, ASTM, and ASME references.</p></div></section>
     <section id="contact" class="view"><div class="card"><h1>Contact Us</h1><p>Email: <strong>support@ganitacalci.in</strong></p></div></section>
     <section id="privacy" class="view"><div class="card"><h1>Privacy Policy</h1><p>All calculations run locally in your browser without storing personal data.</p></div></section>
     <section id="disc" class="view"><div class="card"><h1>Engineering Disclaimer</h1><p>Values are theoretical reference estimates. Always verify procurement weights against certified mill test reports.</p></div></section>
@@ -299,37 +341,52 @@ const T={
 };
 
 const M={
+// EN 10025-2 Structural Steels
+s355j2:{t:"S355J2 Structural Steel (1.0577)",s:"EN 10025-2 (Equiv. ASTM A572 Gr.50 / IS 2062 E350)",u:"470–630 MPa",y:"355 MPa",e:"20%",h:"150–200 HB",m:"210 GPa",c:[["Fe","97.8%"],["Mn","1.60%"],["Si","0.55%"],["C","≤0.20%"],["P/S","≤0.025%"]],a:"Heavy structural steelwork, bridges, cranes, offshore frames & cold-climate welded assemblies (27J impact tested at -20°C)."},
+s275jr:{t:"S275JR Structural Steel (1.0044)",s:"EN 10025-2 (Equiv. IS 2062 E275)",u:"410–560 MPa",y:"275 MPa",e:"21%",h:"130–170 HB",m:"210 GPa",c:[["Fe","98.1%"],["Mn","1.50%"],["C","≤0.21%"],["P/S","≤0.035%"]],a:"General building frames, industrial sheds, storage tanks & welded structural sections."},
+s235jr:{t:"S235JR Mild Structural Steel (1.0038)",s:"EN 10025-2 (Equiv. ASTM A36 / IS 2062 E250)",u:"360–510 MPa",y:"235 MPa",e:"24%",h:"110–150 HB",m:"210 GPa",c:[["Fe","98.3%"],["Mn","1.40%"],["C","≤0.17%"],["P/S","≤0.035%"]],a:"Light structural fabrication, brackets, base plates, channels & general welding."},
 a36:{t:"Mild / Carbon Steel",s:"ASTM A36 / IS 2062 E250",u:"400–550 MPa",y:"250 MPa",e:"20%",h:"119–159 HB",m:"200 GPa",c:[["Fe","98.0%"],["C","0.26%"],["Mn","0.75%"],["Si","0.40%"],["P/S","≤0.04%"]],a:"Structural beams, plates, base frames, general fabrication & welding."},
-en8:{t:"Medium Carbon Steel",s:"BS 970 EN8 / AISI 1045",u:"550–700 MPa",y:"310–415 MPa",e:"16%",h:"163–207 HB",m:"205 GPa",c:[["Fe","98.5%"],["C","0.40%"],["Mn","0.80%"],["Si","0.25%"]],a:"Shafts, axles, gears, studs, bolts & induction-hardened parts."},
-en24:{t:"Ni-Cr-Mo Alloy Steel",s:"BS 970 EN24 / AISI 4340",u:"850–1000 MPa",y:"680 MPa",e:"13%",h:"248–302 HB",m:"205 GPa",c:[["Fe","95.5%"],["Ni","1.50%"],["Cr","1.20%"],["C","0.40%"],["Mo","0.25%"]],a:"Heavy-duty transmission shafts, aircraft landing gear & high-torque gears."},
+
+// EN 10083-2 & EN 10083-3 Quenched & Tempered Steels
+"42crmo4":{t:"42CrMo4 Alloy Steel (1.7225)",s:"EN 10083-3 (Equiv. AISI 4140 / EN19)",u:"900–1100 MPa",y:"750 MPa",e:"11%",h:"270–330 HB",m:"210 GPa",c:[["Fe","97.0%"],["Cr","1.05%"],["Mn","0.75%"],["C","0.42%"],["Mo","0.22%"]],a:"High-load crankshafts, gears, drive shafts, hydraulic cylinders, studs & induction-hardened machine parts."},
+"34crnimo6":{t:"34CrNiMo6 High-Toughness Alloy (1.6582)",s:"EN 10083-3 (Equiv. AISI 4340 / EN24)",u:"1000–1200 MPa",y:"850 MPa",e:"12%",h:"300–360 HB",m:"210 GPa",c:[["Fe","95.4%"],["Cr","1.50%"],["Ni","1.50%"],["Mn","0.65%"],["C","0.34%"],["Mo","0.22%"]],a:"Heavy-duty wind turbine gearboxes, rotor shafts, aerospace landing gear & high-impact torque components."},
+c45:{t:"C45 / C45E Medium Carbon Steel (1.0503 / 1.1191)",s:"EN 10083-2 (Equiv. BS 970 EN8 / AISI 1045)",u:"650–800 MPa",y:"430 MPa",e:"16%",h:"190–240 HB",m:"205 GPa",c:[["Fe","98.4%"],["Mn","0.65%"],["C","0.45%"],["Si","≤0.40%"],["P/S","≤0.030%"]],a:"Machined shafts, axles, pins, spindles, sprockets, tie rods & flame-hardened gears."},
 d2:{t:"High-Carbon Tool Steel",s:"AISI D2 / DIN 1.2379",u:"1700–1900 MPa",y:"1450 MPa",e:"2%",h:"58–62 HRC",m:"210 GPa",c:[["Fe","84.5%"],["Cr","12.0%"],["C","1.55%"],["Mo","0.80%"],["V","0.90%"]],a:"Blanking dies, punches, shear blades & cold-forming tools."},
 en45:{t:"Si-Mn Spring Steel",s:"BS 970 EN45 / AISI 9260",u:"1200–1500 MPa",y:"1050 MPa",e:"8%",h:"380–440 HB",m:"200 GPa",c:[["Fe","96.8%"],["Si","1.80%"],["Mn","0.85%"],["C","0.55%"]],a:"Leaf springs, coil springs, torsion bars & anti-roll bars."},
-ss304:{t:"Austenitic Stainless Steel 304",s:"ASTM A240 / UNS S30400",u:"515 MPa",y:"205 MPa",e:"40%",h:"170 HB",m:"193 GPa",c:[["Fe","68.0%"],["Cr","18.5%"],["Ni","9.5%"],["Mn","2.0%"],["C","≤0.08%"]],a:"Food & dairy processing, chemical tanks, piping & architectural trim."},
-ss316:{t:"Marine Stainless Steel 316",s:"ASTM A240 / UNS S31600",u:"515 MPa",y:"205 MPa",e:"40%",h:"175 HB",m:"193 GPa",c:[["Fe","65.0%"],["Cr","17.0%"],["Ni","12.0%"],["Mo","2.5%"],["C","≤0.08%"]],a:"Marine hardware, chloride environments, pharmaceuticals & heat exchangers."},
-ss321:{t:"Ti-Stabilized Stainless 321",s:"ASTM A240 / UNS S32100",u:"515 MPa",y:"205 MPa",e:"40%",h:"175 HB",m:"193 GPa",c:[["Fe","67.5%"],["Cr","18.0%"],["Ni","10.5%"],["Ti","0.40%"]],a:"Aircraft exhaust manifolds, expansion joints & high-temp welded assemblies."},
-ss310:{t:"High-Temp Stainless 310S",s:"ASTM A240 / UNS S31008",u:"515 MPa",y:"205 MPa",e:"40%",h:"180 HB",m:"200 GPa",c:[["Fe","52.0%"],["Cr","25.0%"],["Ni","20.5%"],["Si","1.5%"]],a:"Furnace linings, heat-treatment baskets, burners & kilns up to 1100°C."},
-ss201:{t:"Cr-Mn Stainless Steel 201",s:"ASTM A240 / UNS S20100",u:"655 MPa",y:"310 MPa",e:"40%",h:"190 HB",m:"197 GPa",c:[["Fe","71.0%"],["Cr","17.0%"],["Mn","6.5%"],["Ni","4.5%"],["N","0.25%"]],a:"Indoor railings, kitchenware, clamps & cost-sensitive formed trim."},
-ss410:{t:"Martensitic Stainless 410",s:"ASTM A276 / UNS S41000",u:"480–850 MPa",y:"275–620 MPa",e:"15%",h:"155–260 HB",m:"200 GPa",c:[["Fe","86.0%"],["Cr","12.5%"],["Mn","1.0%"],["C","0.15%"]],a:"Steam turbine blades, pump shafts, valves & fasteners."},
-ss420:{t:"Cutlery Stainless Steel 420",s:"ASTM A276 / UNS S42000",u:"650–1500 MPa",y:"345–1200 MPa",e:"12%",h:"50–54 HRC",m:"200 GPa",c:[["Fe","85.0%"],["Cr","13.0%"],["Mn","1.0%"],["C","0.30%"]],a:"Surgical instruments, plastic injection molds, knives & needle valves."},
-ss431:{t:"High-Strength Martensitic 431",s:"ASTM A276 / UNS S43100",u:"850–1050 MPa",y:"650 MPa",e:"14%",h:"260–310 HB",m:"200 GPa",c:[["Fe","80.0%"],["Cr","16.0%"],["Ni","2.0%"],["C","0.20%"]],a:"Marine propeller shafts, aerospace fittings & high-load spindles."},
-ss440c:{t:"Bearing Stainless SS 440C",s:"ASTM A276 / UNS S44004",u:"760–1900 MPa",y:"450–1650 MPa",e:"4%",h:"58–60 HRC",m:"200 GPa",c:[["Fe","80.5%"],["Cr","17.0%"],["C","1.05%"],["Mo","0.75%"]],a:"Rolling element bearings, valve seats, nozzles & precision gauges."},
-ss2205:{t:"Duplex Stainless Steel 2205",s:"ASTM A240 / UNS S32205",u:"655 MPa",y:"450 MPa",e:"25%",h:"250 HB",m:"200 GPa",c:[["Fe","67.0%"],["Cr","22.5%"],["Ni","5.5%"],["Mo","3.2%"],["N","0.17%"]],a:"Subsea oil & gas pipelines, desalination plants & chemical pressure vessels."},
-al2014:{t:"Aluminum Alloy 2014",s:"ASTM B211 / UNS A92014",c:[["Al","93.5%"],["Cu","4.4%"],["Si","0.8%"],["Mn","0.8%"],["Mg","0.5%"]],a:"Heavy-duty aerospace forgings, truck frames & structural fittings."},
-al2017:{t:"Aluminum Alloy 2017 (Duralumin)",s:"ASTM B211 / UNS A92017",c:[["Al","94.0%"],["Cu","4.0%"],["Mn","0.7%"],["Mg","0.6%"]],a:"Aircraft rivets, screw-machine products & structural fasteners."},
-al2024:{t:"Aluminum Alloy 2024",s:"ASTM B209 / UNS A92024",c:[["Al","93.5%"],["Cu","4.4%"],["Mg","1.5%"],["Mn","0.6%"]],a:"Aircraft fuselage skins, wing tension members & fatigue-critical structures."},
-al3003:{t:"Aluminum Alloy 3003",s:"ASTM B209 / UNS A93003",c:[["Al","98.6%"],["Mn","1.2%"],["Cu","0.12%"]],a:"Sheet metal work, HVAC ductwork, heat exchangers & chemical storage tanks."},
-al4043:{t:"Aluminum Alloy 4043",s:"AWS A5.10 / UNS A94043",c:[["Al","94.5%"],["Si","5.2%"],["Fe","0.3%"]],a:"General-purpose MIG/TIG welding filler alloy for 6xxx series aluminum."},
-al5052:{t:"Aluminum Alloy 5052",s:"ASTM B209 / UNS A95052",c:[["Al","97.2%"],["Mg","2.5%"],["Cr","0.25%"]],a:"Marine fuel tanks, boat hulls, electronic enclosures & sheet metal bending."},
-al5056:{t:"Aluminum Alloy 5056",s:"ASTM B211 / UNS A95056",c:[["Al","94.6%"],["Mg","5.0%"],["Mn","0.12%"],["Cr","0.12%"]],a:"Cable sheathing, magnesium-alloy rivets, insect screens & zipper wire."},
-al5083:{t:"Aluminum Alloy 5083",s:"ASTM B209 / UNS A95083",c:[["Al","94.8%"],["Mg","4.4%"],["Mn","0.7%"],["Cr","0.15%"]],a:"Shipbuilding hulls, cryogenic LNG tanks, armor plate & pressure vessels."},
-al6061:{t:"Aluminum Alloy 6061",s:"ASTM B221 / UNS A96061",c:[["Al","97.9%"],["Mg","1.0%"],["Si","0.6%"],["Cu","0.28%"],["Cr","0.20%"]],a:"CNC machined components, robotics, chassis frames & marine fittings."},
-al6063:{t:"Aluminum Alloy 6063",s:"ASTM B221 / UNS A96063",c:[["Al","98.9%"],["Mg","0.7%"],["Si","0.4%"]],a:"Window frames, heat sinks, architectural extrusions & anodized tubing."},
-al6082:{t:"Aluminum Alloy 6082",s:"EN 573 / UNS A96082",c:[["Al","97.2%"],["Si","1.0%"],["Mg","0.9%"],["Mn","0.7%"]],a:"High-stress structural trusses, bridges, cranes & transport frames."},
-al7050:{t:"Aluminum Alloy 7050",s:"AMS 4050 / UNS A97050",c:[["Al","89.0%"],["Zn","6.2%"],["Cu","2.3%"],["Mg","2.2%"],["Zr","0.12%"]],a:"Thick-section aerospace fuselage frames, bulkheads & wing skins."},
-al7075:{t:"Aluminum Alloy 7075",s:"ASTM B211 / UNS A97075",c:[["Al","90.0%"],["Zn","5.6%"],["Mg","2.5%"],["Cu","1.6%"],["Cr","0.23%"]],a:"Aerospace structural parts, injection molds, gears & defense components."},
-c110:{t:"ETP Copper C110",s:"ASTM B152 / UNS C11000",u:"220–380 MPa",y:"70–340 MPa",e:"45%",h:"40–100 HB",m:"117 GPa",c:[["Cu","99.90%"],["O","0.04%"]],a:"Electrical busbars, transformer windings, switchgear & thermal conductors."},
-c360:{t:"Free-Cutting Brass C360",s:"ASTM B16 / UNS C36000",u:"380–470 MPa",y:"170–310 MPa",e:"25%",h:"78–120 HB",m:"97 GPa",c:[["Cu","61.5%"],["Zn","35.5%"],["Pb","3.0%"]],a:"Precision CNC turned fittings, valves, bushings, gears & couplings."},
-ci:{t:"Grey / Ductile Cast Iron",s:"ASTM A48 / IS 210 FG260",u:"250–450 MPa",y:"165–310 MPa",e:"1–12%",h:"180–240 HB",m:"110–170 GPa",c:[["Fe","93.5%"],["C","3.3%"],["Si","2.1%"],["Mn","0.7%"]],a:"Machine tool beds, engine blocks, pump housings, flywheels & gearboxes."},
+
+// Stainless Steels (ss:true triggers dynamic EN 10088-2 Plate vs EN 10088-3 Bar standards)
+x2crni189:{ss:true,t:"X2CrNi18-9 (1.4307 / SS 304L)",sBase:"UNS S30403 / ASTM A240 (Plate) / A276 (Bar)",u:"500–700 MPa",y:"200 MPa",e:"45%",h:"165 HB",m:"200 GPa",c:[["Fe","69.5%"],["Cr","18.5%"],["Ni","9.0%"],["Mn","≤2.0%"],["C","≤0.03%"]],a:"Welded chemical tanks, pharmaceutical vessels, food processing equipment & piping (resists intergranular corrosion)."},
+ss304:{ss:true,t:"X5CrNi18-10 (1.4301 / SS 304)",sBase:"UNS S30400 / ASTM A240 (Plate) / A276 (Bar)",u:"520–720 MPa",y:"210 MPa",e:"45%",h:"170 HB",m:"200 GPa",c:[["Fe","68.5%"],["Cr","18.5%"],["Ni","9.5%"],["Mn","≤2.0%"],["C","≤0.07%"]],a:"Food & dairy processing, architectural trim, kitchen equipment, fasteners & general corrosion-resistant fabrication."},
+x2crnimo17122:{ss:true,t:"X2CrNiMo17-12-2 (1.4404 / SS 316L)",sBase:"UNS S31603 / ASTM A240 (Plate) / A276 (Bar)",u:"500–700 MPa",y:"200 MPa",e:"40%",h:"170 HB",m:"200 GPa",c:[["Fe","66.0%"],["Cr","17.5%"],["Ni","11.5%"],["Mo","2.2%"],["C","≤0.03%"]],a:"Marine hardware, chloride environments, desalination plants, surgical implants & welded heat exchangers."},
+ss316:{ss:true,t:"X5CrNiMo17-12-2 (1.4401 / SS 316)",sBase:"UNS S31600 / ASTM A240 (Plate) / A276 (Bar)",u:"520–720 MPa",y:"210 MPa",e:"40%",h:"175 HB",m:"200 GPa",c:[["Fe","65.5%"],["Cr","17.5%"],["Ni","11.5%"],["Mo","2.2%"],["C","≤0.07%"]],a:"Coastal structural fittings, chemical pumps, valves, boat shafts & pulp/paper equipment."},
+ss321:{ss:true,t:"X6CrNiTi18-10 (1.4541 / SS 321)",sBase:"UNS S32100 / ASTM A240 / A276",u:"500–700 MPa",y:"200 MPa",e:"40%",h:"175 HB",m:"200 GPa",c:[["Fe","67.5%"],["Cr","18.0%"],["Ni","10.5%"],["Ti","0.40%"]],a:"Aircraft exhaust manifolds, expansion joints & high-temp welded assemblies (400–800°C)."},
+ss310:{ss:true,t:"X8CrNi25-21 (1.4845 / SS 310S)",sBase:"UNS S31008 / ASTM A240 / A276",u:"500–700 MPa",y:"210 MPa",e:"40%",h:"180 HB",m:"200 GPa",c:[["Fe","52.0%"],["Cr","25.0%"],["Ni","20.5%"],["Si","1.5%"]],a:"Furnace linings, heat-treatment baskets, burners & kilns up to 1100°C."},
+ss201:{ss:true,t:"X12CrMnNiN17-7-5 (1.4372 / SS 201)",sBase:"UNS S20100 / ASTM A240 / A276",u:"655 MPa",y:"310 MPa",e:"40%",h:"190 HB",m:"197 GPa",c:[["Fe","71.0%"],["Cr","17.0%"],["Mn","6.5%"],["Ni","4.5%"],["N","0.25%"]],a:"Indoor railings, kitchenware, clamps & cost-sensitive formed trim."},
+ss410:{ss:true,t:"X12Cr13 (1.4006 / Martensitic SS 410)",sBase:"UNS S41000 / ASTM A240 / A276",u:"550–850 MPa",y:"400–620 MPa",e:"15%",h:"180–260 HB",m:"200 GPa",c:[["Fe","86.0%"],["Cr","12.5%"],["Mn","1.0%"],["C","0.12%"]],a:"Steam turbine blades, pump shafts, valves & fasteners."},
+ss420:{ss:true,t:"X30Cr13 (1.4028 / Martensitic SS 420)",sBase:"UNS S42000 / ASTM A240 / A276",u:"650–1500 MPa",y:"450–1200 MPa",e:"12%",h:"50–54 HRC",m:"200 GPa",c:[["Fe","85.0%"],["Cr","13.0%"],["Mn","1.0%"],["C","0.30%"]],a:"Surgical instruments, plastic injection molds, knives & needle valves."},
+ss431:{ss:true,t:"X17CrNi16-2 (1.4057 / Martensitic SS 431)",sBase:"UNS S43100 / ASTM A276",u:"800–1050 MPa",y:"600 MPa",e:"14%",h:"250–310 HB",m:"200 GPa",c:[["Fe","80.0%"],["Cr","16.0%"],["Ni","2.0%"],["C","0.17%"]],a:"Marine propeller shafts, aerospace fittings & high-load spindles."},
+ss440c:{ss:true,t:"X105CrMo17 (1.4125 / Bearing SS 440C)",sBase:"UNS S44004 / ASTM A276",u:"760–1900 MPa",y:"450–1650 MPa",e:"4%",h:"58–60 HRC",m:"200 GPa",c:[["Fe","80.5%"],["Cr","17.0%"],["C","1.05%"],["Mo","0.75%"]],a:"Rolling element bearings, valve seats, nozzles & precision gauges."},
+ss2205:{ss:true,t:"X2CrNiMoN22-5-3 (1.4462 / Duplex 2205)",sBase:"UNS S32205 / ASTM A240 / A276",u:"650–880 MPa",y:"450 MPa",e:"25%",h:"250 HB",m:"200 GPa",c:[["Fe","67.0%"],["Cr","22.5%"],["Ni","5.5%"],["Mo","3.2%"],["N","0.17%"]],a:"Subsea oil & gas pipelines, desalination plants & chemical pressure vessels."},
+
+// Aluminum Alloys
+al2014:{t:"Aluminum Alloy 2014",s:"ASTM B211 / EN AW-2014",c:[["Al","93.5%"],["Cu","4.4%"],["Si","0.8%"],["Mn","0.8%"],["Mg","0.5%"]],a:"Heavy-duty aerospace forgings, truck frames & structural fittings."},
+al2017:{t:"Aluminum Alloy 2017 (Duralumin)",s:"ASTM B211 / EN AW-2017A",c:[["Al","94.0%"],["Cu","4.0%"],["Mn","0.7%"],["Mg","0.6%"]],a:"Aircraft rivets, screw-machine products & structural fasteners."},
+al2024:{t:"Aluminum Alloy 2024",s:"ASTM B209 / EN AW-2024",c:[["Al","93.5%"],["Cu","4.4%"],["Mg","1.5%"],["Mn","0.6%"]],a:"Aircraft fuselage skins, wing tension members & fatigue-critical structures."},
+al3003:{t:"Aluminum Alloy 3003",s:"ASTM B209 / EN AW-3003",c:[["Al","98.6%"],["Mn","1.2%"],["Cu","0.12%"]],a:"Sheet metal work, HVAC ductwork, heat exchangers & chemical storage tanks."},
+al4043:{t:"Aluminum Alloy 4043",s:"AWS A5.10 / EN AW-4043A",c:[["Al","94.5%"],["Si","5.2%"],["Fe","0.3%"]],a:"General-purpose MIG/TIG welding filler alloy for 6xxx series aluminum."},
+al5052:{t:"Aluminum Alloy 5052",s:"ASTM B209 / EN AW-5052",c:[["Al","97.2%"],["Mg","2.5%"],["Cr","0.25%"]],a:"Marine fuel tanks, boat hulls, electronic enclosures & sheet metal bending."},
+al5056:{t:"Aluminum Alloy 5056",s:"ASTM B211 / EN AW-5056",c:[["Al","94.6%"],["Mg","5.0%"],["Mn","0.12%"],["Cr","0.12%"]],a:"Cable sheathing, magnesium-alloy rivets, insect screens & zipper wire."},
+al5083:{t:"Aluminum Alloy 5083",s:"ASTM B209 / EN AW-5083",c:[["Al","94.8%"],["Mg","4.4%"],["Mn","0.7%"],["Cr","0.15%"]],a:"Shipbuilding hulls, cryogenic LNG tanks, armor plate & pressure vessels."},
+al6061:{t:"Aluminum Alloy 6061",s:"ASTM B221 / EN AW-6061",c:[["Al","97.9%"],["Mg","1.0%"],["Si","0.6%"],["Cu","0.28%"],["Cr","0.20%"]],a:"CNC machined components, robotics, chassis frames & marine fittings."},
+al6063:{t:"Aluminum Alloy 6063",s:"ASTM B221 / EN AW-6063",c:[["Al","98.9%"],["Mg","0.7%"],["Si","0.4%"]],a:"Window frames, heat sinks, architectural extrusions & anodized tubing."},
+al6082:{t:"Aluminum Alloy 6082",s:"EN 573 / EN AW-6082",c:[["Al","97.2%"],["Si","1.0%"],["Mg","0.9%"],["Mn","0.7%"]],a:"High-stress structural trusses, bridges, cranes & transport frames."},
+al7050:{t:"Aluminum Alloy 7050",s:"AMS 4050 / EN AW-7050",c:[["Al","89.0%"],["Zn","6.2%"],["Cu","2.3%"],["Mg","2.2%"],["Zr","0.12%"]],a:"Thick-section aerospace fuselage frames, bulkheads & wing skins."},
+al7075:{t:"Aluminum Alloy 7075",s:"ASTM B211 / EN AW-7075",c:[["Al","90.0%"],["Zn","5.6%"],["Mg","2.5%"],["Cu","1.6%"],["Cr","0.23%"]],a:"Aerospace structural parts, injection molds, gears & defense components."},
+
+// Other Metals
+c110:{t:"ETP Copper C110",s:"ASTM B152 / EN CW004A",u:"220–380 MPa",y:"70–340 MPa",e:"45%",h:"40–100 HB",m:"117 GPa",c:[["Cu","99.90%"],["O","0.04%"]],a:"Electrical busbars, transformer windings, switchgear & thermal conductors."},
+c360:{t:"Free-Cutting Brass C360",s:"ASTM B16 / EN CW614N",u:"380–470 MPa",y:"170–310 MPa",e:"25%",h:"78–120 HB",m:"97 GPa",c:[["Cu","61.5%"],["Zn","35.5%"],["Pb","3.0%"]],a:"Precision CNC turned fittings, valves, bushings, gears & couplings."},
+ci:{t:"Grey / Ductile Cast Iron",s:"EN 1561 / ASTM A48 / IS 210 FG260",u:"250–450 MPa",y:"165–310 MPa",e:"1–12%",h:"180–240 HB",m:"110–170 GPa",c:[["Fe","93.5%"],["C","3.3%"],["Si","2.1%"],["Mn","0.7%"]],a:"Machine tool beds, engine blocks, pump housings, flywheels & gearboxes."},
 ti64:{t:"Titanium Grade 5 (Ti-6Al-4V)",s:"ASTM B348 / UNS R56400",u:"950 MPa",y:"880 MPa",e:"14%",h:"334 HB",m:"114 GPa",c:[["Ti","90.0%"],["Al","6.0%"],["V","4.0%"]],a:"Jet engine blades, biomedical implants, racing components & subsea hardware."},
 custom:{t:"Custom Material",s:"User Defined Density",u:"—",y:"—",e:"—",h:"—",m:"—",c:[["Custom","100%"]],a:"User-defined density factor for specialty alloys, plastics, or composites."}
 };
@@ -345,9 +402,78 @@ ibeam:{c:["cell_ibeam1","cell_ibeam2"],f:"Area = 2(B × tf) + (H − 2tf) × tw"
 };
 
 let cur="round";
+let peers=["42crmo4","x2crni189","al6061"];
+let lastVol=0, lastPriKg=0, lastPriKey="s355j2";
+
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("ov").classList.toggle("open")}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===id));document.getElementById(id).classList.add("active");document.getElementById("side").classList.remove("open");document.getElementById("ov").classList.remove("open")}
 function gm(v,u){return(parseFloat(document.getElementById(v).value)||0)*U[document.getElementById(u).value]}
+
+function initPeerSelect(){
+  const ms=document.getElementById("matSel"), ps=document.getElementById("peerSel");
+  ps.innerHTML=Array.from(ms.options).filter(o=>o.value!=="custom").map(o=>`<option value="${o.dataset.k}">${o.textContent}</option>`).join("");
+  ps.value="ti64";
+}
+
+function addPeer(){
+  const k=document.getElementById("peerSel").value;
+  if(k && !peers.includes(k)){
+    peers.push(k);
+    renderPeers();
+  }
+}
+
+function removePeer(k){
+  peers=peers.filter(x=>x!==k);
+  renderPeers();
+}
+
+function clearPeers(){
+  peers=[];
+  renderPeers();
+}
+
+function getDensityByKey(k){
+  const opt=Array.from(document.getElementById("matSel").options).find(o=>o.dataset.k===k);
+  return opt?parseFloat(opt.value):7850;
+}
+
+function getYieldByKey(k){
+  const m=M[k];
+  if(!m)return "—";
+  if(m.y)return m.y;
+  const al=k.replace("al","");
+  return T[al]?T[al][0][3]+" ("+T[al][0][0]+")":"—";
+}
+
+function renderPeers(){
+  const tb=document.getElementById("peerBody");
+  if(!peers.length){
+    tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:#64748b;padding:12px">No comparison metals added. Select a grade above and click <strong>+ Add Grade</strong>.</td></tr>';
+    return;
+  }
+  tb.innerHTML=peers.map(k=>{
+    const m=M[k];
+    if(!m)return "";
+    const d=getDensityByKey(k);
+    const kg=lastVol*d;
+    const lb=kg*2.20462262;
+    const diff=kg-lastPriKg;
+    const pct=lastPriKg>0?((diff/lastPriKg)*100).toFixed(2):"0.00";
+    const sign=diff>0?"+":"";
+    const cls=diff>0.000005?"diff-pos":(diff<-0.000005?"diff-neg":"");
+    const isSame=(k===lastPriKey);
+    return `<tr>
+      <td><strong>${m.t}</strong>${isSame?' <span class="badge">Selected</span>':''}</td>
+      <td>${d.toLocaleString()}</td>
+      <td><strong>${kg.toFixed(5)} kg</strong></td>
+      <td>${lb.toFixed(5)} lbs</td>
+      <td class="${cls}">${isSame?"Baseline":`${sign}${diff.toFixed(5)} kg (${sign}${pct}%)`}</td>
+      <td>${getYieldByKey(k)}</td>
+      <td><button type="button" class="btn-del" onclick="removePeer('${k}')">Remove</button></td>
+    </tr>`;
+  }).join("");
+}
 
 function setShape(s){
   cur=s;
@@ -359,6 +485,8 @@ function setShape(s){
   if(g.tl)document.getElementById("lbl_thick").textContent=g.tl;
   document.getElementById("svgBox").innerHTML=g.s;
   document.getElementById("fTxt").textContent=g.f;
+  const opt=document.getElementById("matSel").options[document.getElementById("matSel").selectedIndex];
+  renderProps(opt.dataset.k,opt.dataset.a);
   calc();
 }
 
@@ -377,10 +505,21 @@ function onTemperChange(){
 }
 
 function renderProps(k,al){
-  const m=M[k]||M.a36;
+  const m=M[k]||M.s355j2;
   document.getElementById("pTitle").textContent=m.t;
-  document.getElementById("pSub").textContent=al?`Aluminum ${al} Series`:m.s;
-  document.getElementById("pStd").textContent=m.s;
+  document.getElementById("pSub").textContent=al?`Aluminum ${al} Series`:(m.ss?(cur==="plate"?"Stainless Steel Flat Product (Plate / Sheet)":"Stainless Steel Long Product (Bar / Section / Tube)"):m.s);
+
+  const sn=document.getElementById("stdNote");
+  if(m.ss){
+    const enStd=cur==="plate"?"EN 10088-2 (Flat Products: Plates, Sheets & Strips)":"EN 10088-3 (Long Products: Bars, Rods, Sections & Bright Products)";
+    document.getElementById("pStd").textContent=`${enStd.split(" ")[0]} ${enStd.split(" ")[1]} / ${m.sBase.split("/")[0].trim()}`;
+    sn.style.display="block";
+    sn.innerHTML=`<strong>Product Form Standard Applied:</strong> Because <strong>${cur==="plate"?"Flat Plate":"Long / Bar / Section"}</strong> is selected, European delivery conditions follow <strong>${enStd}</strong> (${m.sBase}).`;
+  }else{
+    document.getElementById("pStd").textContent=m.s;
+    sn.style.display="none";
+  }
+
   let u=m.u,y=m.y,e=m.e,h=m.h,mod=m.m;
   if(al&&T[al]){
     const tp=T[al][parseInt(document.getElementById("tSel").value)||0]||T[al][0];
@@ -391,14 +530,14 @@ function renderProps(k,al){
   }else{document.getElementById("tRow").style.display="none"}
   const sel=document.getElementById("matSel");
   const d=sel.value==="custom"?(parseFloat(document.getElementById("cVal").value)||7850):parseFloat(sel.value);
-  document.getElementById("mBody").innerHTML=`<tr><th>Density</th><td>${d.toLocaleString()} kg/m³ (${(d/1000).toFixed(2)} g/cm³)</td></tr><tr><th>Ultimate Tensile Strength</th><td>${u}</td></tr><tr><th>Yield Strength (0.2%)</th><td>${y}</td></tr><tr><th>Elongation at Break</th><td>${e}</td></tr><tr><th>Hardness</th><td>${h}</td></tr><tr><th>Elastic Modulus</th><td>${mod}</td></tr>`;
+  document.getElementById("mBody").innerHTML=`<tr><th>Density</th><td>${d.toLocaleString()} kg/m³ (${(d/1000).toFixed(3)} g/cm³)</td></tr><tr><th>Ultimate Tensile Strength</th><td>${u}</td></tr><tr><th>Yield Strength (0.2%)</th><td>${y}</td></tr><tr><th>Elongation at Break</th><td>${e}</td></tr><tr><th>Hardness</th><td>${h}</td></tr><tr><th>Elastic Modulus</th><td>${mod}</td></tr>`;
   document.getElementById("cChips").innerHTML=m.c.map(x=>`<div class="chip"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
   document.getElementById("pApp").innerHTML=`<strong>Applications:</strong> ${m.a}`;
 }
 
 function calc(){
   const eb=document.getElementById("errBox");eb.style.display="none";
-  const sel=document.getElementById("matSel");
+  const sel=document.getElementById("matSel"),opt=sel.options[sel.selectedIndex];
   const d=sel.value==="custom"?(parseFloat(document.getElementById("cVal").value)||0):parseFloat(sel.value);
   const len=gm("lenV","lenU"),qty=Math.max(1,parseInt(document.getElementById("qtyV").value)||1);
   let area=0,err="";
@@ -409,11 +548,17 @@ function calc(){
   else if(cur==="angle"){const a=gm("in_leg","un_leg"),t=gm("in_thick","un_thick");if(t>=a&&a>0)err="Thickness (T) must be less than Leg Width (A).";else area=(2*a-t)*t}
   else if(cur==="ibeam"){const h=gm("in_ih","un_ih"),b=gm("in_ib","un_ib"),tw=gm("in_itw","un_itw"),tf=gm("in_itf","un_itf");if(tf*2>=h&&h>0)err="2×tf must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=2*(b*tf)+Math.max(0,h-2*tf)*tw}
   if(err){eb.textContent=err;eb.style.display="block";area=0}
+
   const lin=area*d,sng=lin*len,tot=sng*qty;
-  document.getElementById("totKg").textContent=`${tot.toFixed(3)} kg`;
-  document.getElementById("totLb").textContent=`${(tot*2.20462262).toFixed(3)} lbs`;
-  document.getElementById("sngW").textContent=`${sng.toFixed(2)} kg / ${(sng*2.20462262).toFixed(2)} lbs`;
-  document.getElementById("linW").textContent=`${lin.toFixed(2)} kg/m / ${(lin*0.671968975).toFixed(2)} lb/ft`;
+  lastVol=area*len*qty;
+  lastPriKg=tot;
+  lastPriKey=opt.dataset.k;
+
+  document.getElementById("totKg").textContent=`${tot.toFixed(5)} kg`;
+  document.getElementById("totLb").textContent=`${(tot*2.20462262).toFixed(5)} lbs`;
+  document.getElementById("sngW").textContent=`${sng.toFixed(5)} kg / ${(sng*2.20462262).toFixed(5)} lbs`;
+  document.getElementById("linW").textContent=`${lin.toFixed(5)} kg/m / ${(lin*0.671968975).toFixed(5)} lb/ft`;
+  renderPeers();
 }
 
 function resetCalc(){
@@ -423,7 +568,9 @@ function resetCalc(){
   updateMat();setShape("round");
 }
 
-setShape("round");updateMat();
+initPeerSelect();
+setShape("round");
+updateMat();
 </script>
 </body>
 </html>
