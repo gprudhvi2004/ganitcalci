@@ -55,8 +55,6 @@
     .acts{display:flex;gap:8px;margin-top:8px}
     .btn-p{flex:1;background:var(--pri);color:#fff;border:none;padding:10px;border-radius:7px;font-size:.94rem;font-weight:700;cursor:pointer}
     .btn-s{background:#e2e8f0;color:#334155;border:none;padding:10px 14px;border-radius:7px;font-weight:600;cursor:pointer}
-    .btn-sm{background:#0f172a;color:#fff;border:none;padding:9px 14px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
-    .btn-del{background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:4px;font-size:.78rem;font-weight:700;cursor:pointer}
     .res{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:14px}
     .diag{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:8px;text-align:center;margin-bottom:10px}
     .hi-res{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;text-align:center;margin-bottom:10px}
@@ -73,9 +71,6 @@
     table{width:100%;border-collapse:collapse;font-size:.84rem}
     th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #e2e8f0}
     th{color:#334155;font-weight:700;background:#f8fafc}
-    .tbl-wrap{overflow-x:auto;margin-top:10px}
-    .diff-pos{color:#dc2626;font-weight:600}
-    .diff-neg{color:#16a34a;font-weight:600}
     .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
     .chip{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:5px 8px;text-align:center;min-width:74px}
     .chip span{display:block;font-size:.72rem;font-weight:700;color:var(--pri)}.chip strong{font-size:.84rem}
@@ -274,37 +269,6 @@
         </div>
       </div>
 
-      <!-- Peer Material Comparison Card -->
-      <div class="card">
-        <div class="p-head">
-          <div>
-            <h2 style="margin:0">Peer Material Comparison</h2>
-            <small style="color:#475569">Compare weight & strength across different grades using your exact entered dimensions</small>
-          </div>
-          <button type="button" class="btn-s" style="padding:6px 10px;font-size:.8rem" onclick="clearPeers()">Clear List</button>
-        </div>
-        <div class="row" style="max-width:540px;margin-bottom:8px">
-          <select id="peerSel"></select>
-          <button type="button" class="btn-sm" onclick="addPeer()">+ Add Grade</button>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Material Grade</th>
-                <th>Density (kg/m³)</th>
-                <th>Total Weight (kg)</th>
-                <th>Total Weight (lbs)</th>
-                <th>Diff vs. Primary</th>
-                <th>Yield Strength</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="peerBody"></tbody>
-          </table>
-        </div>
-      </div>
-
       <!-- Material Datasheet Card -->
       <div class="card" id="propCard">
         <div class="p-head"><div><h2 id="pTitle" style="margin:0"></h2><small id="pSub" style="color:#475569"></small></div><span class="badge" id="pStd"></span></div>
@@ -402,78 +366,10 @@ ibeam:{c:["cell_ibeam1","cell_ibeam2"],f:"Area = 2(B × tf) + (H − 2tf) × tw"
 };
 
 let cur="round";
-let peers=["42crmo4","x2crni189","al6061"];
-let lastVol=0, lastPriKg=0, lastPriKey="s355j2";
 
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("ov").classList.toggle("open")}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===id));document.getElementById(id).classList.add("active");document.getElementById("side").classList.remove("open");document.getElementById("ov").classList.remove("open")}
 function gm(v,u){return(parseFloat(document.getElementById(v).value)||0)*U[document.getElementById(u).value]}
-
-function initPeerSelect(){
-  const ms=document.getElementById("matSel"), ps=document.getElementById("peerSel");
-  ps.innerHTML=Array.from(ms.options).filter(o=>o.value!=="custom").map(o=>`<option value="${o.dataset.k}">${o.textContent}</option>`).join("");
-  ps.value="ti64";
-}
-
-function addPeer(){
-  const k=document.getElementById("peerSel").value;
-  if(k && !peers.includes(k)){
-    peers.push(k);
-    renderPeers();
-  }
-}
-
-function removePeer(k){
-  peers=peers.filter(x=>x!==k);
-  renderPeers();
-}
-
-function clearPeers(){
-  peers=[];
-  renderPeers();
-}
-
-function getDensityByKey(k){
-  const opt=Array.from(document.getElementById("matSel").options).find(o=>o.dataset.k===k);
-  return opt?parseFloat(opt.value):7850;
-}
-
-function getYieldByKey(k){
-  const m=M[k];
-  if(!m)return "—";
-  if(m.y)return m.y;
-  const al=k.replace("al","");
-  return T[al]?T[al][0][3]+" ("+T[al][0][0]+")":"—";
-}
-
-function renderPeers(){
-  const tb=document.getElementById("peerBody");
-  if(!peers.length){
-    tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:#64748b;padding:12px">No comparison metals added. Select a grade above and click <strong>+ Add Grade</strong>.</td></tr>';
-    return;
-  }
-  tb.innerHTML=peers.map(k=>{
-    const m=M[k];
-    if(!m)return "";
-    const d=getDensityByKey(k);
-    const kg=lastVol*d;
-    const lb=kg*2.20462262;
-    const diff=kg-lastPriKg;
-    const pct=lastPriKg>0?((diff/lastPriKg)*100).toFixed(2):"0.00";
-    const sign=diff>0?"+":"";
-    const cls=diff>0.000005?"diff-pos":(diff<-0.000005?"diff-neg":"");
-    const isSame=(k===lastPriKey);
-    return `<tr>
-      <td><strong>${m.t}</strong>${isSame?' <span class="badge">Selected</span>':''}</td>
-      <td>${d.toLocaleString()}</td>
-      <td><strong>${kg.toFixed(5)} kg</strong></td>
-      <td>${lb.toFixed(5)} lbs</td>
-      <td class="${cls}">${isSame?"Baseline":`${sign}${diff.toFixed(5)} kg (${sign}${pct}%)`}</td>
-      <td>${getYieldByKey(k)}</td>
-      <td><button type="button" class="btn-del" onclick="removePeer('${k}')">Remove</button></td>
-    </tr>`;
-  }).join("");
-}
 
 function setShape(s){
   cur=s;
@@ -494,83 +390,4 @@ function updateMat(){
   const sel=document.getElementById("matSel"),opt=sel.options[sel.selectedIndex],k=opt.dataset.k,al=opt.dataset.a;
   document.getElementById("cBox").style.display=opt.value==="custom"?"block":"none";
   const tb=document.getElementById("tBox"),ts=document.getElementById("tSel");
-  if(al&&T[al]){tb.style.display="block";ts.innerHTML=T[al].map((x,i)=>`<option value="${i}">${x[1]}</option>`).join("")}
-  else{tb.style.display="none";ts.innerHTML=""}
-  renderProps(k,al);calc();
-}
-
-function onTemperChange(){
-  const opt=document.getElementById("matSel").options[document.getElementById("matSel").selectedIndex];
-  renderProps(opt.dataset.k,opt.dataset.a);
-}
-
-function renderProps(k,al){
-  const m=M[k]||M.s355j2;
-  document.getElementById("pTitle").textContent=m.t;
-  document.getElementById("pSub").textContent=al?`Aluminum ${al} Series`:(m.ss?(cur==="plate"?"Stainless Steel Flat Product (Plate / Sheet)":"Stainless Steel Long Product (Bar / Section / Tube)"):m.s);
-
-  const sn=document.getElementById("stdNote");
-  if(m.ss){
-    const enStd=cur==="plate"?"EN 10088-2 (Flat Products: Plates, Sheets & Strips)":"EN 10088-3 (Long Products: Bars, Rods, Sections & Bright Products)";
-    document.getElementById("pStd").textContent=`${enStd.split(" ")[0]} ${enStd.split(" ")[1]} / ${m.sBase.split("/")[0].trim()}`;
-    sn.style.display="block";
-    sn.innerHTML=`<strong>Product Form Standard Applied:</strong> Because <strong>${cur==="plate"?"Flat Plate":"Long / Bar / Section"}</strong> is selected, European delivery conditions follow <strong>${enStd}</strong> (${m.sBase}).`;
-  }else{
-    document.getElementById("pStd").textContent=m.s;
-    sn.style.display="none";
-  }
-
-  let u=m.u,y=m.y,e=m.e,h=m.h,mod=m.m;
-  if(al&&T[al]){
-    const tp=T[al][parseInt(document.getElementById("tSel").value)||0]||T[al][0];
-    u=tp[2];y=tp[3];e=tp[4];h=tp[5];mod=tp[6];
-    document.getElementById("tNote").textContent=tp[7];
-    document.getElementById("tRow").style.display="flex";
-    document.getElementById("actT").textContent=`Al ${al}-${tp[0]}`;
-  }else{document.getElementById("tRow").style.display="none"}
-  const sel=document.getElementById("matSel");
-  const d=sel.value==="custom"?(parseFloat(document.getElementById("cVal").value)||7850):parseFloat(sel.value);
-  document.getElementById("mBody").innerHTML=`<tr><th>Density</th><td>${d.toLocaleString()} kg/m³ (${(d/1000).toFixed(3)} g/cm³)</td></tr><tr><th>Ultimate Tensile Strength</th><td>${u}</td></tr><tr><th>Yield Strength (0.2%)</th><td>${y}</td></tr><tr><th>Elongation at Break</th><td>${e}</td></tr><tr><th>Hardness</th><td>${h}</td></tr><tr><th>Elastic Modulus</th><td>${mod}</td></tr>`;
-  document.getElementById("cChips").innerHTML=m.c.map(x=>`<div class="chip"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
-  document.getElementById("pApp").innerHTML=`<strong>Applications:</strong> ${m.a}`;
-}
-
-function calc(){
-  const eb=document.getElementById("errBox");eb.style.display="none";
-  const sel=document.getElementById("matSel"),opt=sel.options[sel.selectedIndex];
-  const d=sel.value==="custom"?(parseFloat(document.getElementById("cVal").value)||0):parseFloat(sel.value);
-  const len=gm("lenV","lenU"),qty=Math.max(1,parseInt(document.getElementById("qtyV").value)||1);
-  let area=0,err="";
-  if(cur==="round"){const dia=gm("in_dia","un_dia");area=Math.PI*Math.pow(dia/2,2)}
-  else if(cur==="plate"){area=gm("in_width","un_width")*gm("in_thick","un_thick")}
-  else if(cur==="pipe"){const od=gm("in_od","un_od"),t=gm("in_thick","un_thick");if(t*2>=od&&od>0)err="Wall thickness (2×T) must be less than Outer Diameter (OD).";else area=Math.PI*(Math.pow(od/2,2)-Math.pow(Math.max(0,od/2-t),2))}
-  else if(cur==="tube"){const w=gm("in_width","un_width"),t=gm("in_thick","un_thick");if(t*2>=w&&w>0)err="Wall thickness (2×T) must be less than Outer Width (W).";else area=w*w-Math.pow(Math.max(0,w-2*t),2)}
-  else if(cur==="angle"){const a=gm("in_leg","un_leg"),t=gm("in_thick","un_thick");if(t>=a&&a>0)err="Thickness (T) must be less than Leg Width (A).";else area=(2*a-t)*t}
-  else if(cur==="ibeam"){const h=gm("in_ih","un_ih"),b=gm("in_ib","un_ib"),tw=gm("in_itw","un_itw"),tf=gm("in_itf","un_itf");if(tf*2>=h&&h>0)err="2×tf must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=2*(b*tf)+Math.max(0,h-2*tf)*tw}
-  if(err){eb.textContent=err;eb.style.display="block";area=0}
-
-  const lin=area*d,sng=lin*len,tot=sng*qty;
-  lastVol=area*len*qty;
-  lastPriKg=tot;
-  lastPriKey=opt.dataset.k;
-
-  document.getElementById("totKg").textContent=`${tot.toFixed(5)} kg`;
-  document.getElementById("totLb").textContent=`${(tot*2.20462262).toFixed(5)} lbs`;
-  document.getElementById("sngW").textContent=`${sng.toFixed(5)} kg / ${(sng*2.20462262).toFixed(5)} lbs`;
-  document.getElementById("linW").textContent=`${lin.toFixed(5)} kg/m / ${(lin*0.671968975).toFixed(5)} lb/ft`;
-  renderPeers();
-}
-
-function resetCalc(){
-  document.getElementById("matSel").selectedIndex=0;
-  document.getElementById("in_dia").value=25;document.getElementById("in_width").value=100;document.getElementById("in_od").value=50;document.getElementById("in_leg").value=50;document.getElementById("in_thick").value=5;document.getElementById("in_ih").value=150;document.getElementById("in_ib").value=75;document.getElementById("in_itw").value=5;document.getElementById("in_itf").value=8;document.getElementById("lenV").value=1;document.getElementById("qtyV").value=1;
-  document.querySelectorAll(".u-sel").forEach(u=>u.value=u.id==="lenU"?"m":"mm");
-  updateMat();setShape("round");
-}
-
-initPeerSelect();
-setShape("round");
-updateMat();
-</script>
-</body>
-</html>
+  if(al&&T[al]){tb.style.display="block";ts.innerHTML=T[al].map((x,i)=>`<option
