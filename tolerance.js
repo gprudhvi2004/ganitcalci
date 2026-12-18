@@ -417,7 +417,19 @@
           </tbody>
         </table>
       </div>
-    </div>
+    </div
+    <div class="card">
+      <h2>Frequently Asked Questions — Fits & Tolerances</h2>
+      <div style="margin-top:10px;font-size:.9rem;color:#334155">
+        <p style="margin-bottom:8px"><strong>What is the difference between ES/EI and es/ei?</strong><br>
+        Uppercase <strong>ES</strong> and <strong>EI</strong> denote the Upper and Lower deviations for <strong>holes (internal features)</strong>, while lowercase <strong>es</strong> and <strong>ei</strong> denote the Upper and Lower deviations for <strong>shafts (external features)</strong>.</p>
+        <p style="margin-bottom:8px"><strong>What is the difference between Hole Basis and Shaft Basis fits?</strong><br>
+        In a <strong>Hole Basis</strong> system, the hole lower deviation is zero (<code>H</code>) and the shaft varies. In a <strong>Shaft Basis</strong> system, the shaft upper deviation is zero (<code>h</code>) and the hole varies.</p>
+        <p style="margin-bottom:8px"><strong>What are Clearance, Transition, and Interference fits?</strong><br>
+        A <strong>Clearance fit</strong> keeps the shaft smaller than the hole for free movement. A <strong>Transition fit</strong> allows slight clearance or interference for accurate location. An <strong>Interference fit</strong> keeps the shaft larger than the hole for a tight press hold.</p>
+        <p style="margin-bottom:0"><strong>What does the IT grade number mean?</strong><br>
+        <strong>IT</strong> stands for <em>International Tolerance</em> grade (IT01 to IT18 under ISO 286). Lower numbers mean tighter, higher-precision tolerances; higher numbers mean wider, lower-cost tolerances.</p>
+      </div>
   `;
   calcSec.insertAdjacentElement("afterend", tolSec);
 
