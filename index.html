@@ -245,6 +245,68 @@
               </div>
             </div>
 
+            
+       <div class="two dim-cell" id="cell_cchannel1" style="display:none">
+  <div class="fg">
+    <label for="in_ch">Total Height (H)</label>
+    <div class="row">
+      <input type="number" id="in_ch" value="150" min="0" step="any" oninput="calc()">
+      <select id="un_ch" class="u-sel" onchange="calc()">
+        <option value="mm" selected>mm</option>
+        <option value="cm">cm</option>
+        <option value="m">m</option>
+        <option value="in">in</option>
+        <option value="ft">ft</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="fg">
+    <label for="in_cb">Flange Width (B)</label>
+    <div class="row">
+      <input type="number" id="in_cb" value="75" min="0" step="any" oninput="calc()">
+      <select id="un_cb" class="u-sel" onchange="calc()">
+        <option value="mm" selected>mm</option>
+        <option value="cm">cm</option>
+        <option value="m">m</option>
+        <option value="in">in</option>
+        <option value="ft">ft</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- C-Channel Dimensions - Row 2 -->
+<div class="two dim-cell" id="cell_cchannel2" style="display:none">
+  <div class="fg">
+    <label for="in_ctw">Web Thickness (tw)</label>
+    <div class="row">
+      <input type="number" id="in_ctw" value="5" min="0" step="any" oninput="calc()">
+      <select id="un_ctw" class="u-sel" onchange="calc()">
+        <option value="mm" selected>mm</option>
+        <option value="cm">cm</option>
+        <option value="m">m</option>
+        <option value="in">in</option>
+        <option value="ft">ft</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="fg">
+    <label for="in_ctf">Flange Thickness (tf)</label>
+    <div class="row">
+      <input type="number" id="in_ctf" value="8" min="0" step="any" oninput="calc()">
+      <select id="un_ctf" class="u-sel" onchange="calc()">
+        <option value="mm" selected>mm</option>
+        <option value="cm">cm</option>
+        <option value="m">m</option>
+        <option value="in">in</option>
+        <option value="ft">ft</option>
+      </select>
+    </div>
+  </div>
+</div>
+            
             <div id="errBox" style="color:#dc2626;font-size:.83rem;margin-bottom:8px;display:none"></div>
 
             <div class="two">
