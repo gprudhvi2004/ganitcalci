@@ -79,78 +79,75 @@
     .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:850}
     @media(max-width:820px){.menu-btn{display:inline-block}.side{transform:translateX(-100%)}.side.open{transform:translateX(0)}.ov.open{display:block}.main{margin-left:0}.tabs{grid-template-columns:repeat(2,1fr)}.grid,.p-grid{grid-template-columns:1fr}}
   </style>
-  <!-- FAQ Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Which metal shapes can I calculate on GanitCalci?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "GanitCalci supports seven structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel)."
+  <script id="faq-schema" type="application/ld+json">
+  <!-- default Metal Weight JSON-LD here -->
+</script>
+ function showView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.v === id));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("side").classList.remove("open");
+  document.getElementById("ov").classList.remove("open");
+
+  const schemaEl = document.getElementById("faq-schema");
+  if (!schemaEl) return;
+
+  if (id === "tol") {
+    schemaEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between ES/EI and es/ei?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Uppercase ES and EI denote the Upper and Lower deviations for holes (internal features), while lowercase es and ei denote the Upper and Lower deviations for shafts (external features)." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Hole Basis and Shaft Basis fits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In a Hole Basis system, the hole lower deviation is zero (H) and the shaft varies. In a Shaft Basis system, the shaft upper deviation is zero (h) and the hole varies." }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Clearance, Transition, and Interference fits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A Clearance fit keeps the shaft smaller than the hole. A Transition fit allows slight clearance or interference. An Interference fit keeps the shaft larger than the hole for a tight press hold." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the IT grade number mean?",
+          "acceptedAnswer": { "@type": "Answer", "text": "IT stands for International Tolerance grade (IT01 to IT18 under ISO 286). Lower numbers mean tighter, higher-precision tolerances; higher numbers mean wider tolerances." }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "How is metal weight calculated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Weight is calculated by multiplying the cross-sectional area of the selected shape by the length and the material's density (kg/m³), then multiplying by the quantity. Results are displayed to 5 decimal places in both kilograms (kg) and pounds (lbs)."
+      ]
+    });
+  } else if (id === "calc") {
+    schemaEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which metal shapes can I calculate on GanitCalci?",
+          "acceptedAnswer": { "@type": "Answer", "text": "GanitCalci supports seven structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel)." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is metal weight calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Weight is calculated by multiplying the cross-sectional area of the selected shape by the length and the material's density (kg/m³), then multiplying by the quantity. Results are displayed to 5 decimal places in both kilograms (kg) and pounds (lbs)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does GanitCalci include mechanical and chemical properties?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After clicking Calculate Weight, the calculator displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I enter a custom material density?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select 'Custom Material...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³." }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Does GanitCalci include mechanical and chemical properties?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. After clicking Calculate Weight, the calculator displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), copper, brass, cast iron, and titanium grades."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I enter a custom material density?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Select 'Custom Material...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³ for specialty alloys, plastics, or composites."
-        }
-      },
-    {
-        "@type": "Question",
-        "name": "What is the difference between ES/EI and es/ei?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Uppercase ES and EI denote the Upper and Lower deviations for holes (internal features), while lowercase es and ei denote the Upper and Lower deviations for shafts (external features)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between Hole Basis and Shaft Basis fits?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "In a Hole Basis system, the hole lower deviation is zero (H) and the shaft varies—preferred for reusing standard drills and reamers. In a Shaft Basis system, the shaft upper deviation is zero (h) and the hole varies, useful when multiple parts share a common ground shaft."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What are Clearance, Transition, and Interference fits?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A Clearance fit keeps the shaft smaller than the hole for free movement. A Transition fit allows slight clearance or interference for accurate location. An Interference (press) fit keeps the shaft larger than the hole for a tight frictional hold."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does the IT grade number mean in ISO 286?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "IT stands for International Tolerance grade (IT01 to IT18). Lower IT numbers represent tighter, more precise tolerances requiring finer machining or grinding, while higher IT numbers represent wider, lower-cost tolerances."
-        }
-      }
-    ]
+      ]
+    });
   }
+}
   </script>
 </head>
 <body>
