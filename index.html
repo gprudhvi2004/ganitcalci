@@ -443,9 +443,6 @@ function toggleMenu(){document.getElementById("side").classList.toggle("open");d
 // ...all the rest of your functions stay inside here...
 setShape("round");
 updateMat();
-</script>
-</body>
-</html>
 
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("ov").classList.toggle("open")}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===id));document.getElementById(id).classList.add("active");document.getElementById("side").classList.remove("open");document.getElementById("ov").classList.remove("open")}
@@ -594,3 +591,5 @@ function resetCalc(){
 setShape("round");
 updateMat();
 </script>
+</body>
+</html>
