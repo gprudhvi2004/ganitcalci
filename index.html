@@ -79,75 +79,47 @@
     .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:850}
     @media(max-width:820px){.menu-btn{display:inline-block}.side{transform:translateX(-100%)}.side.open{transform:translateX(0)}.ov.open{display:block}.main{margin-left:0}.tabs{grid-template-columns:repeat(2,1fr)}.grid,.p-grid{grid-template-columns:1fr}}
   </style>
+
+  <!-- Dynamic FAQ Structured Data (JSON-LD) -->
   <script id="faq-schema" type="application/ld+json">
-  <!-- default Metal Weight JSON-LD here -->
-</script>
- function showView(id) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.v === id));
-  document.getElementById(id).classList.add("active");
-  document.getElementById("side").classList.remove("open");
-  document.getElementById("ov").classList.remove("open");
-
-  const schemaEl = document.getElementById("faq-schema");
-  if (!schemaEl) return;
-
-  if (id === "tol") {
-    schemaEl.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the difference between ES/EI and es/ei?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Uppercase ES and EI denote the Upper and Lower deviations for holes (internal features), while lowercase es and ei denote the Upper and Lower deviations for shafts (external features)." }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between Hole Basis and Shaft Basis fits?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In a Hole Basis system, the hole lower deviation is zero (H) and the shaft varies. In a Shaft Basis system, the shaft upper deviation is zero (h) and the hole varies." }
-        },
-        {
-          "@type": "Question",
-          "name": "What are Clearance, Transition, and Interference fits?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A Clearance fit keeps the shaft smaller than the hole. A Transition fit allows slight clearance or interference. An Interference fit keeps the shaft larger than the hole for a tight press hold." }
-        },
-        {
-          "@type": "Question",
-          "name": "What does the IT grade number mean?",
-          "acceptedAnswer": { "@type": "Answer", "text": "IT stands for International Tolerance grade (IT01 to IT18 under ISO 286). Lower numbers mean tighter, higher-precision tolerances; higher numbers mean wider tolerances." }
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which metal shapes can I calculate on GanitCalci?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GanitCalci supports seven structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel)."
         }
-      ]
-    });
-  } else if (id === "calc") {
-    schemaEl.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Which metal shapes can I calculate on GanitCalci?",
-          "acceptedAnswer": { "@type": "Answer", "text": "GanitCalci supports seven structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel)." }
-        },
-        {
-          "@type": "Question",
-          "name": "How is metal weight calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Weight is calculated by multiplying the cross-sectional area of the selected shape by the length and the material's density (kg/m³), then multiplying by the quantity. Results are displayed to 5 decimal places in both kilograms (kg) and pounds (lbs)." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does GanitCalci include mechanical and chemical properties?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After clicking Calculate Weight, the calculator displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %)." }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I enter a custom material density?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select 'Custom Material...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is metal weight calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weight is calculated by multiplying the cross-sectional area of the selected shape by the length and the material's density (kg/m³), then multiplying by the quantity. Results are displayed to 5 decimal places in both kilograms (kg) and pounds (lbs)."
         }
-      ]
-    });
+      },
+      {
+        "@type": "Question",
+        "name": "Does GanitCalci include mechanical and chemical properties?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. After clicking Calculate Weight, the calculator displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), copper, brass, cast iron, and titanium grades."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I enter a custom material density?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select 'Custom Material...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³ for specialty alloys, plastics, or composites."
+        }
+      }
+    ]
   }
-}
   </script>
 </head>
 <body>
@@ -341,68 +313,64 @@
               </div>
             </div>
 
-            
-       <div class="two dim-cell" id="cell_cchannel1" style="display:none">
-  <div class="fg">
-    <label for="in_ch">Total Height (H)</label>
-    <div class="row">
-      <input type="number" id="in_ch" value="150" min="0" step="any" oninput="calc()">
-      <select id="un_ch" class="u-sel" onchange="calc()">
-        <option value="mm" selected>mm</option>
-        <option value="cm">cm</option>
-        <option value="m">m</option>
-        <option value="in">in</option>
-        <option value="ft">ft</option>
-      </select>
-    </div>
-  </div>
+            <div class="two dim-cell" id="cell_cchannel1" style="display:none">
+              <div class="fg">
+                <label for="in_ch">Total Height (H)</label>
+                <div class="row">
+                  <input type="number" id="in_ch" value="150" min="0" step="any" oninput="calc()">
+                  <select id="un_ch" class="u-sel" onchange="calc()">
+                    <option value="mm" selected>mm</option>
+                    <option value="cm">cm</option>
+                    <option value="m">m</option>
+                    <option value="in">in</option>
+                    <option value="ft">ft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg">
+                <label for="in_cb">Flange Width (B)</label>
+                <div class="row">
+                  <input type="number" id="in_cb" value="75" min="0" step="any" oninput="calc()">
+                  <select id="un_cb" class="u-sel" onchange="calc()">
+                    <option value="mm" selected>mm</option>
+                    <option value="cm">cm</option>
+                    <option value="m">m</option>
+                    <option value="in">in</option>
+                    <option value="ft">ft</option>
+                  </select>
+                </div>
+              </div>
+            </div>
 
-  <div class="fg">
-    <label for="in_cb">Flange Width (B)</label>
-    <div class="row">
-      <input type="number" id="in_cb" value="75" min="0" step="any" oninput="calc()">
-      <select id="un_cb" class="u-sel" onchange="calc()">
-        <option value="mm" selected>mm</option>
-        <option value="cm">cm</option>
-        <option value="m">m</option>
-        <option value="in">in</option>
-        <option value="ft">ft</option>
-      </select>
-    </div>
-  </div>
-</div>
+            <div class="two dim-cell" id="cell_cchannel2" style="display:none">
+              <div class="fg">
+                <label for="in_ctw">Web Thickness (tw)</label>
+                <div class="row">
+                  <input type="number" id="in_ctw" value="5" min="0" step="any" oninput="calc()">
+                  <select id="un_ctw" class="u-sel" onchange="calc()">
+                    <option value="mm" selected>mm</option>
+                    <option value="cm">cm</option>
+                    <option value="m">m</option>
+                    <option value="in">in</option>
+                    <option value="ft">ft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg">
+                <label for="in_ctf">Flange Thickness (tf)</label>
+                <div class="row">
+                  <input type="number" id="in_ctf" value="8" min="0" step="any" oninput="calc()">
+                  <select id="un_ctf" class="u-sel" onchange="calc()">
+                    <option value="mm" selected>mm</option>
+                    <option value="cm">cm</option>
+                    <option value="m">m</option>
+                    <option value="in">in</option>
+                    <option value="ft">ft</option>
+                  </select>
+                </div>
+              </div>
+            </div>
 
-<!-- C-Channel Dimensions - Row 2 -->
-<div class="two dim-cell" id="cell_cchannel2" style="display:none">
-  <div class="fg">
-    <label for="in_ctw">Web Thickness (tw)</label>
-    <div class="row">
-      <input type="number" id="in_ctw" value="5" min="0" step="any" oninput="calc()">
-      <select id="un_ctw" class="u-sel" onchange="calc()">
-        <option value="mm" selected>mm</option>
-        <option value="cm">cm</option>
-        <option value="m">m</option>
-        <option value="in">in</option>
-        <option value="ft">ft</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="fg">
-    <label for="in_ctf">Flange Thickness (tf)</label>
-    <div class="row">
-      <input type="number" id="in_ctf" value="8" min="0" step="any" oninput="calc()">
-      <select id="un_ctf" class="u-sel" onchange="calc()">
-        <option value="mm" selected>mm</option>
-        <option value="cm">cm</option>
-        <option value="m">m</option>
-        <option value="in">in</option>
-        <option value="ft">ft</option>
-      </select>
-    </div>
-  </div>
-</div>
-            
             <div id="errBox" style="color:#dc2626;font-size:.83rem;margin-bottom:8px;display:none"></div>
 
             <div class="two">
@@ -429,7 +397,7 @@
         </div>
       </div>
 
-      <!-- Material Mechanical & Chemical Properties Card (Shown on Calculate Weight button click) -->
+      <!-- Material Mechanical & Chemical Properties Card -->
       <div class="card" id="propCard" style="display:none">
         <div class="p-head">
           <div><h2 id="pTitle" style="margin:0"></h2></div>
@@ -439,7 +407,8 @@
           <div class="p-box"><h3>Chemical Composition (wt %)</h3><div class="chips" id="cChips"></div><div class="app-txt" id="pApp"></div></div>
         </div>
       </div>
-      <!-- Visible FAQ Section (Matches JSON-LD above) -->
+
+      <!-- Visible FAQ Section (Matches Metal Weight JSON-LD) -->
       <div class="card">
         <h2>Frequently Asked Questions</h2>
         <div style="margin-top:10px;font-size:.9rem;color:#334155">
@@ -469,7 +438,42 @@ let cur="round";
 let propsUnlocked=false;
 
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("ov").classList.toggle("open")}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===id));document.getElementById(id).classList.add("active");document.getElementById("side").classList.remove("open");document.getElementById("ov").classList.remove("open")}
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===id));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("side").classList.remove("open");
+  document.getElementById("ov").classList.remove("open");
+
+  const schemaEl=document.getElementById("faq-schema");
+  if(!schemaEl)return;
+
+  if(id==="tol"){
+    schemaEl.textContent=JSON.stringify({
+      "@context":"https://schema.org",
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"What is the difference between ES/EI and es/ei?","acceptedAnswer":{"@type":"Answer","text":"Uppercase ES and EI denote the Upper and Lower deviations for holes (internal features), while lowercase es and ei denote the Upper and Lower deviations for shafts (external features)."}},
+        {"@type":"Question","name":"What is the difference between Hole Basis and Shaft Basis fits?","acceptedAnswer":{"@type":"Answer","text":"In a Hole Basis system, the hole lower deviation is zero (H) and the shaft varies. In a Shaft Basis system, the shaft upper deviation is zero (h) and the hole varies."}},
+        {"@type":"Question","name":"What are Clearance, Transition, and Interference fits?","acceptedAnswer":{"@type":"Answer","text":"A Clearance fit keeps the shaft smaller than the hole. A Transition fit allows slight clearance or interference. An Interference fit keeps the shaft larger than the hole for a tight press hold."}},
+        {"@type":"Question","name":"What does the IT grade number mean?","acceptedAnswer":{"@type":"Answer","text":"IT stands for International Tolerance grade (IT01 to IT18 under ISO 286). Lower numbers mean tighter, higher-precision tolerances; higher numbers mean wider tolerances."}}
+      ]
+    });
+  }else if(id==="calc"){
+    schemaEl.textContent=JSON.stringify({
+      "@context":"https://schema.org",
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Which metal shapes can I calculate on GanitCalci?","acceptedAnswer":{"@type":"Answer","text":"GanitCalci supports seven structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel)."}},
+        {"@type":"Question","name":"How is metal weight calculated?","acceptedAnswer":{"@type":"Answer","text":"Weight is calculated by multiplying the cross-sectional area of the selected shape by the length and the material's density (kg/m³), then multiplying by the quantity. Results are displayed to 5 decimal places in both kilograms (kg) and pounds (lbs)."}},
+        {"@type":"Question","name":"Does GanitCalci include mechanical and chemical properties?","acceptedAnswer":{"@type":"Answer","text":"Yes. After clicking Calculate Weight, the calculator displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %)." }},
+        {"@type":"Question","name":"Can I enter a custom material density?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select 'Custom Material...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³."}}
+      ]
+    });
+  }
+}
+
 function gm(v,u){return(parseFloat(document.getElementById(v).value)||0)*U[document.getElementById(u).value]}
 
 function setShape(s){
