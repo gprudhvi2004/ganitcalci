@@ -1,4 +1,4 @@
-// tolerance.js — Engineering Fits & Tolerances – Calculator & Charts (ISO 286-1 / 286-2)
+// tolerance.js — Engineering Fits & Tolerances
 (function () {
   // 1. Add sidebar button under Mechanical Calculators (only once)
   const side = document.getElementById("side");
@@ -99,9 +99,10 @@
     return { EI: ES - it, ES };
   }
 
-  const STD_HOLE_CLASSES = ["H", "G", "F", "E", "D", "C", "JS", "K", "M", "N", "P", "R", "S"];
+  const STD_HOLE_CLASSES = ["H", "G", "F", "E", "D", "C", "JS", "K", "M", "N", "P", "R", "S", "U"];
   const STD_SHAFT_CLASSES = ["h", "g", "f", "e", "d", "c", "js", "k", "m", "n", "p", "r", "s", "u"];
-  const FIT_PRESETS = [
+
+  const HOLE_BASIS_FITS = [
     ["H11/c11", "Clearance — Loose Running"],
     ["H9/d9",   "Clearance — Free Running"],
     ["H8/f7",   "Clearance — Close Running"],
@@ -114,6 +115,23 @@
     ["H7/r6",   "Interference — Medium Drive"],
     ["H7/s6",   "Interference — Press Fit"],
     ["H7/u6",   "Interference — Heavy Force Fit"]
+  ];
+
+  const SHAFT_BASIS_FITS = [
+    ["C11/h11", "Clearance — Loose Running"],
+    ["D10/h9",  "Clearance — Free Running"],
+    ["D9/h9",   "Clearance — Free Running"],
+    ["E9/h8",   "Clearance — Easy Running"],
+    ["F8/h7",   "Clearance — Close Running"],
+    ["G7/h6",   "Clearance — Sliding Fit"],
+    ["H7/h6",   "Clearance — Locational Clearance"],
+    ["JS7/h6",  "Transition — Locational"],
+    ["K7/h6",   "Transition — Accurate Location"],
+    ["N7/h6",   "Transition — Tighter Location"],
+    ["P7/h6",   "Interference — Locational Press"],
+    ["R7/h6",   "Interference — Medium Drive"],
+    ["S7/h6",   "Interference — Press Fit"],
+    ["U7/h6",   "Interference — Heavy Force Fit"]
   ];
 
   const ANSI_FIT_MAP = {
@@ -147,7 +165,7 @@
           <ul style="margin:6px 0 0 18px;font-size:.82rem;color:#334155">
             <li>Tolerances for holes (bores)</li>
             <li>Tolerances for shafts</li>
-            <li>Fit for hole/shaft combinations</li>
+            <li>Hole Basis & Shaft Basis Fits</li>
             <li>Metric / Inch results</li>
             <li>Standard / Custom tolerances</li>
           </ul>
@@ -199,7 +217,12 @@
           <div id="tolPresetRow" class="fg" style="display:none">
             <label for="tolFitPreset">Standard ISO 286 Fit Combination</label>
             <select id="tolFitPreset" onchange="applyFitPreset()">
-              ${FIT_PRESETS.map(p => `<option value="${p[0]}">${p[0]} — ${p[1]}</option>`).join("")}
+              <optgroup label="Hole Basis Fits (H)">
+                ${HOLE_BASIS_FITS.map(p => `<option value="${p[0]}">${p[0]} — ${p[1]}</option>`).join("")}
+              </optgroup>
+              <optgroup label="Shaft Basis Fits (h)">
+                ${SHAFT_BASIS_FITS.map(p => `<option value="${p[0]}">${p[0]} — ${p[1]}</option>`).join("")}
+              </optgroup>
             </select>
           </div>
 
@@ -246,6 +269,72 @@
           <ul class="m-list" id="tolOutList"></ul>
           <div id="tolChartBox" style="margin-top:10px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:8px;text-align:center"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- Technical Definitions: ES, EI, es, ei -->
+    <div class="card">
+      <h2>Technical Definitions: Upper & Lower Deviations (ES, EI, es, ei)</h2>
+      <p>ISO 286 uses <strong>UPPERCASE</strong> letters for <strong>Holes (internal features)</strong> and <strong>lowercase</strong> letters for <strong>Shafts (external features)</strong>. The symbols come from the French terms <em>Écart Supérieur</em> (upper deviation) and <em>Écart Inférieur</em> (lower deviation).</p>
+      <div class="p-grid">
+        <div class="p-box">
+          <h3>Shaft Deviations (Lowercase — External)</h3>
+          <table>
+            <thead><tr><th>Symbol</th><th>Full Name</th><th>Formula / Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>es</strong></td><td>Upper Deviation (Shaft)</td><td><code>Max Shaft Size − Basic Size</code><br><small style="color:#475569">Largest allowed shaft size relative to the zero line.</small></td></tr>
+              <tr><td><strong>ei</strong></td><td>Lower Deviation (Shaft)</td><td><code>Min Shaft Size − Basic Size</code><br><small style="color:#475569">Smallest allowed shaft size relative to the zero line.</small></td></tr>
+              <tr><td><strong>IT (Shaft)</strong></td><td>Tolerance Band</td><td><code>es − ei</code> (always positive)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-box">
+          <h3>Hole Deviations (Uppercase — Internal)</h3>
+          <table>
+            <thead><tr><th>Symbol</th><th>Full Name</th><th>Formula / Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ES</strong></td><td>Upper Deviation (Hole)</td><td><code>Max Hole Size − Basic Size</code><br><small style="color:#475569">Largest allowed hole size relative to the zero line.</small></td></tr>
+              <tr><td><strong>EI</strong></td><td>Lower Deviation (Hole)</td><td><code>Min Hole Size − Basic Size</code><br><small style="color:#475569">Smallest allowed hole size relative to the zero line.</small></td></tr>
+              <tr><td><strong>IT (Hole)</strong></td><td>Tolerance Band</td><td><code>ES − EI</code> (always positive)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:#eff6ff;border-left:3px solid #1d4ed8;font-size:.82rem;color:#1e3a8a">
+        <strong>Quick Memory Tip:</strong> <strong>S</strong> = <strong>S</strong>upérieur (Upper / Maximum)  |  <strong>I</strong> = <strong>I</strong>nférieur (Lower / Minimum).
+        For base <strong>H</strong> holes, <code>EI = 0</code> and <code>ES = +IT</code>. For base <strong>h</strong> shafts, <code>es = 0</code> and <code>ei = −IT</code>.
+      </div>
+    </div>
+
+    <!-- Engineering Fits Summary (Hole Basis & Shaft Basis) -->
+    <div class="card">
+      <h2>Engineering Fits (ISO 286-1): Hole Basis & Shaft Basis</h2>
+      <p><strong>Hole Basis:</strong> Hole lower deviation is zero (<code>H</code>) and shaft deviation varies—preferred for general use since standard reamers/drills can be reused.  <strong>Shaft Basis:</strong> Shaft upper deviation is zero (<code>h</code>) and hole deviation varies—useful when multiple parts mount onto one common ground shaft.</p>
+      <div class="p-grid">
+        <div class="p-box">
+          <h3>Hole Basis Fits (H)</h3>
+          <table>
+            <thead><tr><th>Fit</th><th>Type</th></tr></thead>
+            <tbody>
+              ${HOLE_BASIS_FITS.map(p => `<tr><td><strong>${p[0]}</strong></td><td>${p[1]}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="p-box">
+          <h3>Shaft Basis Fits (h)</h3>
+          <table>
+            <thead><tr><th>Fit</th><th>Type</th></tr></thead>
+            <tbody>
+              ${SHAFT_BASIS_FITS.map(p => `<tr><td><strong>${p[0]}</strong></td><td>${p[1]}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="p-box" style="margin-top:12px">
+        <h3>Main Fit Types</h3>
+        <p style="margin-bottom:4px"><strong>Clearance Fit:</strong> Shaft is smaller than the hole, allowing free movement, sliding, or running.</p>
+        <p style="margin-bottom:4px"><strong>Transition Fit:</strong> Shaft may be slightly smaller or larger than the hole before assembly, giving accurate location.</p>
+        <p style="margin-bottom:0"><strong>Interference (Press) Fit:</strong> Shaft is larger than the hole, creating a tight frictional hold.</p>
       </div>
     </div>
 
@@ -327,28 +416,6 @@
             }).join("")}
           </tbody>
         </table>
-      </div>
-    </div>
-
-    <!-- Engineering Fits Summary -->
-    <div class="card">
-      <h2>Engineering Fits (ISO 286-1)</h2>
-      <div class="p-grid">
-        <div class="p-box">
-          <h3>Hole Basis Fits</h3>
-          <table>
-            <thead><tr><th>Fit</th><th>Type</th></tr></thead>
-            <tbody>
-              ${FIT_PRESETS.map(p => `<tr><td><strong>${p[0]}</strong></td><td>${p[1]}</td></tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
-        <div class="p-box">
-          <h3>Fit Types</h3>
-          <p><strong>Clearance Fit:</strong> Shaft is smaller than the hole, allowing free movement, sliding, or running.</p>
-          <p><strong>Transition Fit:</strong> Shaft may be slightly smaller or larger than the hole before assembly, giving accurate location.</p>
-          <p style="margin-bottom:0"><strong>Interference (Press) Fit:</strong> Shaft is larger than the hole, creating a tight frictional hold.</p>
-        </div>
       </div>
     </div>
   `;
