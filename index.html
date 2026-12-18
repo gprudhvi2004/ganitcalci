@@ -429,7 +429,7 @@ tube:{c:["cell_width","cell_thick"],wl:"Outer Width (W)",tl:"Wall Thickness (T)"
 angle:{c:["cell_leg","cell_thick"],tl:"Thickness (T)",f:"Area = (2A − T) × T",s:'<svg width="110" height="84" viewBox="0 0 110 84"><path d="M32 16 H44 V56 H84 V68 H32 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="23" y="45" font-size="11" font-weight="bold" fill="#0f172a">A</text><text x="58" y="80" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">A</text><text x="52" y="25" font-size="10" font-weight="bold" fill="#0f172a">T</text></svg>'},
 ibeam:{c:["cell_ibeam1","cell_ibeam2"],f:"Area = 2(B × tf) + (H − 2tf) × tw",s:'<svg width="110" height="84" viewBox="0 0 110 84"><path d="M26 14 H84 V23 H60 V61 H84 V70 H26 V61 H50 V23 H26 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="55" y="11" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">B</text><text x="16" y="45" font-size="10" font-weight="bold" fill="#0f172a">H</text><text x="68" y="45" font-size="9" font-weight="bold" fill="#0f172a">tw</text><text x="92" y="22" font-size="9" font-weight="bold" fill="#0f172a">tf</text></svg>'},
 cchannel:{c:["cell_cchannel1","cell_cchannel2"],f:"Area = H × tw + 2(B − tw) × tf",s:'<svg width="110" height="84" viewBox="0 0 110 84"><path d="M30 14 H88 V24 H42 V60 H88 V70 H30 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="58" y="11" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">B</text><text x="17" y="45" font-size="10" font-weight="bold" fill="#0f172a">H</text><text x="44" y="45" font-size="9" font-weight="bold" fill="#0f172a">tw</text><text x="93" y="21" font-size="9" font-weight="bold" fill="#0f172a">tf</text></svg>'}
-  };
+};
 
 let cur="round";
 let propsUnlocked=false;
@@ -456,7 +456,7 @@ function updateMat(){
   document.getElementById("cBox").style.display=opt.value==="custom"?"block":"none";
   const tb=document.getElementById("tBox"),ts=document.getElementById("tSel");
   if(al&&T[al]){tb.style.display="block";ts.innerHTML=T[al].map((x,i)=>`<option value="${i}">${x[1]}</option>`).join("")}
-  else{tb.style.display="none";ts.innerHTML=""}
+  else{tb.style.display="none";ts.innerHTML="";document.getElementById("tRow").style.display="none"}
   if(propsUnlocked)renderProps(k,al);
   calc();
 }
@@ -507,7 +507,7 @@ function calc(){
   else if(cur==="tube"){const w=gm("in_width","un_width"),t=gm("in_thick","un_thick");if(t*2>=w&&w>0)err="Wall thickness (2×T) must be less than Outer Width (W).";else area=w*w-Math.pow(Math.max(0,w-2*t),2)}
   else if(cur==="angle"){const a=gm("in_leg","un_leg"),t=gm("in_thick","un_thick");if(t>=a&&a>0)err="Thickness (T) must be less than Leg Width (A).";else area=(2*a-t)*t}
   else if(cur==="ibeam"){const h=gm("in_ih","un_ih"),b=gm("in_ib","un_ib"),tw=gm("in_itw","un_itw"),tf=gm("in_itf","un_itf");if(tf*2>=h&&h>0)err="2×tf must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=2*(b*tf)+Math.max(0,h-2*tf)*tw}
-  else if(cur==="cchannel"){const h=gm("in_ch","un_ch"),b=gm("in_cb","un_cb"),tw=gm("in_ctw","un_ctw"),tf=gm("in_ctf","un_ctf");if(tf>=h&&h>0)err="Flange thickness (tf) must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=h*tw+2*(b-tw)*tf}
+  else if(cur==="cchannel"){const h=gm("in_ch","un_ch"),b=gm("in_cb","un_cb"),tw=gm("in_ctw","un_ctw"),tf=gm("in_ctf","un_ctf");if(tf*2>=h&&h>0)err="2×tf must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=h*tw+2*(b-tw)*tf}
   if(err){eb.textContent=err;eb.style.display="block";area=0}
 
   const lin=area*d,sng=lin*len,tot=sng*qty;
@@ -556,15 +556,28 @@ function fallbackCopy(text,cb){
 
 function resetCalc(){
   document.getElementById("matSel").selectedIndex=0;
-  document.getElementById("in_dia").value=25;document.getElementById("in_width").value=100;document.getElementById("in_od").value=50;document.getElementById("in_leg").value=50;document.getElementById("in_thick").value=5;document.getElementById("in_ih").value=150;document.getElementById("in_ib").value=75;document.getElementById("in_itw").value=5;document.getElementById("in_itf").value=8;document.getElementById("lenV").value=1;document.getElementById("qtyV").value=1;
+  document.getElementById("in_dia").value=25;
+  document.getElementById("in_width").value=100;
+  document.getElementById("in_od").value=50;
+  document.getElementById("in_leg").value=50;
+  document.getElementById("in_thick").value=5;
+  document.getElementById("in_ih").value=150;
+  document.getElementById("in_ib").value=75;
+  document.getElementById("in_itw").value=5;
+  document.getElementById("in_itf").value=8;
+  document.getElementById("in_ch").value=150;
+  document.getElementById("in_cb").value=75;
+  document.getElementById("in_ctw").value=5;
+  document.getElementById("in_ctf").value=8;
+  document.getElementById("lenV").value=1;
+  document.getElementById("qtyV").value=1;
   document.querySelectorAll(".u-sel").forEach(u=>u.value=u.id==="lenU"?"m":"mm");
   propsUnlocked=false;
   document.getElementById("propCard").style.display="none";
+  document.getElementById("tRow").style.display="none";
   updateMat();setShape("round");
 }
 
 setShape("round");
 updateMat();
 </script>
-</body>
-</html>
