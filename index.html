@@ -442,9 +442,6 @@ let propsUnlocked=false;
 </body>
 </html>
 
-let cur="round";
-let propsUnlocked=false;
-
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("ov").classList.toggle("open")}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===id));document.getElementById(id).classList.add("active");document.getElementById("side").classList.remove("open");document.getElementById("ov").classList.remove("open")}
 function gm(v,u){return(parseFloat(document.getElementById(v).value)||0)*U[document.getElementById(u).value]}
