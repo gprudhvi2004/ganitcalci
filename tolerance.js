@@ -53,11 +53,9 @@
   function getIT(d, grade) {
     const row = IT_TABLE.find(r => d <= r.max) || IT_TABLE[IT_TABLE.length - 1];
     if (row.v[grade] !== undefined) return row.v[grade];
-    // For IT11..IT18, ISO 286 multiplies IT6..IT13 by 10^(step)
     const g = parseInt(grade, 10);
     if (g >= 11 && g <= 18) {
-      const base = row.v[g - 5] || row.v[10];
-      return Math.round(base * 10);
+      return Math.round(getIT(d, g - 5) * 10);
     }
     return row.v[9];
   }
@@ -92,7 +90,6 @@
     const L = letter.toUpperCase();
     if (L === "H") return { EI: 0, ES: it };
     if (L === "JS") return { EI: -(it / 2), ES: +(it / 2) };
-    // Mirror of shaft rule (general ISO 286 relation)
     const s = getShaftDev(L.toLowerCase(), d, it);
     if ("CDEFG".includes(L)) {
       const EI = -s.es;
@@ -118,6 +115,20 @@
     ["H7/s6",   "Interference — Press Fit"],
     ["H7/u6",   "Interference — Heavy Force Fit"]
   ];
+
+  const ANSI_FIT_MAP = {
+    "H5/g4": "ANSI B4.1 RC 1", "H6/g5": "ANSI B4.1 RC 2", "H7/f6": "ANSI B4.1 RC 3",
+    "H8/f7": "ANSI B4.1 RC 4", "H8/e7": "ANSI B4.1 RC 5", "H9/e8": "ANSI B4.1 RC 6",
+    "H9/d8": "ANSI B4.1 RC 7", "H10/c9": "ANSI B4.1 RC 8",
+    "H6/h5": "ANSI B4.1 LC 1", "H7/h6": "ANSI B4.1 LC 2", "H8/h7": "ANSI B4.1 LC 3",
+    "H10/h9": "ANSI B4.1 LC 4", "H7/g6": "ANSI B4.1 LC 5", "H9/f8": "ANSI B4.1 LC 6",
+    "H10/e9": "ANSI B4.1 LC 7", "H10/d9": "ANSI B4.1 LC 8",
+    "H7/js6": "ANSI B4.1 LT 1", "H8/js7": "ANSI B4.1 LT 2", "H7/k6": "ANSI B4.1 LT 3",
+    "H8/k7": "ANSI B4.1 LT 4", "H7/n6": "ANSI B4.1 LT 5",
+    "H6/n5": "ANSI B4.1 LN 1", "H7/p6": "ANSI B4.1 LN 2", "H7/r6": "ANSI B4.1 LN 3",
+    "H7/s6": "ANSI B4.1 FN 2", "H7/t6": "ANSI B4.1 FN 3", "H7/u6": "ANSI B4.1 FN 4",
+    "H8/x7": "ANSI B4.1 FN 5"
+  };
 
   // 3. Inject view right after #calc
   const calcSec = document.getElementById("calc");
@@ -148,12 +159,12 @@
             <li>Allowance & Fit classification</li>
             <li>Tolerance fields (IT)</li>
             <li>Deviations (EI / ES & ei / es)</li>
-            <li>Graphical representation</li>
+            <li>Governing Standard & Bar Chart</li>
           </ul>
         </div>
       </div>
 
-      <!-- Mode / Input / Units Strip (matching screenshot) -->
+      <!-- Mode / Input / Units Strip -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;background:#e2e8f0;border:1px solid #94a3b8;border-radius:8px;padding:12px;margin-bottom:16px">
         <div>
           <label>Calculator Mode</label>
@@ -177,7 +188,7 @@
         ⚠ Custom Mode: Define any deviation & IT combination. Always verify final limits against official ISO 286-2 tables.
       </div>
 
-      <!-- Inputs -->
+      <!-- Inputs & Output -->
       <div class="grid" style="grid-template-columns:1.1fr 1fr">
         <div>
           <div class="fg">
@@ -236,7 +247,9 @@
           <div id="tolChartBox" style="margin-top:10px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:8px;text-align:center"></div>
         </div>
       </div>
-      <!-- IT Grade Selection by Manufacturing Process -->
+    </div>
+
+    <!-- IT Grade Selection by Manufacturing Process -->
     <div class="card">
       <h2>IT Grade Selection Guide: Machining & Casting Processes</h2>
       <p>Typical achievable ISO 286 tolerance grades (IT) for common manufacturing processes. Use this as a practical starting point before specifying tighter tolerances that increase cost.</p>
@@ -297,7 +310,6 @@
         </table>
       </div>
     </div>
-    </div>
 
     <!-- Standard Tolerance Grades (IT) Reference Chart -->
     <div class="card">
@@ -346,6 +358,8 @@
     const el = document.querySelector(`input[name="${name}"]:checked`);
     return el ? el.value : "";
   }
+
+  let lastStdText = "ISO 286-1:2010 / ISO 286-2";
 
   window.updateTolUI = function () {
     const mode = getRadio("tolCalcMode");
@@ -398,8 +412,10 @@
   window.calcISO = function () {
     const mode = getRadio("tolCalcMode");
     const unit = getRadio("tolUnit");
-    const rawSize = parseFloat(document.getElementById("tolBasicSize").value) || 25;
-    const sizeMm = unit === "metric" ? rawSize : rawSize * 25.4;
+    const parsedSize = parseFloat(document.getElementById("tolBasicSize").value);
+    const rawSize = isNaN(parsedSize) ? 25 : parsedSize;
+    const sizeMm = Math.min(3150, Math.max(0.1, unit === "metric" ? rawSize : rawSize * 25.4));
+    const displaySize = unit === "metric" ? sizeMm : (sizeMm / 25.4);
     const dimUnit = unit === "metric" ? "mm" : "in";
     const devUnit = unit === "metric" ? "Microns" : "Thous";
     const fmtDim = (mm) => unit === "metric" ? mm.toFixed(5) : (mm / 25.4).toFixed(5);
@@ -426,36 +442,44 @@
     if (mode === "hole") {
       const lo = sizeMm + hD.EI / 1000;
       const hi = sizeMm + hD.ES / 1000;
-      titleEl.textContent = `Bore ${rawSize} ${dimUnit} ${hDevL}${hITG}`;
+      lastStdText = "ISO 286-1:2010 / ISO 286-2";
+      titleEl.textContent = `Bore ${displaySize} ${dimUnit} ${hDevL}${hITG}`;
       limEl.textContent = `${fmtDim(lo)} – ${fmtDim(hi)} ${dimUnit}`;
       badgeEl.textContent = `Tolerance Field (IT${hITG}): ${fmtDev(hIT)}`;
       badgeEl.style.color = "#1e40af";
       listEl.innerHTML =
         `<li><span>Tolerance Field (IT):</span><strong>${fmtDev(hIT)}</strong></li>` +
         `<li><span>Lower Deviation (EI):</span><strong>${fmtDev(hD.EI)}</strong></li>` +
-        `<li><span>Upper Deviation (ES):</span><strong>${fmtDev(hD.ES)}</strong></li>`;
+        `<li><span>Upper Deviation (ES):</span><strong>${fmtDev(hD.ES)}</strong></li>` +
+        `<li><span>Standard:</span><strong>${lastStdText}</strong></li>`;
       chartEl.innerHTML = drawBarChart([hD.EI, hIT, hD.ES], ["EI", "IT", "ES"], devUnit);
     } else if (mode === "shaft") {
       const lo = sizeMm + sD.ei / 1000;
       const hi = sizeMm + sD.es / 1000;
-      titleEl.textContent = `Shaft ${rawSize} ${dimUnit} ${sDevL}${sITG}`;
+      lastStdText = "ISO 286-1:2010 / ISO 286-2";
+      titleEl.textContent = `Shaft ${displaySize} ${dimUnit} ${sDevL}${sITG}`;
       limEl.textContent = `${fmtDim(lo)} – ${fmtDim(hi)} ${dimUnit}`;
       badgeEl.textContent = `Tolerance Field (IT${sITG}): ${fmtDev(sIT)}`;
       badgeEl.style.color = "#1e40af";
       listEl.innerHTML =
         `<li><span>Tolerance Field (IT):</span><strong>${fmtDev(sIT)}</strong></li>` +
         `<li><span>Lower Deviation (ei):</span><strong>${fmtDev(sD.ei)}</strong></li>` +
-        `<li><span>Upper Deviation (es):</span><strong>${fmtDev(sD.es)}</strong></li>`;
+        `<li><span>Upper Deviation (es):</span><strong>${fmtDev(sD.es)}</strong></li>` +
+        `<li><span>Standard:</span><strong>${lastStdText}</strong></li>`;
       chartEl.innerHTML = drawBarChart([sD.ei, sIT, sD.es], ["ei", "IT", "es"], devUnit);
     } else {
       const hLo = sizeMm + hD.EI / 1000, hHi = sizeMm + hD.ES / 1000;
       const sLo = sizeMm + sD.ei / 1000, sHi = sizeMm + sD.es / 1000;
       const maxCl = (hHi - sLo) * 1000;
       const minCl = (hLo - sHi) * 1000;
+      const fitKey = `${hDevL}${hITG}/${sDevL}${sITG}`;
+      lastStdText = ANSI_FIT_MAP[fitKey]
+        ? `ISO 286-1:2010 (eq. ${ANSI_FIT_MAP[fitKey]})`
+        : "ISO 286-1:2010 / ISO 286-2";
       let fitType = "Transition Fit", color = "#b45309";
       if (minCl >= 0) { fitType = "Clearance Fit"; color = "#15803d"; }
       else if (maxCl <= 0) { fitType = "Interference (Press) Fit"; color = "#dc2626"; }
-      titleEl.textContent = `Fit ${rawSize} ${dimUnit} ${hDevL}${hITG} / ${sDevL}${sITG}`;
+      titleEl.textContent = `Fit ${displaySize} ${dimUnit} ${fitKey}`;
       limEl.textContent = fitType;
       badgeEl.textContent = `Min Cl: ${fmtDev(minCl)} | Max Cl: ${fmtDev(maxCl)}`;
       badgeEl.style.color = color;
@@ -463,14 +487,15 @@
         `<li><span>Hole (${hDevL}${hITG}):</span><strong>${fmtDim(hLo)} – ${fmtDim(hHi)} ${dimUnit}</strong></li>` +
         `<li><span>Shaft (${sDevL}${sITG}):</span><strong>${fmtDim(sLo)} – ${fmtDim(sHi)} ${dimUnit}</strong></li>` +
         `<li><span>Allowance (Min Clearance):</span><strong>${fmtDev(minCl)}</strong></li>` +
-        `<li><span>Max Clearance:</span><strong>${fmtDev(maxCl)}</strong></li>`;
+        `<li><span>Max Clearance:</span><strong>${fmtDev(maxCl)}</strong></li>` +
+        `<li><span>Standard:</span><strong>${lastStdText}</strong></li>`;
       chartEl.innerHTML = drawBarChart([minCl, maxCl - minCl, maxCl], ["Min", "Range", "Max"], devUnit);
     }
   };
 
   window.copyISOTol = function () {
     calcISO();
-    const txt = `${document.getElementById("tolResTitle").textContent}\n${document.getElementById("tolLimits").textContent}\n${document.getElementById("tolFitBadge").textContent}`;
+    const txt = `${document.getElementById("tolResTitle").textContent}\n${document.getElementById("tolLimits").textContent}\n${document.getElementById("tolFitBadge").textContent}\nStandard: ${lastStdText}`;
     const btn = document.getElementById("tolCopyBtn");
     const done = () => { btn.textContent = "Copied!"; btn.classList.add("copied"); setTimeout(() => { btn.textContent = "Copy Result"; btn.classList.remove("copied"); }, 1800); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done);
