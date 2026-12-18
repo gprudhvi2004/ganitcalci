@@ -438,7 +438,16 @@
 <script>
 let cur="round";
 let propsUnlocked=false;
-// ...all your functions...
+<script src="materials.js"></script>
+  <script src="tolerance.js"></script>
+<script>
+let cur="round";
+let propsUnlocked=false;
+
+function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("ov").classList.toggle("open")}
+// ...all the rest of your functions stay inside here...
+setShape("round");
+updateMat();
 </script>
 </body>
 </html>
