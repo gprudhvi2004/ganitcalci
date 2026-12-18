@@ -507,6 +507,7 @@ function calc(){
   else if(cur==="tube"){const w=gm("in_width","un_width"),t=gm("in_thick","un_thick");if(t*2>=w&&w>0)err="Wall thickness (2×T) must be less than Outer Width (W).";else area=w*w-Math.pow(Math.max(0,w-2*t),2)}
   else if(cur==="angle"){const a=gm("in_leg","un_leg"),t=gm("in_thick","un_thick");if(t>=a&&a>0)err="Thickness (T) must be less than Leg Width (A).";else area=(2*a-t)*t}
   else if(cur==="ibeam"){const h=gm("in_ih","un_ih"),b=gm("in_ib","un_ib"),tw=gm("in_itw","un_itw"),tf=gm("in_itf","un_itf");if(tf*2>=h&&h>0)err="2×tf must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=2*(b*tf)+Math.max(0,h-2*tf)*tw}
+  else if(cur==="cchannel"){const h=gm("in_ch","un_ch"),b=gm("in_cb","un_cb"),tw=gm("in_ctw","un_ctw"),tf=gm("in_ctf","un_ctf");if(tf>=h&&h>0)err="Flange thickness (tf) must be less than Height (H).";else if(tw>b&&b>0)err="Web thickness (tw) cannot exceed Flange Width (B).";else area=h*tw+2*(b-tw)*tf}
   if(err){eb.textContent=err;eb.style.display="block";area=0}
 
   const lin=area*d,sng=lin*len,tot=sng*qty;
