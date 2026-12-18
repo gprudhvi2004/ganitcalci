@@ -417,7 +417,9 @@
           </tbody>
         </table>
       </div>
-    </div
+    </div>
+
+    <!-- Frequently Asked Questions — Fits & Tolerances -->
     <div class="card">
       <h2>Frequently Asked Questions — Fits & Tolerances</h2>
       <div style="margin-top:10px;font-size:.9rem;color:#334155">
@@ -430,6 +432,7 @@
         <p style="margin-bottom:0"><strong>What does the IT grade number mean?</strong><br>
         <strong>IT</strong> stands for <em>International Tolerance</em> grade (IT01 to IT18 under ISO 286). Lower numbers mean tighter, higher-precision tolerances; higher numbers mean wider, lower-cost tolerances.</p>
       </div>
+    </div>
   `;
   calcSec.insertAdjacentElement("afterend", tolSec);
 
