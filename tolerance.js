@@ -236,6 +236,67 @@
           <div id="tolChartBox" style="margin-top:10px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:8px;text-align:center"></div>
         </div>
       </div>
+      <!-- IT Grade Selection by Manufacturing Process -->
+    <div class="card">
+      <h2>IT Grade Selection Guide: Machining & Casting Processes</h2>
+      <p>Typical achievable ISO 286 tolerance grades (IT) for common manufacturing processes. Use this as a practical starting point before specifying tighter tolerances that increase cost.</p>
+      <div class="p-grid">
+        <div class="p-box">
+          <h3>Machining & Finishing Processes</h3>
+          <table>
+            <thead><tr><th>Process</th><th>Typical IT Grade</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Lapping / Honing (Superfinishing)</strong></td><td>IT4 – IT5</td></tr>
+              <tr><td><strong>Internal / Cylindrical Grinding</strong></td><td>IT5 – IT6</td></tr>
+              <tr><td><strong>Surface Grinding</strong></td><td>IT5 – IT7</td></tr>
+              <tr><td><strong>Precision Reaming / Jig Boring</strong></td><td>IT6 – IT7</td></tr>
+              <tr><td><strong>Wire EDM</strong></td><td>IT5 – IT7</td></tr>
+              <tr><td><strong>Fine Turning / Finish Boring</strong></td><td>IT6 – IT8</td></tr>
+              <tr><td><strong>CNC Finish Milling</strong></td><td>IT7 – IT8</td></tr>
+              <tr><td><strong>Standard Turning / Milling</strong></td><td>IT8 – IT10</td></tr>
+              <tr><td><strong>Drilling</strong></td><td>IT10 – IT12</td></tr>
+              <tr><td><strong>Sawing / Rough Flame / Plasma</strong></td><td>IT13 – IT16</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-box">
+          <h3>Casting & Forming Processes</h3>
+          <table>
+            <thead><tr><th>Process</th><th>Typical IT Grade</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Investment Casting (Lost Wax)</strong></td><td>IT11 – IT13</td></tr>
+              <tr><td><strong>High-Pressure Die Casting</strong></td><td>IT11 – IT13</td></tr>
+              <tr><td><strong>Gravity / Permanent Mold Casting</strong></td><td>IT12 – IT14</td></tr>
+              <tr><td><strong>Shell Mold Casting</strong></td><td>IT12 – IT14</td></tr>
+              <tr><td><strong>Precision Forging / Cold Heading</strong></td><td>IT10 – IT12</td></tr>
+              <tr><td><strong>Sand Casting (Green / Resin)</strong></td><td>IT14 – IT16</td></tr>
+              <tr><td><strong>Hot Rolling / Extrusion (As-Rolled)</strong></td><td>IT12 – IT15</td></tr>
+              <tr><td><strong>Sheet Metal Stamping / Bending</strong></td><td>IT11 – IT14</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aerospace Standards Reference for IT Grades -->
+    <div class="card">
+      <h2>Aerospace Standards Reference (IT Grade Selection)</h2>
+      <p>Aerospace components generally follow strict GD&T and general tolerance standards alongside ISO 286. Always verify final limits against the controlling drawing and customer specification (e.g., Boeing, Airbus, Rolls-Royce, SAE/AS).</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Aerospace Application / Feature</th><th>Recommended IT Grade</th><th>Commonly Referenced Standards</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Bearing Seats, Hydraulic Spools & Precision Bores</strong></td><td>IT5 – IT6</td><td>ISO 286-1/2, ASME B4.1/B4.2, AS9100</td></tr>
+            <tr><td><strong>Locating Pins, Bushings & Mating Structural Holes</strong></td><td>IT6 – IT7</td><td>ISO 286 (H7/g6, H7/p6), ASME Y14.5</td></tr>
+            <tr><td><strong>Fastener Clearance Holes & Machined Brackets</strong></td><td>IT8 – IT10</td><td>NASM / MS / NAS Standards, ISO 2768-m</td></tr>
+            <tr><td><strong>General Non-Critical CNC Machined Surfaces</strong></td><td>IT11 – IT12</td><td>ISO 2768-mK (Medium), ASME Y14.5</td></tr>
+            <tr><td><strong>Aerospace Castings & Forgings (As-Cast Surfaces)</strong></td><td>IT12 – IT15</td><td>ISO 8062 (DCTG), AMS 2175, NADCAP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
     </div>
 
     <!-- Standard Tolerance Grades (IT) Reference Chart -->
