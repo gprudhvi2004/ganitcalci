@@ -36,7 +36,8 @@
     h1,h2{font-size:1.3rem;margin-bottom:6px}h3{font-size:1rem;color:#1e3a8a;margin-bottom:8px}
     p{color:var(--mut);font-size:.9rem;margin-bottom:12px}
     .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
-    .s-btn{background:#f8fafc;border:1px solid var(--bd);border-radius:6px;padding:9px 4px;font-size:.83rem;font-weight:600;cursor:pointer}
+    .s-btn{background:#f8fafc;border:1px solid var(--bd);color:#0f172a;border-radius:6px;padding:9px 4px;font-size:.83rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+    .s-btn:hover{background:#eff6ff;border-color:#93c5fd}
     .s-btn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
     .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
     .fg{margin-bottom:11px}label{display:block;font-size:.84rem;font-weight:700;margin-bottom:4px;color:#1e293b}
@@ -97,7 +98,7 @@
         "name": "Does GanitCalci include mechanical and chemical properties?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. After clicking Calculate Weight, the calculator displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), cast iron, nickel, copper, and titanium grades."
+          "text": "Yes. Selecting a material displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), cast iron, nickel, copper, and titanium grades."
         }
       },
       {
@@ -132,7 +133,7 @@
     <section id="calc" class="view active">
       <div class="card">
         <h1>Metal Weight Calculator</h1>
-        <p>Select shape, material grade, and temper condition, enter required physical dimensions, and click <strong>Calculate Weight</strong> to view weight (5 decimal places) along with mechanical and chemical properties.</p>
+        <p>Select shape, material grade, and temper condition, enter required physical dimensions, and view weight (5 decimal places) along with mechanical and chemical properties.</p>
         <div class="tabs">
           <button type="button" class="s-btn active" data-s="round" onclick="setShape('round')">Round Bar</button>
           <button type="button" class="s-btn" data-s="plate" onclick="setShape('plate')">Flat Plate</button>
@@ -246,7 +247,7 @@
                   <option value="8440" data-k="mk500">Monel K-500</option>
                 </optgroup>
 
-                <!-- METALS: COPPER ALLOYS (5 + Pure Cu/Brass) -->
+                <!-- METALS: COPPER ALLOYS -->
                 <optgroup label="Metals — Copper Alloys">
                   <option value="8940" data-k="cuni7030">70/30 Copper-Nickel</option>
                   <option value="8940" data-k="cuni9010">90/10 Copper-Nickel</option>
@@ -491,7 +492,7 @@
           <p style="margin-bottom:8px"><strong>How is metal weight calculated?</strong><br>
           Weight is calculated by multiplying the cross-sectional area of the selected shape by the length and the material's density (kg/m³), then multiplying by the quantity. Results are displayed to 5 decimal places in both kilograms (kg) and pounds (lbs).</p>
           <p style="margin-bottom:8px"><strong>Does GanitCalci include mechanical and chemical properties?</strong><br>
-          Yes. After clicking Calculate Weight, the calculator displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), cast iron, nickel, copper, and titanium grades.</p>
+          Yes. Selecting a material displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), cast iron, nickel, copper, and titanium grades.</p>
           <p style="margin-bottom:0"><strong>Can I enter a custom material density?</strong><br>
           Yes. Select "Custom Material Density..." at the bottom of the material dropdown menu to enter any custom density value in kg/m³ for specialty alloys, plastics, or composites.</p>
         </div>
