@@ -1,13 +1,57 @@
 let cur = "round";
 
-if (typeof SH !== "undefined") {
-  SH.rect_tube = {
+window.U = window.U || { mm: 0.001, cm: 0.01, m: 1, in: 0.0254, ft: 0.3048 };
+
+window.SH = Object.assign(window.SH || {}, {
+  round: {
+    c: ["cell_dia"],
+    f: "A = π × (D / 2)²",
+    s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="36" r="24" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><line x1="24" y1="36" x2="72" y2="36" stroke="#0f172a" stroke-dasharray="3,2"/><text x="48" y="32" font-size="9" text-anchor="middle" fill="#0f172a">D</text></svg>`
+  },
+  plate: {
+    c: ["cell_width", "cell_thick"],
+    wl: "Width (W)",
+    tl: "Thickness (T)",
+    f: "A = W × T",
+    s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="24" width="76" height="24" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="18" font-size="9" text-anchor="middle" fill="#0f172a">W</text><text x="90" y="39" font-size="9" text-anchor="middle" fill="#0f172a">T</text></svg>`
+  },
+  pipe: {
+    c: ["cell_od", "cell_thick"],
+    tl: "Wall Thickness (T)",
+    f: "A = π × [(OD / 2)² − (OD / 2 − T)²]",
+    s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="36" r="25" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><circle cx="48" cy="36" r="17" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="8" font-size="9" text-anchor="middle" fill="#0f172a">OD</text><text x="48" y="39" font-size="8" text-anchor="middle" fill="#0f172a">T</text></svg>`
+  },
+  tube: {
+    c: ["cell_width", "cell_thick"],
+    wl: "Outer Width (W)",
+    tl: "Wall Thickness (T)",
+    f: "A = W² − (W − 2T)²",
+    s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="12" width="48" height="48" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><rect x="33" y="21" width="30" height="30" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="9" font-size="9" text-anchor="middle" fill="#0f172a">W</text><text x="16" y="39" font-size="9" text-anchor="middle" fill="#0f172a">T</text></svg>`
+  },
+  rect_tube: {
     c: ["cell_width", "cell_height", "cell_thick"],
     wl: "Outer Width (B)",
     tl: "Wall Thickness (T)",
     f: "A = (B × H) − (B − 2T)(H − 2T)",
     s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="76" height="44" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><rect x="20" y="24" width="56" height="24" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="10" font-size="9" text-anchor="middle" fill="#0f172a">B</text><text x="4" y="39" font-size="9" text-anchor="middle" fill="#0f172a">H</text></svg>`
-  };
+  },
+  angle: {
+    c: ["cell_leg", "cell_thick"],
+    tl: "Thickness (T)",
+    f: "A = (2A − T) × T",
+    s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><path d="M24,12 H36 V48 H72 V60 H24 Z" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><text x="16" y="39" font-size="9" text-anchor="middle" fill="#0f172a">A</text><text x="48" y="70" font-size="9" text-anchor="middle" fill="#0f172a">A</text></svg>`
+  },
+  ibeam: {
+    c: ["cell_ibeam1", "cell_ibeam2"],
+    f: "A = 2(B × tf) + (H − 2tf) × tw",
+    s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><path d="M22,12 H74 V22 H53 V50 H74 V60 H22 V50 H43 V22 H22 Z" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="9" font-size="9" text-anchor="middle" fill="#0f172a">B</text><text x="12" y="39" font-size="9" text-anchor="middle" fill="#0f172a">H</text></svg>`
+  },
+  cchannel: {
+    c: ["cell_cchannel1", "cell_cchannel2"],
+    f: "A = (H × tw) + 2(B − tw) × tf",
+    s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><path d="M26,12 H70 V22 H36 V50 H70 V60 H26 Z" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="9" font-size="9" text-anchor="middle" fill="#0f172a">B</text><text x="16" y="39" font-size="9" text-anchor="middle" fill="#0f172a">H</text></svg>`
+  }
+});
 }
 
 function toggleMenu() {
@@ -48,8 +92,6 @@ function showView(id) {
         { "@type": "Question", "name": "Can I enter a custom material density?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select 'Custom Material Density...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³." } }
       ]
     });
-  }
-}
 
 function gm(v, u) {
   return (parseFloat(document.getElementById(v).value) || 0) * U[document.getElementById(u).value];
