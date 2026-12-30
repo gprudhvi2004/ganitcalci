@@ -69,7 +69,7 @@ function setShape(s) {
   if (g.tl) document.getElementById("lbl_thick").textContent = g.tl;
   document.getElementById("svgBox").innerHTML = g.s;
   document.getElementById("fTxt").textContent = g.f;
-  calc();
+  // Auto-calculation disabled — weight calculates only on Calculate Weight click
 }
 
 function updateMat() {
@@ -90,7 +90,7 @@ function updateMat() {
   }
   renderProps(k, al);
   document.getElementById("propCard").style.display = "block";
-  calc();
+  // Auto-calculation disabled — weight calculates only on Calculate Weight click
 }
 
 function onTemperChange() {
@@ -268,6 +268,11 @@ function resetCalc() {
   document.getElementById("qtyV").value = 1;
   document.querySelectorAll(".u-sel").forEach(u => u.value = u.id === "lenU" ? "m" : "mm");
   document.getElementById("tRow").style.display = "none";
+  document.getElementById("errBox").style.display = "none";
+  document.getElementById("totKg").textContent = "—";
+  document.getElementById("totLb").textContent = "Click Calculate Weight";
+  document.getElementById("sngW").textContent = "—";
+  document.getElementById("linW").textContent = "—";
   updateMat();
   setShape("round");
 }
