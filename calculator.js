@@ -52,7 +52,6 @@ window.SH = Object.assign(window.SH || {}, {
     s: `<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><path d="M26,12 H70 V22 H36 V50 H70 V60 H26 Z" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="9" font-size="9" text-anchor="middle" fill="#0f172a">B</text><text x="16" y="39" font-size="9" text-anchor="middle" fill="#0f172a">H</text></svg>`
   }
 });
-}
 
 function toggleMenu() {
   document.getElementById("side").classList.toggle("open");
@@ -92,6 +91,8 @@ function showView(id) {
         { "@type": "Question", "name": "Can I enter a custom material density?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select 'Custom Material Density...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³." } }
       ]
     });
+  }
+}
 
 function gm(v, u) {
   return (parseFloat(document.getElementById(v).value) || 0) * U[document.getElementById(u).value];
