@@ -133,7 +133,7 @@
     <section id="calc" class="view active">
       <div class="card">
         <h1>Metal Weight Calculator</h1>
-        <p>Select shape, material grade, and temper condition, enter required physical dimensions, and view weight (5 decimal places) along with mechanical and chemical properties.</p>
+        <p>Select shape, material grade, and temper condition, enter required physical dimensions, and click <strong>Calculate Weight</strong> to view weight (5 decimal places).</p>
         <div class="tabs">
           <button type="button" class="s-btn active" data-s="round" onclick="setShape('round')">Round Bar</button>
           <button type="button" class="s-btn" data-s="plate" onclick="setShape('plate')">Flat Plate</button>
@@ -339,48 +339,48 @@
             <div class="fg dim-cell" id="cell_dia">
               <label for="in_dia">Diameter (D)</label>
               <div class="row">
-                <input type="number" id="in_dia" value="25" min="0" step="any" oninput="calc()">
-                <select id="un_dia" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                <input type="number" id="in_dia" value="25" min="0" step="any">
+                <select id="un_dia" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
               </div>
             </div>
 
             <div class="fg dim-cell" id="cell_width" style="display:none">
               <label for="in_width" id="lbl_width">Width (W)</label>
               <div class="row">
-                <input type="number" id="in_width" value="100" min="0" step="any" oninput="calc()">
-                <select id="un_width" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                <input type="number" id="in_width" value="100" min="0" step="any">
+                <select id="un_width" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
               </div>
             </div>
 
             <div class="fg dim-cell" id="cell_height" style="display:none">
               <label for="in_height">Outer Height (H)</label>
               <div class="row">
-                <input type="number" id="in_height" value="60" min="0" step="any" oninput="calc()">
-                <select id="un_height" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                <input type="number" id="in_height" value="60" min="0" step="any">
+                <select id="un_height" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
               </div>
             </div>
 
             <div class="fg dim-cell" id="cell_od" style="display:none">
               <label for="in_od">Outer Diameter (OD)</label>
               <div class="row">
-                <input type="number" id="in_od" value="50" min="0" step="any" oninput="calc()">
-                <select id="un_od" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                <input type="number" id="in_od" value="50" min="0" step="any">
+                <select id="un_od" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
               </div>
             </div>
 
             <div class="fg dim-cell" id="cell_leg" style="display:none">
               <label for="in_leg">Leg Width (A)</label>
               <div class="row">
-                <input type="number" id="in_leg" value="50" min="0" step="any" oninput="calc()">
-                <select id="un_leg" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                <input type="number" id="in_leg" value="50" min="0" step="any">
+                <select id="un_leg" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
               </div>
             </div>
 
             <div class="fg dim-cell" id="cell_thick" style="display:none">
               <label for="in_thick" id="lbl_thick">Thickness (T)</label>
               <div class="row">
-                <input type="number" id="in_thick" value="5" min="0" step="any" oninput="calc()">
-                <select id="un_thick" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                <input type="number" id="in_thick" value="5" min="0" step="any">
+                <select id="un_thick" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
               </div>
             </div>
 
@@ -388,15 +388,15 @@
               <div class="fg">
                 <label for="in_ih">Total Height (H)</label>
                 <div class="row">
-                  <input type="number" id="in_ih" value="150" min="0" step="any" oninput="calc()">
-                  <select id="un_ih" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_ih" value="150" min="0" step="any">
+                  <select id="un_ih" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
               <div class="fg">
                 <label for="in_ib">Flange Width (B)</label>
                 <div class="row">
-                  <input type="number" id="in_ib" value="75" min="0" step="any" oninput="calc()">
-                  <select id="un_ib" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_ib" value="75" min="0" step="any">
+                  <select id="un_ib" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
             </div>
@@ -404,15 +404,15 @@
               <div class="fg">
                 <label for="in_itw">Web Thickness (tw)</label>
                 <div class="row">
-                  <input type="number" id="in_itw" value="5" min="0" step="any" oninput="calc()">
-                  <select id="un_itw" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_itw" value="5" min="0" step="any">
+                  <select id="un_itw" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
               <div class="fg">
                 <label for="in_itf">Flange Thickness (tf)</label>
                 <div class="row">
-                  <input type="number" id="in_itf" value="8" min="0" step="any" oninput="calc()">
-                  <select id="un_itf" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_itf" value="8" min="0" step="any">
+                  <select id="un_itf" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
             </div>
@@ -421,15 +421,15 @@
               <div class="fg">
                 <label for="in_ch">Total Height (H)</label>
                 <div class="row">
-                  <input type="number" id="in_ch" value="150" min="0" step="any" oninput="calc()">
-                  <select id="un_ch" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_ch" value="150" min="0" step="any">
+                  <select id="un_ch" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
               <div class="fg">
                 <label for="in_cb">Flange Width (B)</label>
                 <div class="row">
-                  <input type="number" id="in_cb" value="75" min="0" step="any" oninput="calc()">
-                  <select id="un_cb" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_cb" value="75" min="0" step="any">
+                  <select id="un_cb" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
             </div>
@@ -437,15 +437,15 @@
               <div class="fg">
                 <label for="in_ctw">Web Thickness (tw)</label>
                 <div class="row">
-                  <input type="number" id="in_ctw" value="5" min="0" step="any" oninput="calc()">
-                  <select id="un_ctw" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_ctw" value="5" min="0" step="any">
+                  <select id="un_ctw" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
               <div class="fg">
                 <label for="in_ctf">Flange Thickness (tf)</label>
                 <div class="row">
-                  <input type="number" id="in_ctf" value="8" min="0" step="any" oninput="calc()">
-                  <select id="un_ctf" class="u-sel" onchange="calc()"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
+                  <input type="number" id="in_ctf" value="8" min="0" step="any">
+                  <select id="un_ctf" class="u-sel"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select>
                 </div>
               </div>
             </div>
@@ -453,8 +453,8 @@
             <div id="errBox" style="color:#dc2626;font-size:.83rem;margin-bottom:8px;display:none"></div>
 
             <div class="two">
-              <div class="fg"><label for="lenV">Length (L)</label><div class="row"><input type="number" id="lenV" value="1" min="0" step="any" oninput="calc()"><select id="lenU" class="u-sel" onchange="calc()"><option value="m" selected>m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
-              <div class="fg"><label for="qtyV">Quantity (Pieces)</label><input type="number" id="qtyV" value="1" min="1" step="1" oninput="calc()"></div>
+              <div class="fg"><label for="lenV">Length (L)</label><div class="row"><input type="number" id="lenV" value="1" min="0" step="any"><select id="lenU" class="u-sel"><option value="m" selected>m</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">ft</option><option value="in">in</option></select></div></div>
+              <div class="fg"><label for="qtyV">Quantity (Pieces)</label><input type="number" id="qtyV" value="1" min="1" step="1"></div>
             </div>
 
             <div class="acts">
@@ -466,10 +466,10 @@
 
           <div class="res">
             <div class="diag"><div id="svgBox"></div><small id="fTxt" style="color:#64748b"></small></div>
-            <div class="hi-res"><span>Total Batch Weight</span><strong id="totKg">3.85336 kg</strong><small id="totLb">8.49520 lbs</small></div>
+            <div class="hi-res"><span>Total Batch Weight</span><strong id="totKg">—</strong><small id="totLb">Click Calculate Weight</small></div>
             <ul class="m-list">
-              <li><span>Single Piece:</span><strong id="sngW">3.85336 kg / 8.49520 lbs</strong></li>
-              <li><span>Linear Weight:</span><strong id="linW">3.85336 kg/m / 2.58934 lb/ft</strong></li>
+              <li><span>Single Piece:</span><strong id="sngW">—</strong></li>
+              <li><span>Linear Weight:</span><strong id="linW">—</strong></li>
               <li id="tRow" style="display:none"><span>Alloy & Temper:</span><strong id="actT">—</strong></li>
             </ul>
           </div>
