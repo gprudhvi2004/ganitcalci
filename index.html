@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Metal Weight Calculator – Steel, Aluminum, Pipe & Plate | MechCalci</title>
-  <meta name="description" content="Free metal weight calculator for steel, stainless steel, aluminum, cast iron, titanium, polymers, composites, round bars, plates, pipes, square tubes, rectangular tubes, angle iron, I-beams, and C-Channel.">
+  <title>Metal Weight Calculator – Steel, Aluminum, Pipe & Plate | MechInnova</title>
+  <meta name="description" content="Free metal weight calculator and material properties database for steel, stainless steel, aluminum, cast iron, titanium, polymers, and composites.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mechcalci.com/">
+  <link rel="canonical" href="https://mechinnova.com/">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f172a'/><text x='50' y='67' font-size='52' font-weight='bold' text-anchor='middle' fill='%23fbbf24'>M</text></svg>">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HCNX3SEJSY"></script>
@@ -27,11 +27,11 @@
     .layout{display:flex;padding-top:60px;min-height:100vh}
     .side{width:240px;background:var(--card);border-right:1px solid var(--bd);position:fixed;top:60px;bottom:0;left:0;overflow-y:auto;padding:12px 10px;z-index:900;transition:transform .25s}
     .g-title{font-size:.73rem;font-weight:800;text-transform:uppercase;color:var(--mut);padding:6px 8px;border-bottom:1px solid #e2e8f0;margin:10px 0 6px}
-    .g-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:none;border-bottom:1px solid #e2e8f0;font-size:.78rem;font-weight:800;text-transform:uppercase;color:var(--txt);padding:8px 8px;margin:10px 0 4px;cursor:pointer;text-align:left}
-    .g-toggle:hover{color:var(--pri)}
-    .sub-nav{display:none;padding-left:6px}
+    .g-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:none;border-radius:6px;font-size:.9rem;font-weight:700;color:#1e293b;padding:8px 10px;margin:2px 0;cursor:pointer;text-align:left}
+    .g-toggle:hover{background:#f1f5f9;color:var(--pri)}
+    .sub-nav{display:none;padding-left:14px;border-left:2px solid #e2e8f0;margin-left:10px;margin-bottom:4px}
     .sub-nav.open{display:block}
-    .nav-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 10px;margin-bottom:3px;border-radius:6px;font-size:.9rem;font-weight:600;color:#334155;cursor:pointer}
+    .nav-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:8px 10px;margin-bottom:2px;border-radius:6px;font-size:.88rem;font-weight:600;color:#334155;cursor:pointer}
     .nav-btn:hover{background:#f1f5f9;color:var(--pri)}
     .nav-btn.active{background:var(--pri);color:#fff}
     .main{flex:1;margin-left:240px;padding:18px 14px 40px}
@@ -84,10 +84,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Which metal shapes can I calculate on MechCalci?",
+        "name": "Which metal shapes can I calculate on MechInnova?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MechCalci supports eight structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Rectangular Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel)."
+          "text": "MechInnova supports eight structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Rectangular Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel)."
         }
       },
       {
@@ -100,10 +100,10 @@
       },
       {
         "@type": "Question",
-        "name": "Does MechCalci include mechanical and chemical properties?",
+        "name": "Where can I view mechanical and chemical properties?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Selecting a material displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), cast iron, nickel, copper, and titanium grades."
+          "text": "Open Material Properties in the left navigation bar under Mechanical to view density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %)."
         }
       },
       {
@@ -111,7 +111,7 @@
         "name": "Can I enter a custom material density?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Select 'Custom Material Density...' at the bottom of the material dropdown menu to enter any custom density value in kg/m³ for specialty alloys, plastics, or composites."
+          "text": "Yes. Custom Material Density is selected by default so you can enter any density value in kg/m³ for specialty alloys, plastics, or composites."
         }
       }
     ]
@@ -120,20 +120,22 @@
 </head>
 <body>
 <header class="top-bar">
-  <div><button type="button" class="menu-btn" onclick="toggleMenu()">☰ Calculators</button><a href="#calc" class="brand" onclick="showView('calc');return false">MECH<span>CALCI</span></a></div>
+  <div><button type="button" class="menu-btn" onclick="toggleMenu()">☰ Menu</button><a href="#calc" class="brand" onclick="showView('calc');return false">MECH<span>INNOVA</span></a></div>
   <small style="color:#cbd5e1">Engineering</small>
 </header>
 <div class="ov" id="ov" onclick="toggleMenu()"></div>
 <div class="layout">
   <aside class="side" id="side">
+    <div class="g-title">Mechanical</div>
     <button type="button" class="g-toggle" onclick="toggleCalcMenu()">
-      <span>Calculator</span>
+      <span>Calculators</span>
       <span id="calcArrow">▸</span>
     </button>
     <div class="sub-nav" id="calcSubNav">
       <button type="button" class="nav-btn active" data-v="calc" onclick="showView('calc')">Metal Weight Calculator</button>
       <button type="button" class="nav-btn" data-v="tol" onclick="showView('tol')">Tolerance Calculator</button>
     </div>
+    <button type="button" class="nav-btn" data-v="props" onclick="showView('props')">Material Properties</button>
 
     <div class="g-title">Site Pages</div>
     <button type="button" class="nav-btn" data-v="about" onclick="showView('about')">About Us</button>
@@ -491,25 +493,17 @@
         </div>
       </div>
 
-      <div class="card" id="propCard" style="display:none">
-        <div class="p-head"><div><h2 id="pTitle" style="margin:0"></h2></div></div>
-        <div class="p-grid">
-          <div class="p-box"><h3>Mechanical Properties</h3><table><tbody id="mBody"></tbody></table></div>
-          <div class="p-box"><h3>Chemical Composition (wt %)</h3><div class="chips" id="cChips"></div><div class="app-txt" id="pApp"></div></div>
-        </div>
-      </div>
-
       <div class="card">
         <h2>Frequently Asked Questions</h2>
         <div style="margin-top:10px;font-size:.9rem;color:#334155">
-          <p style="margin-bottom:8px"><strong>Which metal shapes can I calculate on MechCalci?</strong><br>
-          MechCalci supports eight structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Rectangular Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel).</p>
+          <p style="margin-bottom:8px"><strong>Which metal shapes can I calculate on MechInnova?</strong><br>
+          MechInnova supports eight structural metal profiles: Round Bar, Flat Plate, Round Pipe, Square Tube, Rectangular Tube, Angle Iron (L-Section), I-Section (Beam), and C-Section (Channel).</p>
           <p style="margin-bottom:8px"><strong>How is metal weight calculated?</strong><br>
           Weight is calculated by multiplying the cross-sectional area of the selected shape by the length and the material's density (kg/m³), then multiplying by the quantity. Results are displayed to 5 decimal places in both kilograms (kg) and pounds (lbs).</p>
-          <p style="margin-bottom:8px"><strong>Does MechCalci include mechanical and chemical properties?</strong><br>
-          Yes. Selecting a material displays density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %) for steel, stainless steel, aluminum (including temper conditions), cast iron, nickel, copper, and titanium grades.</p>
+          <p style="margin-bottom:8px"><strong>Where can I view mechanical and chemical properties?</strong><br>
+          Open <strong>Material Properties</strong> in the left navigation bar under Mechanical to view density, ultimate tensile strength, yield strength, elongation, hardness, elastic modulus, and chemical composition (wt %).</p>
           <p style="margin-bottom:0"><strong>Can I enter a custom material density?</strong><br>
-          Yes. Select "Custom Material Density..." at the bottom of the material dropdown menu to enter any custom density value in kg/m³ for specialty alloys, plastics, or composites.</p>
+          Yes. Custom Material Density is selected by default so you can enter any custom density value in kg/m³ for specialty alloys, plastics, or composites.</p>
         </div>
       </div>
     </section>
@@ -522,7 +516,21 @@
       </div>
     </section>
 
-    <section id="about" class="view"><div class="card"><h1>About MechCalci</h1><p>Free browser-based mechanical engineering calculators and metallurgical datasheets.</p></div></section>
+    <section id="props" class="view">
+      <div class="card">
+        <h1>Material Properties</h1>
+        <p>Mechanical properties and chemical composition (wt %) for the selected engineering material.</p>
+        <div id="propCard" style="display:none">
+          <div class="p-head"><div><h2 id="pTitle" style="margin:0"></h2></div></div>
+          <div class="p-grid">
+            <div class="p-box"><h3>Mechanical Properties</h3><table><tbody id="mBody"></tbody></table></div>
+            <div class="p-box"><h3>Chemical Composition (wt %)</h3><div class="chips" id="cChips"></div><div class="app-txt" id="pApp"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="view"><div class="card"><h1>About MechInnova</h1><p>Free browser-based mechanical engineering calculators and metallurgical datasheets.</p></div></section>
     <section id="contact" class="view"><div class="card"><h1>Contact Us</h1><p>Email: <strong>supportganitacalci@gmail.com</strong></p></div></section>
     <section id="privacy" class="view"><div class="card"><h1>Privacy Policy</h1><p>All calculations run locally in your browser without storing personal data.</p></div></section>
     <section id="disc" class="view"><div class="card"><h1>Engineering Disclaimer</h1><p>Values are theoretical reference estimates. Always verify procurement weights against certified mill test reports.</p></div></section>
