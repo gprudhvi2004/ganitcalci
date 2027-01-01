@@ -20,6 +20,8 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
   let currentStressUnit = "MPa";
   let currentMatKey = "";
   let compareEnabled = false;
+  let primaryCatFilter = "all";
+  let compCatFilter = "all";
 
   // Dynamic script loader so index.html never needs to be edited
   function loadExternalDataFiles() {
@@ -27,30 +29,51 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
     DATA_FILES.forEach((src) => {
       const s = document.createElement("script");
       s.src = src;
-      s.async = false; // Preserve load order
+      s.async = false;
       s.onload = () => {
         loadedCount++;
-        if (loadedCount === DATA_FILES.length) {
-          refreshAllDropdowns();
-        }
+        if (loadedCount === DATA_FILES.length) refreshAllDropdowns();
       };
       s.onerror = () => {
         loadedCount++;
         console.warn("Could not load:", src);
-        if (loadedCount === DATA_FILES.length) {
-          refreshAllDropdowns();
-        }
+        if (loadedCount === DATA_FILES.length) refreshAllDropdowns();
       };
       document.head.appendChild(s);
     });
   }
 
   function refreshAllDropdowns() {
-    const sel = document.getElementById("propMatSel");
-    const compSel = document.getElementById("compMatSel");
-    const searchVal = document.getElementById("matSearchInput")?.value || "";
-    if (sel) populateGroupedSelect(sel, searchVal);
-    if (compSel) populateGroupedSelect(compSel, "");
+    window.searchMaterialGrades();
+    window.searchCompareGrades();
+  }
+
+  function matchesCategory(groupStr, cat) {
+    if (!cat || cat === "all") return true;
+    const g = (groupStr || "").toLowerCase();
+    if (cat === "ss") {
+      return g.includes("stainless") || g.includes("a240");
+    }
+    if (cat === "steel") {
+      const isSS = g.includes("stainless") || g.includes("a240");
+      return !isSS && (g.includes("steel") || g.includes("en 10025") || g.includes("en 10083"));
+    }
+    if (cat === "aluminum") {
+      return g.includes("aluminum") || g.includes("aluminium");
+    }
+    if (cat === "nonferrous") {
+      return (
+        g.includes("titanium") ||
+        g.includes("nickel") ||
+        g.includes("copper") ||
+        g.includes("brass") ||
+        g.includes("bronze") ||
+        g.includes("magnesium") ||
+        g.includes("specialty") ||
+        g.includes("refractory")
+      );
+    }
+    return true;
   }
 
   function parseAvg(str) {
@@ -100,16 +123,18 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
     return fromHB(hb1, target);
   }
 
-  function populateGroupedSelect(sel, filterText) {
+  function populateGroupedSelect(sel, filterText, catFilter) {
     if (!sel) return;
+    const prevVal = sel.value;
     const q = (filterText || "").trim().toLowerCase();
     const groups = {};
     let totalMatches = 0;
     let shownCount = 0;
-    const MAX_VISIBLE = 200; // Keeps dropdown fast with 600+ grades
+    const MAX_VISIBLE = 250;
 
     Object.keys(M).forEach((k) => {
       const d = M[k];
+      if (!matchesCategory(d.g, catFilter)) return;
       const hay = (d.t + " " + (d.g || "") + " " + (d.eq ? d.eq.map((r) => r.join(" ")).join(" ") : "")).toLowerCase();
       if (q && !hay.includes(q)) return;
       totalMatches++;
@@ -124,7 +149,7 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
     const headerText = totalMatches > MAX_VISIBLE
       ? `-- Showing ${MAX_VISIBLE} of ${totalMatches} grades (use Search) --`
       : totalMatches
-        ? `-- Choose a Material (${totalMatches} loaded) --`
+        ? `-- Choose a Material (${totalMatches} available) --`
         : "No matching material found";
 
     sel.innerHTML = `<option value="">${headerText}</option>`;
@@ -140,21 +165,62 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
       });
       sel.appendChild(og);
     });
+
+    if (prevVal && Array.from(sel.options).some((o) => o.value === prevVal)) {
+      sel.value = prevVal;
+    }
   }
 
+  // Primary Material Search & Filter
+  window.setPrimaryCatFilter = function (cat) {
+    primaryCatFilter = cat;
+    ["all", "steel", "ss", "aluminum", "nonferrous"].forEach((c) => {
+      const b = document.getElementById("pCat_" + c);
+      if (b) b.classList.toggle("active", c === cat);
+    });
+    window.searchMaterialGrades();
+  };
+
   window.searchMaterialGrades = function () {
-    const q = document.getElementById("matSearchInput").value;
+    const q = document.getElementById("matSearchInput")?.value || "";
     const sel = document.getElementById("propMatSel");
-    populateGroupedSelect(sel, q);
-    if (sel.options.length === 2 && sel.options[1].value) {
+    populateGroupedSelect(sel, q, primaryCatFilter);
+    if (sel && sel.options.length === 2 && sel.options[1].value) {
       sel.selectedIndex = 1;
       window.renderStandaloneProps();
     }
   };
 
   window.clearMaterialSearch = function () {
-    document.getElementById("matSearchInput").value = "";
-    populateGroupedSelect(document.getElementById("propMatSel"), "");
+    const inp = document.getElementById("matSearchInput");
+    if (inp) inp.value = "";
+    window.setPrimaryCatFilter("all");
+  };
+
+  // Comparison Material Search & Filter
+  window.setCompCatFilter = function (cat) {
+    compCatFilter = cat;
+    ["all", "steel", "ss", "aluminum", "nonferrous"].forEach((c) => {
+      const b = document.getElementById("cCat_" + c);
+      if (b) b.classList.toggle("active", c === cat);
+    });
+    window.searchCompareGrades();
+  };
+
+  window.searchCompareGrades = function () {
+    const q = document.getElementById("compSearchInput")?.value || "";
+    const sel = document.getElementById("compMatSel");
+    populateGroupedSelect(sel, q, compCatFilter);
+    if (sel && sel.options.length === 2 && sel.options[1].value) {
+      sel.selectedIndex = 1;
+      window.renderComparison();
+    }
+  };
+
+  window.clearCompareSearch = function () {
+    const inp = document.getElementById("compSearchInput");
+    if (inp) inp.value = "";
+    window.setCompCatFilter("all");
   };
 
   window.switchPropTab = function (tab) {
@@ -200,7 +266,7 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
     const k2 = document.getElementById("compMatSel").value;
     const out = document.getElementById("compResults");
     if (!k1 || !k2 || !M[k1] || !M[k2]) {
-      out.innerHTML = '<p style="color:#64748b;margin:0">Select a second material grade above to generate the comparison graphs and acceptance %.</p>';
+      out.innerHTML = '<p style="color:#64748b;margin:0">Select both the primary material grade and a second material grade above to generate the comparison graphs and acceptance %.</p>';
       return;
     }
 
@@ -214,8 +280,8 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
     const simE = Math.max(e1, e2) ? (Math.min(e1, e2) / Math.max(e1, e2)) * 100 : 100;
 
     const cMap1 = {}, cMap2 = {};
-    m1.c.forEach((p) => { if (!["Fe", "Al", "Ti", "Cu", "Ni"].includes(p[0])) cMap1[p[0]] = parseAvg(p[1]); });
-    m2.c.forEach((p) => { if (!["Fe", "Al", "Ti", "Cu", "Ni"].includes(p[0])) cMap2[p[0]] = parseAvg(p[1]); });
+    m1.c.forEach((p) => { if (!["Fe", "Al", "Ti", "Cu", "Ni", "Mg", "Zn", "Pb", "Sn", "Mo", "W", "Ag", "Au"].includes(p[0])) cMap1[p[0]] = parseAvg(p[1]); });
+    m2.c.forEach((p) => { if (!["Fe", "Al", "Ti", "Cu", "Ni", "Mg", "Zn", "Pb", "Sn", "Mo", "W", "Ag", "Au"].includes(p[0])) cMap2[p[0]] = parseAvg(p[1]); });
     const allEls = Array.from(new Set([...Object.keys(cMap1), ...Object.keys(cMap2)]));
 
     let chemSimSum = 0;
@@ -294,6 +360,17 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
     if (compareEnabled) window.renderComparison();
   };
 
+  function filterButtonsHTML(prefix, fnName) {
+    return `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button type="button" id="${prefix}_all" class="s-btn active" onclick="${fnName}('all')" style="padding:5px 10px;font-size:.78rem">All</button>
+        <button type="button" id="${prefix}_steel" class="s-btn" onclick="${fnName}('steel')" style="padding:5px 10px;font-size:.78rem">Steel</button>
+        <button type="button" id="${prefix}_ss" class="s-btn" onclick="${fnName}('ss')" style="padding:5px 10px;font-size:.78rem">SS</button>
+        <button type="button" id="${prefix}_aluminum" class="s-btn" onclick="${fnName}('aluminum')" style="padding:5px 10px;font-size:.78rem">Aluminium</button>
+        <button type="button" id="${prefix}_nonferrous" class="s-btn" onclick="${fnName}('nonferrous')" style="padding:5px 10px;font-size:.78rem">Non-Ferrous</button>
+      </div>`;
+  }
+
   function upgradePropsSection() {
     const propsSection = document.getElementById("props");
     if (!propsSection) return;
@@ -301,7 +378,9 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
     propsSection.innerHTML = `
       <div class="card">
         <h1 style="margin:0 0 6px">Material Properties & Comparison</h1>
-        <p>Search or select a material grade grouped by standard and alloy family. Compare any two grades for mechanical/chemical graphs and acceptance %.</p>
+        <p>Filter by alloy family or search any material grade, UNS, or WNr number. Compare two grades for mechanical/chemical graphs and acceptance %.</p>
+
+        ${filterButtonsHTML("pCat", "setPrimaryCatFilter")}
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
           <input type="text" id="matSearchInput" placeholder="Search grade, UNS, WNr, or alloy (e.g. 42CrMo4, 15-5PH, 6061)..." style="flex:1;min-width:220px" onkeydown="if(event.key==='Enter') searchMaterialGrades()">
@@ -376,6 +455,15 @@ const M = {}; // Populated automatically by the 4 linked data-*.js files
 
         <div id="compareBox" class="card" style="display:none;margin-top:16px;border:1.5px solid #93c5fd">
           <h2 style="margin-bottom:8px">Compare Material Grades</h2>
+
+          ${filterButtonsHTML("cCat", "setCompCatFilter")}
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+            <input type="text" id="compSearchInput" placeholder="Search second material grade, UNS, or WNr..." style="flex:1;min-width:220px" onkeydown="if(event.key==='Enter') searchCompareGrades()">
+            <button type="button" class="btn-p" onclick="searchCompareGrades()" style="flex:0 0 auto;min-width:90px;height:36px;padding:0 16px">Search</button>
+            <button type="button" class="btn-s" onclick="clearCompareSearch()" style="height:36px;padding:0 12px">Clear</button>
+          </div>
+
           <div class="fg" style="max-width:460px;margin-bottom:14px">
             <label for="compMatSel">Select Second Material to Compare</label>
             <select id="compMatSel" onchange="renderComparison()"></select>
