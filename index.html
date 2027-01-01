@@ -516,19 +516,39 @@
       </div>
     </section>
 
-    <section id="props" class="view">
-      <div class="card">
-        <h1>Material Properties</h1>
-        <p>Mechanical properties and chemical composition (wt %) for the selected engineering material.</p>
-        <div id="propCard" style="display:none">
-          <div class="p-head"><div><h2 id="pTitle" style="margin:0"></h2></div></div>
-          <div class="p-grid">
-            <div class="p-box"><h3>Mechanical Properties</h3><table><tbody id="mBody"></tbody></table></div>
-            <div class="p-box"><h3>Chemical Composition (wt %)</h3><div class="chips" id="cChips"></div><div class="app-txt" id="pApp"></div></div>
-          </div>
+<section id="props" class="view">
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+      <h1 style="margin:0">Material Properties</h1>
+    </div>
+    <p>Select a material grade below to view its mechanical properties and chemical composition (wt %).</p>
+
+    <div class="fg" style="max-width:420px;margin-bottom:16px">
+      <label for="propMatSel">Select Material Grade</label>
+      <select id="propMatSel" onchange="renderStandaloneProps()"></select>
+    </div>
+
+    <div id="propCard" style="display:none">
+      <div class="p-head"><div><h2 id="pTitle" style="margin:0"></h2></div></div>
+      <div class="p-grid">
+        <div class="p-box">
+          <h3>Mechanical Properties</h3>
+          <table><tbody id="mBody"></tbody></table>
+        </div>
+        <div class="p-box">
+          <h3>Chemical Composition (wt %)</h3>
+          <div class="chips" id="cChips"></div>
+          <div class="app-txt" id="pApp"></div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
     <section id="about" class="view"><div class="card"><h1>About MechInnova</h1><p>Free browser-based mechanical engineering calculators and metallurgical datasheets.</p></div></section>
     <section id="contact" class="view"><div class="card"><h1>Contact Us</h1><p>Email: <strong>supportganitacalci@gmail.com</strong></p></div></section>
@@ -544,6 +564,50 @@
     var isOpen = nav.classList.toggle("open");
     arrow.textContent = isOpen ? "▾" : "▸";
   }
+</script>
+  <script>
+  function initStandaloneProps() {
+    const sel = document.getElementById("propMatSel");
+    if (!sel || typeof M === "undefined") return;
+
+    sel.innerHTML = '<option value="">-- Choose a Material --</option>';
+    Object.keys(M).forEach(function(key) {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = M[key].t;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderStandaloneProps() {
+    const key = document.getElementById("propMatSel").value;
+    const card = document.getElementById("propCard");
+    if (!key || !M[key]) {
+      card.style.display = "none";
+      return;
+    }
+
+    const d = M[key];
+    document.getElementById("pTitle").textContent = d.t;
+    document.getElementById("mBody").innerHTML = `
+      <tr><th>Ultimate Tensile Strength</th><td>${d.u}</td></tr>
+      <tr><th>Yield Strength</th><td>${d.y}</td></tr>
+      <tr><th>Elongation</th><td>${d.e}</td></tr>
+      <tr><th>Hardness</th><td>${d.h}</td></tr>
+      <tr><th>Elastic Modulus</th><td>${d.m}</td></tr>
+    `;
+
+    document.getElementById("cChips").innerHTML = d.c
+      .map(function(pair) {
+        return `<div class="chip"><span>${pair[0]}</span><strong>${pair[1]}</strong></div>`;
+      })
+      .join("");
+
+    document.getElementById("pApp").innerHTML = `<strong>Typical Applications:</strong> ${d.a}`;
+    card.style.display = "block";
+  }
+
+  document.addEventListener("DOMContentLoaded", initStandaloneProps);
 </script>
 <script src="materials.js"></script>
 <script src="tolerance.js?v=2"></script>
