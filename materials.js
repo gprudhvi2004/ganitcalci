@@ -749,3 +749,239 @@ const M = {
     eq: [["Designation","Mineral Casting, Epoxy Concrete"]]
   }
 };
+
+// === AUTO-UPGRADE MATERIAL PROPERTIES UI (NO index.html EDIT NEEDED) ===
+(function () {
+  let currentStressUnit = "MPa";
+  let currentMatKey = "";
+
+  function convertStress(str, toUnit) {
+    if (!str || str === "—" || toUnit === "MPa") return str;
+    if (str.includes("GPa")) {
+      return str.replace(/[\d.]+/g, function (n) {
+        return (parseFloat(n) * 145.038).toFixed(0);
+      }).replace("GPa", "ksi");
+    }
+    if (str.includes("MPa")) {
+      return str.replace(/[\d.]+/g, function (n) {
+        return (parseFloat(n) * 0.145038).toFixed(1);
+      }).replace("MPa", "ksi");
+    }
+    return str;
+  }
+
+  function convertHardness(str, target) {
+    if (!str || str === "—") return "—";
+    const match = str.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(HB|HRB|HRC)/i);
+    if (!match) return str;
+
+    const v1 = parseFloat(match[1]);
+    const v2 = match[2] ? parseFloat(match[2]) : null;
+    const src = match[3].toUpperCase();
+    if (src === target) return str;
+
+    function toHB(val, from) {
+      if (from === "HB") return val;
+      if (from === "HRB") return 0.015 * val * val + 0.55 * val + 25;
+      if (from === "HRC") return val < 20 ? 226 : Math.round(6.6 * val + 72);
+      return val;
+    }
+
+    function fromHB(hb, to) {
+      if (to === "HB") return Math.round(hb) + " HB";
+      if (to === "HRB") {
+        if (hb > 240) return ">100 HRB (use HRC)";
+        return Math.round(Math.min(100, Math.max(40, (hb - 45) / 1.9 + 18))) + " HRB";
+      }
+      if (to === "HRC") {
+        if (hb < 226) return "<20 HRC (use HRB)";
+        return Math.round((hb - 72) / 6.6) + " HRC";
+      }
+      return Math.round(hb) + " HB";
+    }
+
+    const hb1 = toHB(v1, src);
+    if (v2 !== null) {
+      const hb2 = toHB(v2, src);
+      const out1 = fromHB(hb1, target).replace(" " + target, "");
+      const out2 = fromHB(hb2, target);
+      if (out1.includes("use ") || out2.includes("use ")) return out2;
+      return out1 + "–" + out2;
+    }
+    return fromHB(hb1, target);
+  }
+
+  window.switchPropTab = function (tab) {
+    document.getElementById("panelChem").style.display = tab === "chem" ? "block" : "none";
+    document.getElementById("panelMech").style.display = tab === "mech" ? "block" : "none";
+    document.getElementById("panelOther").style.display = tab === "other" ? "block" : "none";
+
+    document.getElementById("tabBtnChem").classList.toggle("active", tab === "chem");
+    document.getElementById("tabBtnMech").classList.toggle("active", tab === "mech");
+    document.getElementById("tabBtnOther").classList.toggle("active", tab === "other");
+  };
+
+  window.setStressUnit = function (unit) {
+    currentStressUnit = unit;
+    document.getElementById("btnMPa").classList.toggle("active", unit === "MPa");
+    document.getElementById("btnKsi").classList.toggle("active", unit === "ksi");
+    window.updateMechTable();
+  };
+
+  window.updateMechTable = function () {
+    if (!currentMatKey || !M[currentMatKey]) return;
+    const d = M[currentMatKey];
+    const scale = document.getElementById("hardScale").value;
+
+    document.getElementById("mBody").innerHTML = `
+      <tr><th>Ultimate Tensile Strength</th><td>${convertStress(d.u, currentStressUnit)}</td></tr>
+      <tr><th>Yield Strength</th><td>${convertStress(d.y, currentStressUnit)}</td></tr>
+      <tr><th>Elongation</th><td>${d.e}</td></tr>
+      <tr><th>Hardness (${scale})</th><td>${convertHardness(d.h, scale)}</td></tr>
+      <tr><th>Elastic Modulus</th><td>${convertStress(d.m, currentStressUnit)}</td></tr>
+    `;
+  };
+
+  window.renderStandaloneProps = function () {
+    const key = document.getElementById("propMatSel").value;
+    const card = document.getElementById("propCard");
+    if (!key || !M[key]) {
+      card.style.display = "none";
+      return;
+    }
+
+    currentMatKey = key;
+    const d = M[key];
+
+    document.getElementById("pTitle").textContent = d.t;
+
+    const eqBody = document.getElementById("eqBody");
+    if (d.eq && d.eq.length) {
+      eqBody.innerHTML = d.eq
+        .map(function (r) {
+          return `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`;
+        })
+        .join("");
+    } else {
+      eqBody.innerHTML = `<tr><td colspan="2" style="color:#64748b">No alternate designations listed for <strong>${d.t}</strong>.</td></tr>`;
+    }
+
+    document.getElementById("cChips").innerHTML = d.c
+      .map(function (pair) {
+        return `<div class="chip"><span>${pair[0]}</span><strong>${pair[1]}</strong></div>`;
+      })
+      .join("");
+
+    window.updateMechTable();
+
+    const densityOpt = document.querySelector(`#matSel option[data-k="${key}"]`);
+    const densityVal = densityOpt && densityOpt.value !== "custom" ? `${densityOpt.value} kg/m³` : "See calculator";
+    document.getElementById("oBody").innerHTML = `
+      <tr><th>Density</th><td>${densityVal}</td></tr>
+      <tr><th>Typical Applications</th><td>${d.a}</td></tr>
+      <tr><th>Reference Note</th><td>Values are typical annealed/standard condition estimates. Verify against certified mill test reports (MTR).</td></tr>
+    `;
+
+    card.style.display = "block";
+    window.switchPropTab("chem");
+  };
+
+  function upgradePropsSection() {
+    const propsSection = document.getElementById("props");
+    if (!propsSection) return;
+
+    propsSection.innerHTML = `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          <h1 style="margin:0">Material Properties & Equivalents</h1>
+        </div>
+        <p>Select a material grade to view its worldwide alternate designations, chemical composition, mechanical properties, and physical data.</p>
+
+        <div class="fg" style="max-width:460px;margin-bottom:16px">
+          <label for="propMatSel">Select Material Grade</label>
+          <select id="propMatSel" onchange="renderStandaloneProps()"></select>
+        </div>
+
+        <div id="propCard" style="display:none">
+          <div class="p-head" style="border-bottom:2px solid #cbd5e1;padding-bottom:10px;margin-bottom:14px">
+            <div>
+              <span style="font-size:.75rem;font-weight:700;text-transform:uppercase;color:#1d4ed8;display:block">Selected Material Grade</span>
+              <h2 id="pTitle" style="margin:0;font-size:1.35rem;color:#0f172a"></h2>
+            </div>
+          </div>
+
+          <div class="p-box" style="margin-bottom:16px">
+            <h3 style="margin-bottom:8px">Alternate Material Designations (Worldwide Equivalents)</h3>
+            <div style="overflow-x:auto">
+              <table>
+                <thead>
+                  <tr><th>Country / Standard</th><th>Equivalent Designation</th></tr>
+                </thead>
+                <tbody id="eqBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+            <button type="button" class="s-btn active" id="tabBtnChem" onclick="switchPropTab('chem')" style="min-width:155px;padding:9px 14px">Chemical Properties</button>
+            <button type="button" class="s-btn" id="tabBtnMech" onclick="switchPropTab('mech')" style="min-width:165px;padding:9px 14px">Mechanical Properties</button>
+            <button type="button" class="s-btn" id="tabBtnOther" onclick="switchPropTab('other')" style="min-width:140px;padding:9px 14px">Other Properties</button>
+          </div>
+
+          <div id="panelChem" class="p-box">
+            <h3>Chemical Composition (wt %)</h3>
+            <div class="chips" id="cChips"></div>
+          </div>
+
+          <div id="panelMech" class="p-box" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+              <h3 style="margin:0">Mechanical Properties</h3>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <div style="display:flex;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden">
+                  <button type="button" id="btnMPa" class="s-btn active" onclick="setStressUnit('MPa')" style="border:none;border-radius:0;padding:5px 12px;font-size:.82rem">MPa</button>
+                  <button type="button" id="btnKsi" class="s-btn" onclick="setStressUnit('ksi')" style="border:none;border-radius:0;padding:5px 12px;font-size:.82rem">ksi</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <label for="hardScale" style="margin:0;font-size:.8rem;white-space:nowrap">Hardness:</label>
+                  <select id="hardScale" onchange="updateMechTable()" style="width:82px;height:32px;padding:2px 6px;font-size:.82rem">
+                    <option value="HB" selected>HB</option>
+                    <option value="HRB">HRB</option>
+                    <option value="HRC">HRC</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <table><tbody id="mBody"></tbody></table>
+          </div>
+
+          <div id="panelOther" class="p-box" style="display:none">
+            <h3>Other Properties & Applications</h3>
+            <table><tbody id="oBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const sel = document.getElementById("propMatSel");
+    if (sel && typeof M !== "undefined") {
+      sel.innerHTML = '<option value="">-- Choose a Material --</option>';
+      Object.keys(M).forEach(function (key) {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = M[key].t;
+        sel.appendChild(opt);
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", upgradePropsSection);
+  } else {
+    upgradePropsSection();
+  }
+})();
